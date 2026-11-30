@@ -54,6 +54,10 @@ local foco = require("foco")
 local companion = require("companion_light")
 local tools = require("tools")
 local libreta_ui = require("libreta_ui")
+local worldmap = require("worldmap")
+
+-- La libreta o el mapa del mundo abiertos: bloquean al jugador, las interacciones y los textos del HUD
+local function ui_open() return libreta_ui.is_open() or worldmap.is_open() end
 local roofs = require("roofs")
 local triggers = require("triggers")
 local emitters = require("emitters")
@@ -121,6 +125,7 @@ function M.make_update(cfg)
   local was_debug = false
   local was_back = false
   local was_time = false
+  local was_map = false
   local was_libreta = false               -- flanco de Tab / L (libreta, issue #80)
   local was_tool = {}                     -- flancos de las teclas de herramientas (issue #53)
   local toast = { text = nil, left = 0 }  -- aviso de zona (arriba)
@@ -172,7 +177,7 @@ function M.make_update(cfg)
       if ov.open then
         ov.open = false
         unlock_input()
-      elseif placed and not transition and not dlg_open and fade.alpha() == 0 and not story.is_open() and not libreta_ui.is_open() then
+      elseif placed and not transition and not dlg_open and fade.alpha() == 0 and not story.is_open() and not ui_open() then
         ov.open = true
         ov.sel = 1
         lock_input()
@@ -244,6 +249,7 @@ function M.make_update(cfg)
     dialogue.reset()   -- el flag dialogue.open es global: se limpia al recargar la escena
     dialogue.attach()  -- interaction.on_npc se vuelve a conectar en cada escena
     story.reset()      -- load_scene detuvo los sonidos: se guarda/descarta la sesion vieja
+    worldmap.reset()
     libreta_ui.reset() -- la libreta no sigue abierta tras recargar la escena
     story.attach()
     interaction.say = function(t) line.text, line.left = t, c.line_time end
@@ -464,7 +470,7 @@ function M.make_update(cfg)
 
     draw_world()
     interaction.draw_figures()
-    if not ov.open and not story.is_open() and not libreta_ui.is_open() then leads.draw_markers(lidx.markers, clock) end
+    if not ov.open and not story.is_open() and not ui_open() then leads.draw_markers(lidx.markers, clock) end
 
     local prompt = nil
     if not placed then
@@ -506,7 +512,7 @@ function M.make_update(cfg)
       if dlg_open then door = nil end
       if ov.open then door = nil end
       if story.is_open() then door = nil end
-      if libreta_ui.is_open() then door = nil end
+      if ui_open() then door = nil end
       if tod.is_busy() then door = nil end
 
       -- Zona: aviso solo al cambiar (no al volver a entrar en la misma)
@@ -549,7 +555,7 @@ function M.make_update(cfg)
       end
 
       -- Interactuables (NPCs/objetos): nunca a la vez que una puerta ni en transicion
-      local suppress = dlg_open or transition or ignore_until_clear or door_raw ~= nil or fade.alpha() > 0 or ov.open or story.is_open() or libreta_ui.is_open() or tod.is_busy()
+      local suppress = dlg_open or transition or ignore_until_clear or door_raw ~= nil or fade.alpha() > 0 or ov.open or story.is_open() or ui_open() or tod.is_busy()
       local ihint = interaction.update(dt, {
         x = fcx, y = fcy, facing = player_walker:get_facing(), suppress = suppress,
       })
@@ -557,7 +563,7 @@ function M.make_update(cfg)
 
       -- Depuracion: F alterna el flag (la puerta cambia al frame siguiente)
       local fdown = is_action_activated("debug_toggle")
-      if fdown and not was_debug and c.debug_flag and not ov.open and not story.is_open() and not libreta_ui.is_open() then
+      if fdown and not was_debug and c.debug_flag and not ov.open and not story.is_open() and not ui_open() then
         local v = not ws.has(c.debug_flag)
         ws.set(c.debug_flag, v)
         line.text = c.debug_flag .. " = " .. tostring(v)
@@ -582,13 +588,25 @@ function M.make_update(cfg)
         if libreta_ui.is_open() then
           libreta_ui.close()
           unlock_input()
-        elseif not dlg_open and not ov.open and not story.is_open() and not transition and not tod.is_busy() and fade.alpha() == 0 then
+        elseif not dlg_open and not ov.open and not story.is_open() and not worldmap.is_open() and not transition and not tod.is_busy() and fade.alpha() == 0 then
           libreta_ui.open()
           lock_input()
         end
       end
       was_libreta = ldown
-      local tools_ok = not dlg_open and not ov.open and not story.is_open() and not libreta_ui.is_open() and not tod.is_busy() and fade.alpha() == 0
+      -- Mapa del mundo (tecla M): solo en la zona 1 (cfg.world_map). Bloquea al jugador como la libreta
+      local mdown = c.world_map and is_action_activated("mapa") or false
+      if mdown and not was_map then
+        if worldmap.is_open() then
+          worldmap.close()
+          unlock_input()
+        elseif not dlg_open and not ov.open and not story.is_open() and not ui_open() and not transition and not tod.is_busy() and fade.alpha() == 0 then
+          worldmap.open(idx)
+          lock_input()
+        end
+      end
+      was_map = mdown
+      local tools_ok = not dlg_open and not ov.open and not story.is_open() and not ui_open() and not tod.is_busy() and fade.alpha() == 0
       for n = 1, 4 do
         local name = "tool" .. n
         local d = is_action_activated(name)
@@ -604,7 +622,7 @@ function M.make_update(cfg)
       amb.tick(dt)
       emitters.tick(dt)
       -- Pistas: no se evaluan con pantalla ocupada (no se pierden, esperan)
-      local hidden = dlg_open or transition or ov.open or story.is_open() or libreta_ui.is_open() or fade.alpha() > 0 or tod.is_busy()
+      local hidden = dlg_open or transition or ov.open or story.is_open() or ui_open() or fade.alpha() > 0 or tod.is_busy()
       story.tick(dt, { x = fcx, y = fcy, zone = ws.ctx().zone, time = amb.get_time(), phase = tod.get(), map = c.map, hidden = hidden })
       leads.tick({ hidden = hidden })
     end
@@ -629,7 +647,7 @@ function M.make_update(cfg)
 
     -- Tecla 0: volver a la escena principal (flanco; no durante una transicion)
     local bdown = is_action_activated("back")
-    if bdown and not was_back and c.back_scene and not transition and not dlg_open and not ov.open and not story.is_open() and not libreta_ui.is_open() then
+    if bdown and not was_back and c.back_scene and not transition and not dlg_open and not ov.open and not story.is_open() and not ui_open() then
       load_scene(c.back_scene)
     end
     was_back = bdown
@@ -640,7 +658,7 @@ function M.make_update(cfg)
 
     -- Textos: solo con la pantalla despejada (los rects HUD se pintan bajo el
     -- texto y el fundido quedaria tapado por el)
-    if fade.alpha() == 0 and not dialogue.is_open() and not ov.open and not story.is_open() and not libreta_ui.is_open() then
+    if fade.alpha() == 0 and not dialogue.is_open() and not ov.open and not story.is_open() and not ui_open() then
       if toast.left > 0 then
         toast.left = toast.left - dt
         draw_centered(toast.text, 12)
@@ -657,7 +675,9 @@ function M.make_update(cfg)
       tools.draw_hud()
     end
 
+    worldmap.update(dt)
     libreta_ui.draw()
+    worldmap.draw()
     draw_overlay()
 
     fade.draw() -- siempre el ultimo del fundido de puertas

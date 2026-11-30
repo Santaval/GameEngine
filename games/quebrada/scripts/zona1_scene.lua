@@ -10,11 +10,13 @@ local night_npcs = require("night_npcs")
 local silbido = require("silbido")
 local day_npcs = require("day_npcs")
 local walkback = require("walkback")
+local mission_markers = require("mission_markers")
 
 update = require("town_controller").make_update({
   map = "maps/zona1.tmx",
   tile_map = true,
   world_debug = false,
+  world_map = true, -- mapa del mundo con los destinos de las misiones (tecla M, worldmap.lua)
   companion = true, -- luz companera de la noche del chequelo (issue #81)
   back_scene = false, -- esta es la escena principal: la tecla 0 no vuelve a ningun lado
   scenes = {
@@ -30,6 +32,7 @@ update = require("town_controller").make_update({
     day_npcs.tick(dt)
     walkback.tick(dt, idx) -- volver a casa de noche: simio de los Caliles (volver_casa)
     home_hint.tick(dt, idx)
+    mission_markers.tick(dt, idx) -- flechas sobre los destinos de las misiones activas
     blackout.tick(dt)
     silbido.tick(dt)
   end,

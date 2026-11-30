@@ -8,6 +8,10 @@ M.SPRITE_ID = "dummy"
 M.SPRITE_W = 24
 M.SPRITE_H = 38
 M.FONT = "default"
+-- Hojas propias (tools/tilegen/chars_cast.mjs): sprites/npc_<id>.png; sin hoja se usa el gris "dummy"
+M.SHEETS = { mama = true, papa = true, abuela_paula = true, abuelo_pepe = true, abuela_ana = true, maria = true,
+  lito = true, enrique = true, vecino = true, lencho = true, tina = true, tio = true, simio = true }
+function M.sheet_for(id) return M.SHEETS[id] and ("npc_" .. id) or M.SPRITE_ID end
 M.DIRS = { down = true, up = true, left = true, right = true }
 
 -- Roster de la zona 1: id -> nombre visible y color de la etiqueta (r, g, b).
@@ -39,12 +43,23 @@ function M.spawn(def)
 
   local e = create_entity()
   add_transform(e, def.x, def.y, 1, 1, 0)
-  add_sprite(e, M.SPRITE_ID, M.SPRITE_W, M.SPRITE_H)
-  add_animation_atlas(e, M.SPRITE_ID, "idle_" .. dir)
+  local sheet = M.sheet_for(def.id)
+  add_sprite(e, sheet, M.SPRITE_W, M.SPRITE_H)
+  add_animation_atlas(e, sheet, "idle_" .. dir)
 
   local tw, th = measure_text(name, M.FONT)
   local ox, oy = M.label_offset(tw, th, M.SPRITE_W)
   add_text(e, name, M.FONT, color[1], color[2], color[3], 255, ox, oy)
+  return e
+end
+
+-- NPC de interior (sin etiqueta): el pie queda en (cx, by). Devuelve nil si el personaje no tiene hoja
+function M.spawn_figure(id, cx, by, dir)
+  if not M.SHEETS[id] then return nil end
+  local e = create_entity()
+  add_transform(e, cx - 12, by - 34, 1, 1, 0)
+  add_sprite(e, M.sheet_for(id), M.SPRITE_W, M.SPRITE_H)
+  add_animation_atlas(e, M.sheet_for(id), "idle_" .. (M.DIRS[dir] and dir or "down"))
   return e
 end
 

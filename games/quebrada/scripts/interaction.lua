@@ -88,6 +88,14 @@ function M.from_map(map)
         -- Figura provisional (issue #70): `figure` = "r,g,b"; se dibuja mientras el item este habilitado
         local fr, fg, fb = logic.parse_color(p.figure)
         if fr then it.figure = { fr, fg, fb } end
+        -- NPC con hoja propia (chars_cast): sprite real en vez de la figura provisional
+        if p.npc and p.npc ~= "" and rect and create_entity then
+          local okp, ph = pcall(require, "npc_placeholder")
+          if okp and ph.SHEETS[p.npc] then
+            ph.spawn_figure(p.npc, math.floor(rect.x + rect.w / 2), math.floor(rect.y + rect.h), "down")
+            it.figure = nil
+          end
+        end
         if kind == "npc" then
           local npc = p.npc
           local sid = (p.story ~= nil and p.story ~= "") and p.story or nil

@@ -5,6 +5,21 @@ scene = {
         [0] =
         { assetId = "hero", filePath = "sprites/hero.png", atlas = "sprites/hero.json" },
         { assetId = "dummy", filePath = "sprites/dummy.png", atlas = "sprites/dummy.json" },
+        -- Personajes (tools/tilegen/chars_cast.mjs): npc_pj es el jugador
+        { assetId = "npc_pj", filePath = "sprites/npc_pj.png", atlas = "sprites/npc_pj.json" },
+        { assetId = "npc_mama", filePath = "sprites/npc_mama.png", atlas = "sprites/npc_mama.json" },
+        { assetId = "npc_papa", filePath = "sprites/npc_papa.png", atlas = "sprites/npc_papa.json" },
+        { assetId = "npc_abuela_paula", filePath = "sprites/npc_abuela_paula.png", atlas = "sprites/npc_abuela_paula.json" },
+        { assetId = "npc_abuelo_pepe", filePath = "sprites/npc_abuelo_pepe.png", atlas = "sprites/npc_abuelo_pepe.json" },
+        { assetId = "npc_abuela_ana", filePath = "sprites/npc_abuela_ana.png", atlas = "sprites/npc_abuela_ana.json" },
+        { assetId = "npc_maria", filePath = "sprites/npc_maria.png", atlas = "sprites/npc_maria.json" },
+        { assetId = "npc_lito", filePath = "sprites/npc_lito.png", atlas = "sprites/npc_lito.json" },
+        { assetId = "npc_enrique", filePath = "sprites/npc_enrique.png", atlas = "sprites/npc_enrique.json" },
+        { assetId = "npc_vecino", filePath = "sprites/npc_vecino.png", atlas = "sprites/npc_vecino.json" },
+        { assetId = "npc_lencho", filePath = "sprites/npc_lencho.png", atlas = "sprites/npc_lencho.json" },
+        { assetId = "npc_tina", filePath = "sprites/npc_tina.png", atlas = "sprites/npc_tina.json" },
+        { assetId = "npc_tio", filePath = "sprites/npc_tio.png", atlas = "sprites/npc_tio.json" },
+        { assetId = "npc_simio", filePath = "sprites/npc_simio.png", atlas = "sprites/npc_simio.json" },
     },
     fonts = {
         [0] =
@@ -74,8 +89,8 @@ scene = {
             components = {
                 transform = { position = { x = 128, y = 140 }, scale = { x = 1, y = 1 } },
                 rigid_body = {},
-                sprite = { assetId = "dummy", width = 24, height = 38 },
-                animation = { atlas = "dummy", tag = "idle_down" },
+                sprite = { assetId = "npc_pj", width = 24, height = 38 },
+                animation = { atlas = "npc_pj", tag = "idle_down" },
                 box_collider = { width = 14, height = 8, offset_x = 5, offset_y = 28, solid = true, mover = true },
                 script = { path = "scripts/house_paula_player.lua" },
             },

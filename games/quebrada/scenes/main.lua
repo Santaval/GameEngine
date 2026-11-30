@@ -17,6 +17,21 @@ scene = {
         [0] =
         { assetId = "hero", filePath = "sprites/hero.png", atlas = "sprites/hero.json" },
         { assetId = "dummy", filePath = "sprites/dummy.png", atlas = "sprites/dummy.json" },
+        -- Personajes (tools/tilegen/chars_cast.mjs): npc_pj es el jugador
+        { assetId = "npc_pj", filePath = "sprites/npc_pj.png", atlas = "sprites/npc_pj.json" },
+        { assetId = "npc_mama", filePath = "sprites/npc_mama.png", atlas = "sprites/npc_mama.json" },
+        { assetId = "npc_papa", filePath = "sprites/npc_papa.png", atlas = "sprites/npc_papa.json" },
+        { assetId = "npc_abuela_paula", filePath = "sprites/npc_abuela_paula.png", atlas = "sprites/npc_abuela_paula.json" },
+        { assetId = "npc_abuelo_pepe", filePath = "sprites/npc_abuelo_pepe.png", atlas = "sprites/npc_abuelo_pepe.json" },
+        { assetId = "npc_abuela_ana", filePath = "sprites/npc_abuela_ana.png", atlas = "sprites/npc_abuela_ana.json" },
+        { assetId = "npc_maria", filePath = "sprites/npc_maria.png", atlas = "sprites/npc_maria.json" },
+        { assetId = "npc_lito", filePath = "sprites/npc_lito.png", atlas = "sprites/npc_lito.json" },
+        { assetId = "npc_enrique", filePath = "sprites/npc_enrique.png", atlas = "sprites/npc_enrique.json" },
+        { assetId = "npc_vecino", filePath = "sprites/npc_vecino.png", atlas = "sprites/npc_vecino.json" },
+        { assetId = "npc_lencho", filePath = "sprites/npc_lencho.png", atlas = "sprites/npc_lencho.json" },
+        { assetId = "npc_tina", filePath = "sprites/npc_tina.png", atlas = "sprites/npc_tina.json" },
+        { assetId = "npc_tio", filePath = "sprites/npc_tio.png", atlas = "sprites/npc_tio.json" },
+        { assetId = "npc_simio", filePath = "sprites/npc_simio.png", atlas = "sprites/npc_simio.json" },
         { assetId = "vfx_luz", filePath = "sprites/vfx_luz.png", atlas = "sprites/vfx_luz.json" },
         { assetId = "vfx_machete", filePath = "sprites/vfx_machete.png", atlas = "sprites/vfx_machete.json" }, -- golpe del machete (simio.lua)
         { assetId = "cut_camisa_bg", filePath = "sprites/cut_camisa_bg.png" },
@@ -24,6 +39,7 @@ scene = {
         { assetId = "cut_agua", filePath = "sprites/cut_agua.png" },
         { assetId = "cut_props", filePath = "sprites/cut_props.png" },
         { assetId = "cut_ui", filePath = "sprites/cut_ui.png" },
+        { assetId = "map_zona1", filePath = "sprites/map_zona1.png" }, -- mapa del mundo (worldmap.lua)
         { assetId = "cut_enrique", filePath = "sprites/cut_enrique.png" },
         { assetId = "cut_hombre", filePath = "sprites/cut_hombre.png" },
         { assetId = "cut_yegua", filePath = "sprites/cut_yegua.png" },
@@ -142,6 +158,7 @@ scene = {
         { name = "zona1", key = 122 },   -- z: reiniciar con el atajo de la noche del chequelo (issue #78)
         { name = "libreta", key = 9 },       -- Tab: libreta (issue #80)
         { name = "libreta_alt", key = 108 }, -- l
+        { name = "mapa", key = 109 },        -- m: mapa del mundo (worldmap.lua)
         { name = "story_pause", key = 32 },      -- Espacio: pausa / reanudar la historia (repeticion desde la libreta)
         { name = "story_stop", key = 8 },        -- Retroceso: detener
         { name = "story_stop_alt", key = 113 },  -- q
@@ -166,8 +183,8 @@ scene = {
             components = {
                 transform = { position = { x = 4632, y = 1788 }, scale = { x = 1, y = 1 } },
                 rigid_body = {},
-                sprite = { assetId = "dummy", width = 24, height = 38 },
-                animation = { atlas = "dummy", tag = "idle_down" },
+                sprite = { assetId = "npc_pj", width = 24, height = 38 },
+                animation = { atlas = "npc_pj", tag = "idle_down" },
                 box_collider = { width = 14, height = 8, offset_x = 5, offset_y = 28, solid = true, mover = true },
                 script = { path = "scripts/zona1_player.lua" },
             },
