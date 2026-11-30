@@ -7,6 +7,7 @@ return {
   teller_name = "Papá",
   sound = "story_mono",            -- assetId (declarar en la escena con stream = true)
   kind = "real",
+  animation = "cut_mono",  -- cinematica animada (scripts/cutscenes/, docs/cutscenes.md)
   title = "El simio de los Caliles",
   summary = "Lo que le pasó a papá una noche de Semana Santa de 2012 volviendo a pie a casa: en la entrada de los Caliles se topó con una figura alta que caminaba en cuatro patas y de pie. Era un simio.",
   heard_at = 0.8,

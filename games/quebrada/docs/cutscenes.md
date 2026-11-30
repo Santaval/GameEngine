@@ -56,3 +56,20 @@ Personajes: Enrique joven (gorra, camiseta); hombre de camisa blanca manga larga
 - WP-A: `cut_shared.mjs` (writeSheet, outline, mirror, dither, CHECK/PREVIEW_DIR), stub `scripts/cutscene_logic.lua`, esqueleto `scripts/cutscenes/cut_camisa_blanca.lua`, este documento.
 - Paralelos: B1 `cut_stage.mjs`; B2 `cut_people.mjs`; B3 `cut_animals.mjs`; B4 `cutscene_logic.lua` + `tests/cutscene_logic.lua` (pone `table=nil`); B5 timeline + 21 subs + `tests/cut_camisa_blanca_check.lua`; B6 `scripts/cutscene.lua`, hook en `story.lua`, registro de sprites en escenas, Makefile (`cutscenes`, CHECK=1), `docs/stories.md`.
 - Verificacion: generadores con `PREVIEW_DIR` para revisar a ojo; `CHECK=1` para detectar deriva; `lua tests/cutscene_logic.lua`; `make test`.
+
+## 5. Segunda cinematica: "El simio de los Caliles" (`cut_mono`)
+- Leyenda `mono` (`animation = "cut_mono"`), audio `sounds/stories/mono.mp3` (132 s), 36 cues de `docs/transcripciones/mono.srt`. Datos: `scripts/cutscenes/cut_mono.lua`. `cutscene.lua` carga solo las hojas del def (bg, fg, agua, actores, `cut_ui`).
+- Hojas (generadores `cut_mono_stage.mjs`, `cut_mono_people.mjs`): `cut_mono_bg`/`cut_mono_fg` 320x240; `cut_papa` 16x26 (idle_r, idle_l, walk_r, walk_l, walk_down, walk_up, scared, look_back); `cut_simio` 32x36 (walk_up_l/r, walk_quad_l/r, stand_up_l/r, rise_l); `cut_mono_brisa` 32x16 (swirl); reusa `cut_props` (excl, quest).
+
+| t (s) | evento |
+|---|---|
+| 0-1.5 | fade in en el parque; tarjetas 11-16 "Semana Santa, abril de 2012", 16-19.5 "11:30 p.m." |
+| 19.5-30 | Papa entra al parque (x -10 -> 60) y sigue por el camino |
+| 30-38 | brisa (swirl) lo acompana |
+| 36-48 | camara baja de y=0 a y=90; Papa baja a (120,178) |
+| 50-55 | tarjeta "La entrada de los Caliles"; 53-58 Papa camina a x=190 y se detiene; excl 55-58 |
+| 57.2-76 | el simio aparece lejos a la derecha (330,190) y camina a la izquierda |
+| 76.4-92 | alterna cuatro patas / erguido; Papa asustado desde 91.5 |
+| 101.7-109 | excl del simio; pasan casi rozandose (x 205 -> 175) |
+| 111-119 | Papa camina a x=250, look_back 115.6; el simio sigue a x=60 y se desvanece (120-121) |
+| 125-130 | emote quest; 131-132 fade out |

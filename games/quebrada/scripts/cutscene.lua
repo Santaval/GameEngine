@@ -10,8 +10,18 @@ M.FONT = "default"
 M.subs = true       -- subtitulos on/off (tecla story_subs)
 M.classic = false   -- lo gestiona story.lua (tecla story_view)
 
-local SHEETS = { "cut_camisa_bg", "cut_camisa_fg", "cut_agua", "cut_props", "cut_ui",
-                 "cut_enrique", "cut_hombre", "cut_yegua", "cut_potranca", "cut_ternera" }
+-- Hojas de la cinematica: bg, fg, agua, cada actor y cut_ui (cada def carga solo las suyas).
+local function sheets_of(def)
+  local list, seen = {}, {}
+  local function add(n) if n and not seen[n] then seen[n] = true; list[#list + 1] = n end end
+  add(def.bg and def.bg.sheet)
+  add(def.fg and def.fg.sheet)
+  add(def.agua and def.agua.sheet)
+  -- el Lua del motor no tiene table.*: el orden no importa para cargar atlas
+  for _, a in pairs(def.actors or {}) do add(a.sheet) end
+  add("cut_ui")
+  return list
+end
 
 -- Paleta de cut_ui: indices del documento
 local PX_GOLD, PX_BG, PX_CREAM, PX_BLACK, PX_SHADE, PX_WHITE, PX_GREEN, PX_GRAY = 1, 2, 3, 0, 4, 5, 6, 7
@@ -30,14 +40,15 @@ end
 -- Carga perezosa de atlas_<hoja> (una vez) y los deja en def.atlas
 local function load_atlases(def)
   if def.atlas_loaded then return end
-  def.atlas_loaded = true
   def.atlas = def.atlas or {}
-  for _, sh in ipairs(SHEETS) do
+  for _, sh in ipairs(sheets_of(def)) do
     if def.atlas[sh] == nil then
       local ok, a = pcall(require, "atlas_" .. sh)
-      if ok and type(a) == "table" then def.atlas[sh] = a end
+      if ok and type(a) == "table" then def.atlas[sh] = a
+      else print("[cutscene] atlas no disponible: " .. sh .. " " .. tostring(a)) end
     end
   end
+  def.atlas_loaded = true
 end
 
 local function fade_alpha(def, t)

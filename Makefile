@@ -15,7 +15,7 @@ LUA_BIN := $(firstword $(shell command -v lua5.3 lua5.4 lua 2>/dev/null))
 NODE_BIN := $(firstword $(shell command -v node 2>/dev/null))
 TILEGEN := games/quebrada/tools/tilegen/gen.mjs
 # Cinematica animada de las leyendas (docs/cutscenes.md): hojas de sprites de games/quebrada/sprites/cut_*.png
-CUTGEN := cut_stage cut_people cut_animals
+CUTGEN := cut_stage cut_people cut_animals cut_mono_stage cut_mono_people
 
 .PHONY: build release test deps clean clean-deps lua-info run run-quebrada tiles cutscenes
 

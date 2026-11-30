@@ -40,7 +40,7 @@ The overlay and the dialogue box never show at the same time.
 | `ending_flag`, `endings` | Optional. Flag holding the ending reached and a `value -> text` table; the libreta shows it on the story page (see [libreta.md](libreta.md)). |
 | `title` | Title shown on the overlay. |
 | `summary` | Short text shown on the overlay (wrapped, at most 6 lines). |
-| `animation` | Optional. Module name (under `scripts/cutscenes/`) of an animated cutscene drawn instead of the classic overlay, synced to the recording position (`cut_camisa_blanca`). `V` toggles the classic overlay, `C` toggles subtitles. If the module fails to load or draw, the classic overlay is used. See [cutscenes.md](cutscenes.md). |
+| `animation` | Optional. Module name (under `scripts/cutscenes/`) of an animated cutscene drawn instead of the classic overlay, synced to the recording position (`cut_camisa_blanca`, `cut_mono`). `V` toggles the classic overlay, `C` toggles subtitles. If the module fails to load or draw, the classic overlay is used. See [cutscenes.md](cutscenes.md). |
 | `heard_at` | Fraction (0 < x <= 1) at which the story counts as heard. Default `0.8`. |
 | `lived` | Optional. `value -> text` table (same keys as `endings`): the libreta shows the text below the summary for that ending. A key with no entry shows nothing extra (issue #82). |
 | `repeatable` | `true` lets a heard story be listened to again from the prompt. The chequelo story uses it (issue #82). |

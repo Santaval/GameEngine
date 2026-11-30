@@ -20,6 +20,11 @@ scene = {
         { assetId = "cut_yegua", filePath = "sprites/cut_yegua.png" },
         { assetId = "cut_potranca", filePath = "sprites/cut_potranca.png" },
         { assetId = "cut_ternera", filePath = "sprites/cut_ternera.png" },
+        { assetId = "cut_mono_bg", filePath = "sprites/cut_mono_bg.png" },
+        { assetId = "cut_mono_fg", filePath = "sprites/cut_mono_fg.png" },
+        { assetId = "cut_mono_brisa", filePath = "sprites/cut_mono_brisa.png" },
+        { assetId = "cut_papa", filePath = "sprites/cut_papa.png" },
+        { assetId = "cut_simio", filePath = "sprites/cut_simio.png" },
     },
     fonts = {
         [0] =
