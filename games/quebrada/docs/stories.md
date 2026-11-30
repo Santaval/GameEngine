@@ -43,8 +43,8 @@ The overlay and the dialogue box never show at the same time.
 | `animation` | Optional. Module name (under `scripts/cutscenes/`) of an animated cutscene drawn instead of the classic overlay, synced to the recording position (`cut_camisa_blanca`, `cut_mono`, `cut_come_monos`). `V` toggles the classic overlay, `C` toggles subtitles. If the module fails to load or draw, the classic overlay is used. See [cutscenes.md](cutscenes.md). |
 | `heard_at` | Fraction (0 < x <= 1) at which the story counts as heard. Default `0.8`. |
 | `lived` | Optional. `value -> text` table (same keys as `endings`): the libreta shows the text below the summary for that ending. A key with no entry shows nothing extra (issue #82). |
-| `repeatable` | `true` lets a heard story be listened to again from the prompt. The chequelo story uses it (issue #82). |
-| `requires` | Optional condition (missions `when` function) that makes the story available. The chequelo story has none: it is available from the first visit. |
+| `repeatable` | `true` lets a heard story be listened to again from the prompt. It was used by the chequelo story (issue #82) while it had a recording. |
+| `requires` | Optional condition (missions `when` function) that makes the story available. The chequelo story has none: Abuela Ana tells it in dialogue (`abuela_ana`, `chequelo_day.can_start()`), without audio; telling it sets `story.chequelo.heard` / `story.chequelo.started`. |
 | `mission_offer` | Optional mission id, offered when the story starts (idempotent). |
 | `greeting` | Lines `{ speaker, text }` played before the recording, once. |
 | `closing` | Lines played after the recording ends, or after it is stopped once heard. |

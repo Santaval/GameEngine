@@ -98,14 +98,6 @@
     <property name="figure" value="150,90,120"/>
    </properties>
   </object>
-  <object id="26" name="mama_historia" class="interactable" x="32" y="60" width="16" height="16">
-   <properties>
-    <property name="npc" value="mama"/>
-    <property name="story" value="chequelo"/>
-    <property name="label" value="Escuchar la historia"/>
-    <property name="radius" value="20"/>
-   </properties>
-  </object>
   <object id="21" name="radio" class="interactable" x="72" y="60" width="16" height="16">
    <properties>
     <property name="interact" value="object"/>

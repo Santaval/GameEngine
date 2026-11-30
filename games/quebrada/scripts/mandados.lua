@@ -1,7 +1,7 @@
 -- Mandados de la manana siguiente (mision "papas") y la pista de Lito. Pegamento entre dialogos, misiones,
 -- logros y guardado; los textos estan en dialogues.lua (maria, mama). Se pide desde las escenas donde se
 -- habla con ellas (house_scene, house_abastecedor_scene) para registrar dialogue.on_end.
---   papas:  mama la pide (chequelo_day) -> Doña Maria vende (flag papas.compradas) -> se las llevas a mama
+--   papas:  mama la pide al empezar la partida (chequelo_day) -> Doña Maria vende (flag papas.compradas) -> se las llevas a mama
 --   lito:   Doña Maria manda a preguntarle a Lito por "come mono" (mision aparte; su casa llega despues)
 --   papa:   al recibir las papas mama manda a avisarle a papa (en el patio) que ya casi esta la comida
 --   escalera: papa (en el patio) manda a pedirle prestada la escalera a Tio Enrique (la casa de Enrique llega despues)

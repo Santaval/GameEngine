@@ -105,15 +105,16 @@ Values: `lastre`, `zacate`, `madera`, `concreto`. An unknown value falls back to
 
 Every scene must declare each sound it plays in its `sounds` table:
 
-- `house_demo.lua`: the 8 step sounds, `amb_casa_day` / `amb_casa_night` and the
-  narrated story `story_chequelo` (issue #68).
+- `house_demo.lua`: the 8 step sounds and `amb_casa_day` / `amb_casa_night`. The narrated
+  story `story_chequelo` (issue #68) is no longer declared: Abuela Ana tells the chequelo in
+  dialogue, with no audio (`sounds/stories/chequelo.mp3` stays on disk).
 
 Ambience loops are declared with `stream = true` (decoded when first played).
 
 ## Narrated stories (issue #68)
 
 A story recording is a `stream = true` sound declared in the scene, for example
-`{ assetId = "story_chequelo", filePath = "sounds/stories/chequelo.mp3", stream = true }`.
+`{ assetId = "story_<id>", filePath = "sounds/stories/<id>.mp3", stream = true }`.
 It is played with `play_sound(id, { bus = "voice" })`, so the ambience and the
 music duck to 0.35 while it plays. `sound_duration(id)` is read right after the
 play starts, so the progress uses the real length.

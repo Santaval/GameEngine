@@ -29,7 +29,7 @@ import { renderMonteSheet, M_TILES, M_COLS, M_ROWS, turbineCanvas, MONTE_TILE_CO
 import { renderRioSheet, R_TILES, R_COLS, R_ROWS, RIO_TILE_COUNT } from "./catalog_rio.mjs";
 import { renderVidaSheet, V_TILES, V_COLS, V_ROWS, VIDA_TILE_COUNT } from "./catalog_vida.mjs";
 import { buildTmx as buildBuildingsTmx, renderBuildingsMap } from "./buildings_map.mjs";
-import { buildTmx as buildInteriorTmx, buildPaulaTmx, buildAbastecedorTmx, renderInterior } from "./interior_map.mjs";
+import { buildTmx as buildInteriorTmx, buildPaulaTmx, buildAnaTmx, buildAbastecedorTmx, renderInterior } from "./interior_map.mjs";
 import { POTRERO, MAMA_AT, BERTA_X, CALILES_X, SIDEWALK_N_Y, COL_X0, COL_Y0, COL_W, COL_H, CAF_Y0, buildTmx as buildZona1Tmx, renderZona1, baseReport, routeLength, pointAt, WALK_SPEED, RUN_SPEED, MAP_W, MAP_H, EXT_PAVER_X1, EXT_LASTRE_X1, LEFT_PAD, SCHOOL_FIRSTGID, EBAIS_FIRSTGID, MONTE_FIRSTGID, RIO_FIRSTGID, TOP_PAD, BRIDGE, RIVER, RIVER_ZONES, RIVER_CHURCH_M, RIVER_CAFETAL_M, RIVER_MAMA_M, MONTE_REPORT, MONTE_X0, MONTE_X1, MONTE_W, ROAD_X1, ROAD_Y0, TRAIL_X0, TRAIL_Y0, TRAIL_LEN, TURBINE_AT, TURBINE_BBOX, EB_X0, EB_X1, EB_Y0, EB_Y1, EB_AT, PLOT_X0, PLOT_X1, ESC_Y0, ESC_Y1, OLG_Y0, OLG_AT, ESC_A_AT, ESC_B_AT, ESC_GATE, OLG_GATE } from "./zona1_map.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -55,6 +55,7 @@ const out = {
   btmx: join(game, "maps", "buildings_demo.tmx"),
   house: join(game, "maps", "house_mama.tmx"),
   housePaula: join(game, "maps", "house_paula.tmx"),
+  houseAna: join(game, "maps", "house_ana.tmx"),
   houseAbastecedor: join(game, "maps", "house_abastecedor.tmx"),
   zona1: join(game, "maps", "zona1.tmx"),
   consts: join(game, "tests", "zona1_consts.lua"),
@@ -83,6 +84,7 @@ const products = () => [
   [out.btmx, Buffer.from(buildBuildingsTmx())],
   [out.house, Buffer.from(buildInteriorTmx())],
   [out.housePaula, Buffer.from(buildPaulaTmx())],
+  [out.houseAna, Buffer.from(buildAnaTmx())],
   [out.houseAbastecedor, Buffer.from(buildAbastecedorTmx())],
   [out.zona1, Buffer.from(buildZona1Tmx())],
 ];

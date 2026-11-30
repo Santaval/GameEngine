@@ -2,7 +2,7 @@
 -- El interior se dibuja con tiles (issue #71): suelo, pared del fondo y muebles de maps/house_mama.tmx.
 -- La puerta de salida vuelve al mapa del que se entro (@return), asi que cada mapa de exterior
 -- que tenga una puerta a esta casa debe estar en `scenes`.
--- Inicio de la partida (chequelo_day): mama manda a misa, indicador en la puerta, aviso de la luz y bendicion
+-- Inicio de la partida (chequelo_day): mama habla al despertar y ofrece las papas; on_door queda cableado (chequelo_day.on_door devuelve false)
 local chequelo_day = require("chequelo_day")
 local mandados = require("mandados") -- registra dialogue.on_end.mama (entrega de las papas)
 

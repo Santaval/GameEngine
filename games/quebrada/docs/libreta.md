@@ -36,7 +36,7 @@ greeting, the mission offer or the closing/recommendation dialogue. The player h
 is always complete from the start.
 
 The recording must be declared in the scene's `sounds`; `town_demo.lua` and `house_demo.lua` both
-declare `story_chequelo` (and the story keys). A new real recording needs the same in both scenes.
+declare its sound key (and the story keys). A new real recording needs the same in both scenes. The chequelo legend has no recording any more (Abuela Ana tells it in dialogue), so `story_chequelo` is no longer declared.
 
 ## Ending reached
 
@@ -60,7 +60,7 @@ The sound is `sounds/sfx/sfx_new.mp3`, declared as `sfx_libreta_new` in both sce
 ## Manual checklist
 
 - Tab in a fresh game: no story, two blank pages; Tab again closes it and the player moves.
-- Hear Chequelo's recording in the house: Tab shows it with the recorder icon, *Escuchada* and the ending
+- Chequelo has no recording (Abuela Ana tells it in her dialogue): for a real recording with `sound`, Tab shows it with the recorder icon, *Escuchada* and the ending
   once the mission ends; `E` replays it, also from the town, and no closing dialogue appears.
 - `chayo` (after entering her house) shows as *Encontrada* with no icon and no replay.
 - Clues are grouped by legend; *Por hacer* shows the Chayo lead until you enter her house.

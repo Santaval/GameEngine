@@ -4,16 +4,14 @@ local m = require("missions")
 
 return {
   id = "chequelo",
-  teller = "mama",                 -- valor de la propiedad `npc` del TMX
-  teller_name = "Mamá",            -- nombre en el overlay
-  sound = "story_chequelo",        -- assetId (declarar en la escena con stream = true)
+  teller = "abuela_ana",           -- valor de la propiedad `npc` del TMX
+  teller_name = "Abuela Ana",      -- nombre en el overlay
   kind = "real",                   -- "real" (grabacion) | "generated"
   title = "El chequelo",
   summary = "Lo que cuentan en la quebrada sobre el chequelo y la noche en que se va la luz.",
   heard_at = 0.8,                  -- fraccion para contar como escuchada
   repeatable = true,               -- se puede volver a escuchar desde el prompt (issue #82)
-  -- Sin `requires`: la historia se puede escuchar desde el primer momento (issue #82)
-  mission_offer = "chequelo",      -- opcional: se ofrece al empezar (idempotente)
+  -- Sin `requires`; la cuenta Abuela Ana en persona (dialogues.lua abuela_ana), sin grabacion
   -- Final alcanzado (libreta, issue #80): flag con el valor y texto de cada valor
   ending_flag = "chequelo.ending",
   endings = { stayed_home = "Te quedaste en casa", failed = "Saliste mal parado", done = "Fuiste al monte",
@@ -26,11 +24,11 @@ return {
     detour_door = "Te asomaste a la puerta abierta del monte y se te fue la noche ahí.",
   },
   greeting = {
-    { speaker = "Mamá", text = "Sentate, mijo. La grabé para que no se perdiera." },
-    { speaker = "Mamá", text = "Escuchá con calma. No hay que entenderla toda de una vez." },
+    { speaker = "Abuela Ana", text = "Siéntese, mijo. Se la cuento como me la contaron a mí." },
+    { speaker = "Abuela Ana", text = "Escuche con calma. No hay que entenderla toda de una vez." },
   },
   closing = {
-    { speaker = "Mamá", text = "Eso es lo que contaban. Ahora ya la sabés. Acordate de lo que te conté." },
+    { speaker = "Abuela Ana", text = "Eso es lo que contaban. Ahora ya la sabe. Acuérdese de lo que le conté." },
   },
   -- Pistas: texto corto (<= 60 caracteres). Todos los campos presentes se cumplen (AND):
   --   map, zone (id de zona), time ("day"|"night"), near = {x,y,r} (px de mundo), when (condicion)
@@ -42,9 +40,9 @@ return {
       text = "La puerta del monte nunca se cierra del todo." },
     -- Recuerdos de mama durante la noche (issue #82): remiten a lo que conto antes
     { id = "acordate_luz", time = "night", zone = "cafetal", when = m.mission_is("chequelo", "night_active"),
-      text = "Acordate de lo que te conté: no sigás la luz." },
+      text = "Acordate de lo que contó la abuela: no sigás la luz." },
     { id = "acordate_puerta", map = "maps/house_mama.tmx", near = { x = 56, y = 68, r = 20 },
       when = m.mission_accepted("chequelo"),
-      text = "Acordate de lo que te conté, mijo." },
+      text = "Acordate de lo que contó la abuela: no sigás la luz." },
   },
 }

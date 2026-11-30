@@ -29,6 +29,7 @@ export const PLAQUES = [
   { key: "caliles", lines: ["LOS CALILES"], style: "post" },
   { key: "enrique", lines: ["TIO ENRIQUE"], style: "post" },
   { key: "paula", lines: ["ABUELA PAULA", "Y ABUELO PEPE"], style: "fence" },
+  { key: "ana", lines: ["ABUELA ANA"], style: "post" },
 ];
 const tilesWide = (p) => Math.ceil((Math.max(...p.lines.map(textWidth)) + 4) / SIZE);
 

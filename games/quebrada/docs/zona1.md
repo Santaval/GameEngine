@@ -315,9 +315,8 @@ listed in `legends/chequelo.lua`; `consequences_data.lua` uses `detour_cafetal`.
 and rustling emitter (`detour_cafetal`); [x] Chayo's house with the open door at night, creak emitter and `detour_door`; [x] mama's house, `door_mama` (locked after a failed night), `exit_mama`, porch and
 guanacaste; [x] `light_appears` in the middle; [x] `house_arrival`. Still pending (not for the map): the visible light of `light_appears`, the walk length decision (above).
 
-Real flow (issue #82): by day only mamá's door opens (`door_paula` is locked with the message
-"Hoy solo mamá está en casa." until the lead resolves or the next day). Inside mama's house she
-greets you, you accept (fade, save) and arrive at the church door (`default`) -> `walk_start`
+Real flow (current): the game opens with mamá asking for the papas (`papas` errand); all doors are open by day (`door_paula` has no `locked` any more). The chequelo is optional: talk to Abuela Ana
+(`door_ana`, below), listen to the story and answer "Sí, abuela, voy" (fade, save, foco) and arrive at the church door (`default`) -> `walk_start`
 (`night_active`, the night starts there) -> walk home -> `house_arrival` (done + outcome, dawn).
 Mama's placeholder NPC in this scene (`npc.spawn`) only exists in the demo. Demo: `z` on the main
 scene; if the mission is still `none` it is offered and accepted for you, otherwise use F3 to set
@@ -394,6 +393,10 @@ Details drawn: old rusty zinc roof with a stove chimney, vertical plank walls wi
 
 **Door and interior:** `door_paula` (always open, `E: entrar`) leads to `maps/house_paula.tmx` (16x11, see [buildings.md](buildings.md)); the exit spawn `exit_paula` is on the lane just below the porch steps. The interior scene is `scenes/house_paula.lua` with its own controller (`scripts/house_paula_scene.lua`) and player (`scripts/house_paula_player.lua`, no fixed camera `bounds`: the camera is limited to the map). `zona1_scene.lua` knows the scene.
 
+### Casa de Abuela Ana
+
+`casa_3` (6x5 art, `northHouse("ana", ANA_X, "casa_3", ...)` in `zona1_map.mjs`) on the NORTH side at `ANA_X = 540` (exported to the checks): building cols 540-547, rows 107-111, with 10 tiles (20 m) of grass between its wall and Abuela Paula's wall at col 558. The `ana_puerta` look object is replaced by `door_ana` (`maps/house_ana.tmx`, `E: entrar`, always open), exit spawn `exit_ana` (facing down, on the lastre lane), zone `casa_ana`; scene `scenes/house_ana.lua` / `scripts/house_ana_scene.lua`. Inside, Abuela Ana (`npc abuela_ana`) tells the optional chequelo (see [missions.md](missions.md)). It has a name plaque (`ana`, 11 plaques in total).
+
 ### Name plaques
 
 Each named house of the main street has a small name board on the verge beside its footpath (`CASA DE BERTA`, `MARIA Y JUVENAL`, `DOÑA ISABEL`, `CASA DE CARMEN`, `LOS MACHILLOS`, `DOÑA INGRACIA`, `GUARDERIA`, `LOS CALILES`, `TIO ENRIQUE`, and a two-line board on Abuela Paula's fence). See [vida.md](vida.md). The shops carry their name on the facade (see [buildings.md](buildings.md)).
@@ -405,7 +408,7 @@ Each named house of the main street has a small name board on the verge beside i
 - **Bananal** (plátano grove, `tree_zone`) north of the street beyond Los Machillos; trunks stay at row <= 107 so the canopies clear the lamp heads.
 - **Tierra sur**: two `tree_zone` + scatter rectangles of guanacaste / monte / palm / plátano with weeds, rocks and stumps behind the shops and around Los Caliles (rows 140-184).
 - **Benches**: four `bench` props on the north verge in front of the abastecedor and the bar, and a `ebais_basurero` bin.
-- **Power cables**: `wire` elements (`WIRE_SPANS`) hang `power_wire` (canopy) between the heads of the street lamps along the lastre: north row `SIDEWALK_N_Y - 3`, cols 465-540; south row `SIDEWALK_S_Y - 1`, cols 515-565. Both ends must be placed lamps and the cells must be free of other canopy, otherwise the generator throws.
+- **Power cables**: `wire` elements (`WIRE_SPANS`) hang `power_wire` (canopy) between the heads of the street lamps along the lastre: north row `SIDEWALK_N_Y - 3`, cols 465-515 (the lamp at col 540 now falls inside Ana's house range and is skipped, so the old 515-540 span was removed: `WIRE_CELLS` = 144); south row `SIDEWALK_S_Y - 1`, cols 515-565. Both ends must be placed lamps and the cells must be free of other canopy, otherwise the generator throws.
 
 ## La casa de Lito y la extensión de la calle sur
 

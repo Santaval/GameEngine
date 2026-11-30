@@ -4,32 +4,22 @@
 --   when: condicion (function o texto "a,!b"); si es falsa la linea/opcion se salta.
 local m = require("missions")
 
+-- Se puede empezar el chequelo (de dia, sin mision en curso): ver chequelo_day.can_start
+local function CAN() return require("chequelo_day").can_start() end
+
 return {
-  -- Inicio de la partida (chequelo_day.on_start): al nacer en la casa
-  mama_alistate = {
-    { speaker = "Mamá", text = "Mijo, ya alístate que tienes que ir a misa." },
-  },
-  -- Al ir a la puerta (chequelo_day.on_door): aviso de la luz y decision de oir la historia
-  mama_luz = {
-    { speaker = "Mamá", text = "Esperate, mijo. Esta noche se va la luz, como cada año." },
-    { speaker = "Mamá", text = "Cuando se vaya, no sigás la luz que veás por el monte. Nunca la sigás." },
-    { speaker = "Mamá", text = "Y si oís un silbido, quedate quieto y apagá el foco hasta que pase. No te muevas." },
-    { speaker = "Mamá", text = "¿Querés escuchar la historia del chequelo antes de irte?",
-      choices = {
-        { text = "Sí, quiero escucharla", call = function() require("chequelo_day").want_story() end },
-        { text = "Ahora no" },
-      } },
-  },
   -- Tres silbidos mal: te encontro (chequelo_day.on_caught)
   chequelo_fallo = {
     { speaker = "", text = "El silbido te encontró. La luz se apagó para siempre y el monte se cerró a tu alrededor...",
       choices = {
         { text = "Volver a la iglesia e intentarlo de nuevo", call = function() require("chequelo_day").restart_night() end },
-        { text = "Rendirme", call = function() require("missions").fail("chequelo") end },
+        { text = "Rendirme", call = function() require("chequelo_day").give_up() end },
       } },
   },
   -- Al llegar a casa tras la noche (chequelo_day.go_home): mama lo recibe
   mama_regreso = {
+    { when = m.mission_failed("chequelo"), speaker = "Mamá",
+      text = "Ay, mijo, ¡qué susto! Gracias a Dios que llegó. Venga, venga, siéntese un momento." },
     { speaker = "Mamá", text = "¿La viste, verdad? ¿O por qué esa cara?",
       choices = {
         { text = "Sí, la vi", next = {
@@ -38,9 +28,11 @@ return {
           { speaker = "Mamá", text = "Mm. Esa cara dice otra cosa. Andá, acostate, mijo." } } },
       } },
   },
-  -- A la manana siguiente (chequelo_day): el mandado
+  -- Apertura de la partida (chequelo_day.on_start) y manana siguiente: el mandado de las papas
   mama_papas = {
-    { speaker = "Mamá", text = "Buenos días, mijo. ¿Dormiste algo?" },
+    { when = m.not_(m.mission_is("chequelo", "done", "failed")), speaker = "Mamá",
+      text = "Buenos días, mijo. Ya se levantó, qué bueno." },
+    { when = m.mission_is("chequelo", "done", "failed"), speaker = "Mamá", text = "Buenos días, mijo. ¿Dormiste algo?" },
     { speaker = "Mamá", text = "Hoy hago olla de carne para el almuerzo y me faltan las papas." },
     { speaker = "Mamá", text = "Andá al abastecedor El Jardín y traeme unas papas, ¿sí? Apurate, que la olla no espera." },
   },
@@ -132,15 +124,6 @@ return {
           { speaker = "Mamá", text = "Mm. Esa cara no es de correr, mijo. Andá, acostate, que mañana hablamos." } } },
       } },
   },
-  -- Sin el foco no sale (chequelo_day.on_door)
-  mama_foco = {
-    { speaker = "Mamá", text = "¿Y el foco, mijo? No vas a salir a oscuras. Tomalo de la repisa." },
-    { speaker = "Mamá", text = "Se elige con su número y se usa con el clic. Pero gasta batería: apagalo cuando no lo necesités." },
-  },
-  -- Sin pregunta: la mision se acepta sola al terminar (chequelo_day)
-  mama_bendicion = {
-    { speaker = "Mamá", text = "Que Dios te bendiga, mijo. Andá con cuidado y no tardés." },
-  },
   -- Vecinos del camino que apuran al jugador antes de que aparezca la luz (night_npcs.lua)
   vecino_prisa_1 = {
     { speaker = "Ño Lencho", text = "¡Mijo, apurate! Ya casi se va la luz y el monte no perdona." },
@@ -171,6 +154,38 @@ return {
       text = "Andá a la iglesia, mijo. Llevate el abrigo y que Dios te cuide." },
     { when = m.mission_is("chequelo", "night_active", "failed"), speaker = "Mamá",
       text = "Cuidate, mijo. La noche es larga." },
+    { when = m.all(m.mission_is("chequelo", "none"), m.mission_is("papas", "done")), speaker = "Mamá",
+      text = "Su abuela Ana preguntó por usted. Dice que tiene una historia que contarle." },
+  },
+  -- Casa de Abuela Ana (maps/house_ana.tmx): cuenta el chequelo y, si el jugador quiere, empieza la noche
+  -- (chequelo_day.ana_wants + dialogue.on_end.abuela_ana = chequelo_day.after_ana)
+  abuela_ana = {
+    { when = m.mission_is("chequelo", "night_active"), speaker = "Abuela Ana",
+      text = "¿Y usted qué hace aquí? ¡Váyase derechito pa' la casa de su mamá y no siga ninguna luz!" },
+    { when = m.mission_is("chequelo", "done"), speaker = "Abuela Ana",
+      text = "¿Vio que no era cuento, mijo? El chequelo anda. Dele gracias a Dios que llegó." },
+    { when = m.all(m.not_(CAN), m.not_(m.mission_is("chequelo", "done", "night_active"))), speaker = "Abuela Ana",
+      text = "Venga otro día de día, mijo, que ahorita no es hora de cuentos." },
+    { when = CAN, speaker = "Abuela Ana",
+      text = "Siéntese, mijo. Esta se la contaba mi mamá a mí, y ahora se la cuento yo." },
+    { when = CAN, speaker = "Abuela Ana",
+      text = "Una vez al año se va la luz en la quebrada. Y cuando se va, el chequelo empieza a silbar." },
+    { when = CAN, speaker = "Abuela Ana",
+      text = "Dicen que es un alma en pena que anda por el monte con una lucecita, buscando a quien se la siga." },
+    { when = CAN, speaker = "Abuela Ana",
+      text = "El que sigue esa luz no vuelve por el camino. Se lo lleva pa'l cafetal, o pa' una puerta que nunca se cierra del todo." },
+    { when = CAN, speaker = "Abuela Ana",
+      text = "Si oye el silbido, se queda quieto como una piedra y apaga el foco hasta que pase." },
+    { when = CAN, speaker = "Abuela Ana", set_flag = "story.chequelo.heard",
+      text = "Esta noche se va la luz, mijo. Si se atreve, vaya a la iglesia y vuélvase a pie a la casa de su mamá." },
+    { when = CAN, speaker = "Abuela Ana", text = "¿Va a ir esta noche?",
+      choices = {
+        { text = "Sí, abuela, voy", call = function() require("chequelo_day").ana_wants() end, next = {
+          { speaker = "Abuela Ana",
+            text = "Que Dios lo acompañe. Llévese el foco y no le conteste a nadie que lo llame." } } },
+        { text = "Otro día, abuela", next = {
+          { speaker = "Abuela Ana", text = "Está bien, mijo. Aquí estoy cuando quiera oírla otra vez." } } },
+      } },
   },
   -- Casa de Abuela Paula y Abuelo Pepe (maps/house_paula.tmx)
   abuela_paula = {

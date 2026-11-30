@@ -225,6 +225,7 @@ export const CALILES_X = EXT_PAVER_X1 + 1 + 10; // the barrio's street: 4-wide l
 export const CAL_THIRD_X = CALILES_X + 4 + 10 + 12 + 3 + 10, ENR_LANE_X = CAL_THIRD_X + 10; // third house west of the mouth; Tío Enrique's lane 4 tiles past its footpath
 // CASA DE ABUELA PAULA Y ABUELO PEPE: wooden house on the NORTH side, straight across the street from mama's house, set back by a ~15 m (8-tile, verge row included) fenced lane
 export const PAULA_X = MAMA_AT[0], PAULA_Y = SIDEWALK_N_Y - 1 - 7 - 6; // building 8x6, door faces the street
+export const ANA_X = PAULA_X - 10 - 8; // Casa de Abuela Ana (casa_3, 8 wide): 10 tiles (20 m) of grass between its wall and Paula's wall
 const PAULA_PX0 = PAULA_X - 3, PAULA_PX1 = PAULA_X + 10, PAULA_PY0 = PAULA_Y, PAULA_PY1 = SIDEWALK_N_Y - 1; // yard fence rectangle (14 wide)
 const PAULA_LANE = [PAULA_X + 3, PAULA_X + 4];
 const PAULA_PLAQUE_X = PAULA_LANE[1] + 1; // the name plaque (4 tiles wide) hangs in the fence just beside the gate
@@ -248,6 +249,7 @@ const PLAQUE_ELEMENTS = [
   plaque("berta", BERTA_X + 4, PL_N), plaque("maria_juvenal", AB_X + 12, PL_N), plaque("isabel", BAR_X + 15, PL_N), plaque("carmen", BAR_X + 35, PL_N), plaque("machillos", BAR_X + 44, PL_N),
   plaque("ingracia", AB_X + 4, PL_S), plaque("guarderia", BAR_X + 6, PL_S), plaque("caliles", CALILES_X + 4, PL_S), plaque("enrique", ENR_LANE_X + 2, PL_S),
   plaque("paula", PAULA_PLAQUE_X, PAULA_PY1),
+  plaque("ana", (() => { const c = Math.floor(doorRect("casa_3", ANA_X, PL_NORTH_Y).x / SIZE); return c - 4 >= ANA_X ? ANA_X : c + 2; })(), PL_N),
 ];
 // village sounds (emitters.lua: one fixed sound every `interval` seconds, so several emitters with co-prime intervals; `only` = time of day, `when` = flags)
 const emit = (name, sound, x, y, interval, only, extra = {}) => ({ id: `vida_${name}`, kind: "emitter", name, x: x * SIZE, y: y * SIZE,
@@ -295,7 +297,7 @@ const LAND_ELEMENTS = [
 ];
 // cables between the heads of the street lamps along the lastre (north head row = SIDEWALK_N_Y - 3, south = SIDEWALK_S_Y - 1)
 const POLE_X = CALILES_X + 10; // a utility pole (no lamp) on the south verge where the lamp column 490 is skipped: the cable continues over it
-const WIRE_SPANS = [["n", 465, 490], ["n", 490, 515], ["n", 515, 540], ["s", 465, POLE_X], ["s", POLE_X, 515], ["s", 515, 540], ["s", 540, 565]].map(([side, x0, x1]) => ({
+const WIRE_SPANS = [["n", 465, 490], ["n", 490, 515], ["s", 465, POLE_X], ["s", POLE_X, 515], ["s", 515, 540], ["s", 540, 565]].map(([side, x0, x1]) => ({
   id: `cable_${side}_${x0}_${x1}`, kind: "wire", row: side === "n" ? SIDEWALK_N_Y - 3 : SIDEWALK_S_Y - 1, x0, x1, a: x0 === POLE_X ? "poste_sur" : `farola_${side}_${x0}`, b: x1 === POLE_X ? "poste_sur" : `farola_${side}_${x1}` }));
 export const WIRE_CELLS = WIRE_SPANS.reduce((n, w) => n + (w.x1 - w.x0 - 1), 0);
 // ---- animals (vida sheet): hens and a rooster in Paula's and Tío Enrique's yards, dogs at the abastecedor, the bar and Paula's porch, cows and a horse in the potrero ----
@@ -330,6 +332,11 @@ const PLACE_ELEMENTS = [
   ...northHouse("abastecedor", AB_X, "abastecedor", `Abastecedor El Jardín. ${LAME}`, "Abastecedor El Jardín").filter((e) => e.id !== "abastecedor_puerta"),
   { id: "door_abastecedor", kind: "door", name: "door_abastecedor", ...doorRect("abastecedor", AB_X, PL_NORTH_Y), h: 12, props: { target_map: "maps/house_abastecedor.tmx", target_spawn: "inside_door", exit_spawn: "exit_abastecedor", prompt: "E: entrar" } },
   { id: "spawn_exit_abastecedor", kind: "spawn", name: "exit_abastecedor", x: doorRect("abastecedor", AB_X, PL_NORTH_Y).x + 16, y: doorRect("abastecedor", AB_X, PL_NORTH_Y).y + 24, facing: "down" },
+  // Casa de Abuela Ana: north side, 20 m west of Paula's; a real door (interior maps/house_ana.tmx), no "mirar la puerta"
+  ...northHouse("ana", ANA_X, "casa_3", "", null).filter((e) => e.id !== "ana_puerta"),
+  { id: "zona_ana", kind: "zone", zone: "casa_ana", x: (ANA_X - 1) * SIZE, y: (PL_NORTH_Y - 1) * SIZE, w: (placeW("casa_3") + 2) * SIZE, h: 8 * SIZE, title: "Casa de Abuela Ana", ambience: "pueblo" },
+  { id: "door_ana", kind: "door", name: "door_ana", ...doorRect("casa_3", ANA_X, PL_NORTH_Y), h: 12, props: { target_map: "maps/house_ana.tmx", target_spawn: "inside_door", exit_spawn: "exit_ana", prompt: "E: entrar" } },
+  { id: "spawn_exit_ana", kind: "spawn", name: "exit_ana", x: doorRect("casa_3", ANA_X, PL_NORTH_Y).x + 16, y: doorRect("casa_3", ANA_X, PL_NORTH_Y).y + 24, facing: "down" },
   ...northHouse("maria_juvenal", AB_X + 8, "casa_2", "Casa de María y Juvenal. No hay nadie."),
   ...northHouse("bar", BAR_X, "bar", `Bar Mata de Caña. ${LAME}`, "Bar Mata de Caña"),
   ...southBlock("ingracia", AB_X + 4 - 3, [{ id: "casa", n: "casa_3", line: "Casa de Doña Ingracia. No hay nadie." }], { title: "Casa de Doña Ingracia" }),
@@ -366,7 +373,7 @@ const PLACE_ELEMENTS = [
   { id: "lito_patio", kind: "path", surface: "lastre", x: LITO_AT[0], y: LITO_AT[1] + 5, w: placeW(LITO_N) + 3, h: PL_YARD },
   { id: "zona_lito", kind: "zone", zone: "casa_lito", x: (LITO_AT[0] - 1) * SIZE, y: (LITO_AT[1] - 1) * SIZE, w: (placeW(LITO_N) + 5) * SIZE, h: (PL_YARD + 7) * SIZE, title: "Casa de Lito", ambience: "pueblo" },
   { id: "door_paula", kind: "door", name: "door_paula", x: PAULA_DOOR.x, y: PAULA_DOOR.y, w: 32, h: 12, props: { target_map: "maps/house_paula.tmx", target_spawn: "inside_door", exit_spawn: "exit_paula", prompt: "E: entrar",
-    locked: "!mission.chequelo.next_day", locked_line: "Está cerrado. Hoy solo mamá está en casa." } },
+  } },
   { id: "spawn_exit_paula", kind: "spawn", name: "exit_paula", x: PAULA_X * SIZE + 64, y: PAULA_DOOR.y + 24, facing: "down" },
   { id: "zona_paula", kind: "zone", zone: "casa_paula", x: (PAULA_PX0 - 1) * SIZE, y: (PAULA_PY0 - 1) * SIZE, w: (PAULA_PX1 - PAULA_PX0 + 3) * SIZE, h: (PAULA_PY1 - PAULA_PY0 + 3) * SIZE, title: "Casa de Abuela Paula y Abuelo Pepe", ambience: "pueblo" },
   ...southBlock("enrique", ENR_LANE_X - 8, [{ id: "casa", n: "casa_2", line: "Casa de Tío Enrique. No hay nadie." }], { dy: 10, foot: false, yardTo: ENR_LANE_X + 1, title: "Casa de Tío Enrique" }),

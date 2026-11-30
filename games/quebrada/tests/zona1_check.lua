@@ -490,7 +490,7 @@ do -- placas con el nombre de las casas (hoja vida): la primera celda de cada ro
       end
     end
   end
-  check(n == 10, "deben ser 10 rotulos de casas en el mapa, hay " .. n)
+  check(n == 11, "deben ser 11 rotulos de casas en el mapa, hay " .. n)
 end
 local lamps = 0
 for _, o in ipairs(of_class("light")) do if o.name:match("^luz_farola_") then lamps = lamps + 1 end end
@@ -647,7 +647,7 @@ do -- la puerta de la casa de Abuela Paula y Abuelo Pepe, su spawn de salida, su
     check(d.props.target_spawn == "inside_door" and ptmx:find('name="inside_door"', 1, true) ~= nil, "door_paula: el spawn inside_door debe existir en house_paula.tmx")
     check(d.props.exit_spawn == "exit_paula" and spawn.exit_paula ~= nil, "door_paula: exit_spawn exit_paula debe existir en zona1")
     check(d.y == (Z.PAULA_Y - TOP + 6) * 16 and d.x + d.w / 2 == Z.PAULA_X * 16 + 64, "door_paula debe estar justo bajo la puerta dibujada de la casa de Paula")
-    check(d.props.locked == "!mission.chequelo.next_day", "door_paula: cerrada hasta el dia siguiente del chequelo")
+    check(d.props.locked == nil and d.props.locked_line == nil, "door_paula: siempre abierta (ya no hay candado del chequelo)")
   end
   if spawn.exit_paula then
     check(spawn.exit_paula.props.facing == "down", "exit_paula mira hacia abajo")
@@ -659,6 +659,28 @@ do -- la puerta de la casa de Abuela Paula y Abuelo Pepe, su spawn de salida, su
   check(exists("games/quebrada/scenes/house_paula.lua") and exists("games/quebrada/scripts/house_paula_player.lua"), "faltan scenes/house_paula.lua o scripts/house_paula_player.lua")
   local dl = read_file("games/quebrada/scripts/dialogues.lua")
   check(dl:find("abuela_paula = {", 1, true) ~= nil and dl:find("abuelo_pepe = {", 1, true) ~= nil, "dialogues.lua: faltan abuela_paula / abuelo_pepe")
+end
+do -- la puerta de la casa de Abuela Ana (cuenta el chequelo), su spawn de salida, su escena y su dialogo
+  local d = by_name.door_ana
+  check(d ~= nil and d.class == "door", "falta la puerta door_ana")
+  local atmx = read_file("games/quebrada/maps/house_ana.tmx")
+  if d then
+    check(d.props.target_map == "maps/house_ana.tmx" and exists("games/quebrada/" .. d.props.target_map), "door_ana: target_map maps/house_ana.tmx (debe existir)")
+    check(d.props.target_spawn == "inside_door" and atmx:find('name="inside_door"', 1, true) ~= nil, "door_ana: el spawn inside_door debe existir en house_ana.tmx")
+    check(d.props.exit_spawn == "exit_ana" and spawn.exit_ana ~= nil, "door_ana: exit_spawn exit_ana debe existir en zona1")
+    check(d.y == (Z.SIDEWALK_N_Y - 1) * 16 and d.x + d.w / 2 == Z.ANA_X * 16 + 48, "door_ana debe estar justo bajo la puerta dibujada de la casa de Ana (ANA_X)")
+    check(d.props.locked == nil, "door_ana: siempre abierta")
+  end
+  if spawn.exit_ana then
+    check(spawn.exit_ana.props.facing == "down", "exit_ana mira hacia abajo")
+    check(kind_at(spawn.exit_ana.x // 16, spawn.exit_ana.y // 16) == "lastre", "exit_ana debe caer en el camino de lastre")
+  end
+  check(Z.PAULA_X - Z.ANA_X >= 18, "la casa de Ana debe dejar cesped entre su muro y el de Paula")
+  local as = read_file("games/quebrada/scripts/house_ana_scene.lua")
+  check(as:find('map = "maps/house_ana.tmx"', 1, true) ~= nil and as:find('["maps/zona1.tmx"] = "scenes/main.lua"', 1, true) ~= nil, "house_ana_scene.lua: su mapa y la vuelta a zona1")
+  check(read_file("games/quebrada/scripts/zona1_scene.lua"):find('["maps/house_ana.tmx"] = "scenes/house_ana.lua"', 1, true) ~= nil, "zona1_scene.lua debe conocer la escena de la casa de Ana")
+  check(exists("games/quebrada/scenes/house_ana.lua") and exists("games/quebrada/scripts/house_ana_scene.lua"), "faltan scenes/house_ana.lua o scripts/house_ana_scene.lua")
+  check(read_file("games/quebrada/scripts/dialogues.lua"):find("abuela_ana = {", 1, true) ~= nil, "dialogues.lua: falta abuela_ana")
 end
 -- la escena de la casa vuelve a zona1 (@return) y zona1_scene la conoce
 local hs = read_file("games/quebrada/scripts/house_scene.lua")

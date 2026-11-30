@@ -1,7 +1,7 @@
 -- Arranque de la partida (el motor siempre arranca scenes/main.lua):
 --   * al abrir el juego, si hay partida guardada se continua automaticamente (la tecla 7 sigue sirviendo);
 --   * sin partida, o con la tecla 8 ("nueva partida", borra el progreso), empieza en la casa de mama
---     (chequelo_day.lua).
+--     (chequelo_day.lua): mama pide las papas; el chequelo es opcional (Abuela Ana).
 -- No actua con la mision empezada ni con el atajo de la tecla z (zona1.demo_start).
 local ws = require("world_state")
 local missions = require("missions")
@@ -43,6 +43,6 @@ update = function()
       if scene then load_scene(scene); return end
       print("[save] no se pudo continuar: " .. tostring(err))
     end
-    if missions.state("chequelo") == "none" then start_new_game() end
+    if missions.state("papas") == "none" and missions.state("chequelo") == "none" then start_new_game() end
   end
 end

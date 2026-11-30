@@ -76,7 +76,7 @@ lua5.3 games/quebrada/tools/validate_legends.lua [root]
 
 Errors: repeated or missing id, rules without `line`, invalid unlock keys, targets with
 no legend (unless `pending`), dead ends (no valid `next` and no `final`), legends not
-reachable from the root (`chequelo`). Warnings: long lines, no default rule, unlocks not
+reachable from the root (`chequelo`; the chequelo is optional now, opened by talking to Abuela Ana, while the game starts with the `papas` errand). Warnings: long lines, no default rule, unlocks not
 used by any `locked` in the maps. The exit code is 1 on errors. It does not load
 `story.lua`. In game, `leads.validate()` prints the same checks when the scene starts.
 

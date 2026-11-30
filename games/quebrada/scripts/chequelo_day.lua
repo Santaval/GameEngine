@@ -1,9 +1,9 @@
--- Inicio de la partida (issue #82, refinado): el jugador nace en la casa de mama, de dia.
---   1. mama: "ya alistate que tienes que ir a misa"  (on_start de la casa)
---   2. un indicador senala la puerta de salida
---   3. al ir a la puerta, mama lo detiene: avisa de la luz y pregunta si quiere oir la historia (decision)
---   4. sin preguntar por la mision: bendicion, la mision se acepta sola y fundido a la iglesia,
---      donde la llegada a walk_start empieza la noche.
+-- Inicio de la partida y noche del chequelo (issue #82, rehecho): el jugador nace en la casa de mama, de dia.
+--   1. mama lo saluda y le pide las papas al abastecedor (on_start de la casa): el mandado `papas` es lo primero.
+--   2. el chequelo es OPCIONAL: Abuela Ana (maps/house_ana.tmx, dialogues.lua abuela_ana) cuenta la historia y,
+--      si el jugador quiere ir esta noche, after_ana (dialogue.on_end.abuela_ana) le da el foco, acepta la mision
+--      y funde a la iglesia, donde la llegada a walk_start empieza la noche.
+--   3. al rendirse (give_up) o terminar la noche, mama lo recibe en casa y amanece.
 -- Pegamento entre dialogos, historia, guardado y fundido; la logica de la mision esta en mission_defs.lua.
 -- Los requires de los dialogos van dentro de las funciones (dialogues.lua pide este modulo).
 -- Docs: games/quebrada/docs/missions.md
@@ -17,28 +17,32 @@ local tod = require("time_of_day")
 
 local M = {}
 
-M.FOCO_SHELF = { x = 96, y = 24 } -- linterna de maps/house_mama.tmx (x 88-104, y 24)
-M.EXIT_DOOR = { x = 96, y = 128 } -- puerta de salida de maps/house_mama.tmx (centro del borde superior del rect)
-
-local want_story = false -- el jugador pidio oir la historia
-local stage = nil        -- nil | "listening" (esperando que termine la historia) | "morning"
+local ana_go = false -- el jugador dijo "si, voy esta noche" a Abuela Ana
+local stage = nil        -- nil | "morning" | "dawn_simio" | "dawn_chequelo"
 local clock = 0
 
 -- La historia entra en la libreta aunque el jugador nunca la haya escuchado
-local function record_story()
+function M.record_story()
   if not ws.has("story.chequelo.started") then
     ws.set("story.chequelo.started", true)
     libreta.notify() -- historia nueva en la libreta (issue #80)
   end
 end
 
--- Mision aceptada (sin preguntar), guardado y fundido a la puerta de la iglesia
+-- Mision aceptada (desde ofrecida, sin ofrecer o fallida), guardado y fundido a la puerta de la iglesia
 local function go_to_church()
-  missions.offer("chequelo")
-  missions.accept("chequelo")
+  local st = missions.state("chequelo")
+  if st == "none" then missions.offer("chequelo"); st = "offered" end
+  if st == "offered" then
+    missions.accept("chequelo")
+  elseif st == "failed" then
+    ws.set("chequelo.ending", nil)
+    missions.jump("chequelo", "accepted") -- reintento tras rendirse: fail solo sale de accepted/night_active
+    ws.set("chequelo.accepted", true)
+  end
   ws.set("mama.avisada", true)
-  ws.set("intro.bendecido", true)
-  record_story()
+  ws.set("chequelo.contada", true)
+  M.record_story()
   if player_walker then player_walker.input = function() return 0, 0, false end end
   fade.start_out(function()
     ws.set_ctx({ arrival = { map = "maps/zona1.tmx", spawn = "default" } })
@@ -47,23 +51,43 @@ local function go_to_church()
   end)
 end
 
-local function bless()
-  local s = dialogue.scripts.mama_bendicion
-  if not dialogue.start(s, { on_end = go_to_church }) then go_to_church() end
+-- Se puede empezar el chequelo: de dia, sin mision en curso ni mandados nocturnos, sin fundido
+function M.can_start()
+  if tod.get() ~= "day" then return false end
+  local s = missions.state("chequelo")
+  if s ~= "none" and s ~= "offered" and s ~= "failed" then return false end
+  if missions.state("pagar_maria") == "accepted" or missions.state("volver_casa") == "accepted" then return false end
+  if ws.has("regreso.pendiente") or ws.has("volver.pendiente") then return false end
+  if fade.is_active() then return false end
+  return true
 end
 
--- Eleccion "Si, quiero oirla" del dialogo mama_luz
-function M.want_story() want_story = true end
+-- Eleccion "Si, voy" del dialogo abuela_ana: se actua al terminar la conversacion (after_ana)
+function M.ana_wants() ana_go = true end
 
--- Fin del aviso de mama: con la historia pedida se escucha primero; si no, bendicion directa
-local function after_warning()
-  if want_story then
-    want_story = false
-    stage = "listening"
-    require("story").listen("chequelo")
-  else
-    bless()
-  end
+-- Fin de la conversacion con Abuela Ana (dialogue.on_end.abuela_ana)
+function M.after_ana()
+  if not ana_go then return end
+  ana_go = false
+  if not M.can_start() then return end
+  local tools = require("tools")
+  if not tools.has("foco") then tools.give("foco") end
+  M.record_story()
+  go_to_church()
+end
+
+-- Rendirse tras ser encontrado: mision fallida y a casa, donde mama lo recibe
+function M.give_up()
+  ws.set("regreso.pendiente", true)
+  missions.fail("chequelo")
+  M.go_home()
+end
+
+-- Mama pide las papas: ofrecida y aceptada, con guardado
+function M.offer_papas()
+  missions.offer("papas")
+  missions.accept("papas")
+  save.autosave()
 end
 
 -- Regreso de la noche: fundido a la casa de mama, donde ella lo recibe (on_start -> regreso)
@@ -90,7 +114,7 @@ local function morning(clear_flag, next_stage)
   end)
 end
 
--- Paso 1 (on_start de la casa): solo de dia y mientras no se haya ido a misa
+-- on_start de la casa: recibimientos tras la noche o el simio; al empezar la partida, mama pide las papas
 function M.on_start()
   -- Llego a casa tras vencer al simio (walkback.lua): mama lo recibe y amanece (otro flag: no reusar regreso.pendiente)
   if ws.has("volver.pendiente") then
@@ -99,31 +123,21 @@ function M.on_start()
     return
   end
   if ws.has("regreso.pendiente") then
-    local function next_day() morning("regreso.pendiente", "morning") end
+    local function next_day()
+      morning("regreso.pendiente", missions.state("papas") == "none" and "morning" or "dawn_chequelo")
+    end
     if not dialogue.start(dialogue.scripts.mama_regreso, { on_end = next_day }) then next_day() end
     return
   end
-  if ws.has("intro.bendecido") or ws.has("intro.alistado") or tod.get() ~= "day" then return end
-  if missions.state("chequelo") ~= "none" then return end
-  dialogue.start(dialogue.scripts.mama_alistate, { on_end = function() ws.set("intro.alistado", true) end })
+  if tod.get() ~= "day" then return end
+  if missions.state("papas") ~= "none" then return end
+  local c = missions.state("chequelo")
+  if c == "accepted" or c == "night_active" then return end
+  if not dialogue.start(dialogue.scripts.mama_papas, { on_end = M.offer_papas }) then M.offer_papas() end
 end
 
-local function pending_exit()
-  return ws.has("intro.alistado") and not ws.has("intro.bendecido") and missions.state("chequelo") == "none"
-end
-
--- Pasos 2 y 3 (cfg.on_door): la puerta de salida no sale; mama avisa. Devuelve true si consume la puerta
-function M.on_door(door)
-  local p = door and door.properties or {}
-  if p.target_map ~= "@return" or not pending_exit() then return false end
-  -- Sin el foco no sale: mama lo manda a tomarlo de la repisa
-  if not require("tools").has("foco") then
-    dialogue.start(dialogue.scripts.mama_foco)
-    return true
-  end
-  dialogue.start(dialogue.scripts.mama_luz, { on_end = after_warning })
-  return true
-end
+-- La puerta de salida ya no se detiene (el chequelo es opcional); se conserva para el cableado de house_scene
+function M.on_door() return false end
 
 -- Flags de la caminata de la noche (los mismos que limpia chequelo_triggers.walk_start)
 local WALK_FLAGS = {
@@ -152,13 +166,14 @@ function M.on_caught()
   if not dialogue.start(dialogue.scripts.chequelo_fallo, opts) then M.restart_night() end
 end
 
--- Cada frame (cfg.on_tick): indicador sobre la puerta y espera del fin de la historia
+-- Cada frame (cfg.on_tick): cierres de la manana siguiente
 function M.tick(dt)
   clock = clock + dt
-  if stage == "dawn_simio" then
+  if stage == "dawn_simio" or stage == "dawn_chequelo" then
     if not tod.is_busy() and not fade.is_active() and not dialogue.is_open() then
+      local which = stage
       stage = nil
-      ws.set("volver.cerrado", true)
+      ws.set(which == "dawn_simio" and "volver.cerrado" or "chequelo.cerrado", true)
       save.autosave()
     end
     return
@@ -166,30 +181,12 @@ function M.tick(dt)
   if stage == "morning" then
     if not tod.is_busy() and not fade.is_active() and not dialogue.is_open() then
       stage = nil
-      dialogue.start(dialogue.scripts.mama_papas, {
-        on_end = function()
-          missions.offer("papas")
-          missions.accept("papas")
-          save.autosave()
-        end,
-      })
+      if not dialogue.start(dialogue.scripts.mama_papas, { on_end = M.offer_papas }) then M.offer_papas() end
     end
-    return
-  end
-  if stage == "listening" then
-    local story = require("story")
-    if not story.is_open() and not dialogue.is_open() then
-      stage = nil
-      bless()
-    end
-    return
-  end
-  if pending_exit() and not dialogue.is_open() and not fade.is_active() then
-    local bob = math.floor(math.sin(clock * 5) * 2 + 0.5)
-    -- Primero el foco (linterna de la repisa); con el foco en mano, la puerta
-    local at = require("tools").has("foco") and M.EXIT_DOOR or M.FOCO_SHELF
-    draw_text_world(at.x - 3, at.y - 20 + bob, "v", "default", 255, 220, 80, 255)
   end
 end
+
+-- Abuela Ana: al terminar la conversacion, si dijo que va esta noche, empieza el chequelo
+dialogue.on_end.abuela_ana = M.after_ana
 
 return M

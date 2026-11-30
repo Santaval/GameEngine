@@ -254,6 +254,27 @@
    <property name="solid" type="bool" value="true"/>
   </properties>
  </tile>
+ <tile id="36">
+  <properties>
+   <property name="name" value="vida_rotulo_ana_0_0"/>
+   <property name="layer" value="ysort"/>
+   <property name="solid" type="bool" value="true"/>
+  </properties>
+ </tile>
+ <tile id="37">
+  <properties>
+   <property name="name" value="vida_rotulo_ana_1_0"/>
+   <property name="layer" value="ysort"/>
+   <property name="solid" type="bool" value="true"/>
+  </properties>
+ </tile>
+ <tile id="38">
+  <properties>
+   <property name="name" value="vida_rotulo_ana_2_0"/>
+   <property name="layer" value="ysort"/>
+   <property name="solid" type="bool" value="true"/>
+  </properties>
+ </tile>
  <tile id="64">
   <properties>
    <property name="name" value="vida_gallina_a"/>

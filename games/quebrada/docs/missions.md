@@ -102,14 +102,15 @@ resolves, even if the story never reaches its closing lines.
 
 ## Inicio de la partida (refinado)
 
-La partida nueva arranca en la casa de mamá (`scripts/new_game.lua`, entidad de `scenes/main.lua`; no actúa con partida cargada ni con el atajo `z`). Flujo (`scripts/chequelo_day.lua`):
+La partida nueva arranca en la casa de mamá (`scripts/new_game.lua`, entidad de `scenes/main.lua`; no actúa con partida cargada ni con el atajo `z`). La guarda de arranque exige `papas` y `chequelo` en `none`. El juego abre con los mandados, no con el chequelo (`scripts/chequelo_day.lua`):
 
-1. Mamá: "Mijo, ya alístate que tienes que ir a misa." (`on_start` de la casa).
-2. Una flecha "v" parpadea sobre la puerta de salida.
-3. Al usar la puerta (`cfg.on_door` del controlador) mamá avisa de la luz y pregunta si quieres oír la historia. Si dices sí, suena la grabación (con su saludo y cierre).
-4. Sin preguntar por la misión: bendición, la misión se ofrece y acepta sola (`mama.avisada`, `intro.bendecido`), se guarda y fundido a la puerta de la iglesia, donde `walk_start` empieza la noche.
+1. Mamá habla en cuanto empieza el día (`on_start` de la casa): "Buenos días, mijo. Ya se levantó, qué bueno." (`mama_papas`) y le pide las papas.
+2. Al terminar el diálogo se ofrece y acepta `papas` (`offer_papas`) y se autoguarda. No hay flecha en la puerta, ni foco obligatorio, ni bendición, ni ida a la iglesia.
+3. `papas` sigue su cadena de mandados (`scripts/mandados.lua`).
 
-Ya no hay rechazo en este flujo; `on_reject` y los textos de "quedarse en casa" quedan por si se reutilizan.
+El chequelo es ahora una misión **opcional**, que cuenta Abuela Ana (`maps/house_ana.tmx`, diálogo `abuela_ana`, sin audio): de día y si `can_start()` se cumple (chequelo `none`/`offered`/`failed`, sin `pagar_maria` ni `volver_casa` aceptadas, sin `regreso.pendiente` ni `volver.pendiente`, sin fundido), cuenta la historia y pregunta "¿Va a ir esta noche?". Si dices "Sí, abuela, voy" (`ana_wants`), al terminar el diálogo `after_ana` da el foco si falta, marca `story.chequelo.started` (`record_story`), la misión se ofrece y acepta (`mama.avisada`, `chequelo.contada`) y fundido a la puerta de la iglesia, donde `walk_start` empieza la noche. "Otro día, abuela" no rechaza la misión. En la noche (`night_active`) Ana te manda a casa; con la misión `done` comenta que el chequelo anda. Mamá, si el chequelo sigue `none` y `papas` está `done`, avisa: "Su abuela Ana preguntó por usted."
+
+Rendirse durante la noche (`chequelo_fallo`, "Rendirme") llama `chequelo_day.give_up()`: `regreso.pendiente`, `chequelo` pasa a `failed` y vuelta a casa; `mama_regreso` abre con el susto. El chequelo `failed` puede reintentarse hablando de nuevo con Ana.
 
 ## Volver a casa de noche: el simio de los Caliles (`volver_casa`)
 

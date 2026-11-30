@@ -22,7 +22,10 @@ return {
     end,
     on_fail = function()
       ws.set("chequelo.ending", "failed")
-      require("time_of_day").set("day", { title = "Amanece..." })
+      -- Rendirse lleva a casa (regreso.pendiente): el amanecer lo pone chequelo_day tras hablar con mama
+      if not ws.has("regreso.pendiente") then
+        require("time_of_day").set("day", { title = "Amanece..." })
+      end
     end,
   },
   -- Mandado de la manana siguiente (chequelo_day.lua): mama pide papas para la olla de carne.

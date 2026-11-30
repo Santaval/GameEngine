@@ -10,7 +10,7 @@ Subtítulos (`.srt`) de las grabaciones de `sounds/stories/`, para usarlos despu
 | Los come-monos (Lito) | `come-mono.mp3` (80,5 s) | `come-mono.srt` | Quitados `[Speaker 0]` y `[ríe]`; el cue largo (20,6-80,4 s) se partió en frases con tiempos proporcionales al número de caracteres. |
 | | `mono-completo.mp3` (5:12) | `mono.completo.srt` | Original sin recortar; termina con "Gracias, amigos. Se despide Tauro." |
 
-Falta la transcripción de `chequelo.mp3` (Lito): no se ha pasado todavía.
+Falta la transcripción de `chequelo.mp3` (Lito): no se ha pasado todavía. Ese audio ya no se reproduce en el juego (Abuela Ana cuenta el chequelo en diálogo); el archivo queda en `sounds/stories/`.
 
 ## Formato
 SRT estándar: índice, `HH:MM:SS,mmm --> HH:MM:SS,mmm` y el texto. Se quitó la etiqueta `[Speaker 0]`; las anotaciones de sonido entre corchetes (`[gritos de niño recurrentes]`, `[sonido de fricción]`) se mantienen.

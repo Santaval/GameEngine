@@ -56,7 +56,7 @@ spliced, then the next line is selected.
 - `dialogue.register_script(name, script)`: adds or replaces a script.
 - `dialogue.on_end[npc] = fn(results)`: called when a conversation started by that NPC's
   `npc` property ends (`attach` passes it as `opts.on_end`). `scripts/chequelo_day.lua`
-  registers `mama` here (issue #82). Other modules that start dialogues can also pass
+  registers `abuela_ana` here (`after_ana`: if she said yes, foco + church); `mama` no longer has the old intro handlers. Other modules that start dialogues can also pass
   `{ on_end = fn }` to `dialogue.start`.
 - `dialogue.update(dt)`: updates and draws the box. The town controller calls it
   after the door and interaction logic, so the key press that closes a dialogue
@@ -116,3 +116,7 @@ See [consequences.md](consequences.md).
 
 `npc = abuela_paula` and `npc = abuelo_pepe` (interactables in `maps/house_paula.tmx`) have scripts in `scripts/dialogues.lua`: Abuela Paula warns about the monte during the Chequelo night (`when = mission_is("chequelo", "night_active")`) and otherwise talks about the coffee and her crochet;
 Abuelo Pepe talks about the old monte and the cafetal. No flags or missions; they are placeholder figures (`figure = "r,g,b"`) like mama.
+
+## Abuela Ana
+
+`npc = abuela_ana` (interactable in `maps/house_ana.tmx`) has the script `abuela_ana` in `scripts/dialogues.lua`: during the night she sends you home; once `chequelo` is `done` she says the chequelo is real; when `chequelo_day.can_start()` is false she asks you to come back by day; otherwise she tells the chequelo story (no audio) and asks "¿Va a ir esta noche?". "Sí, abuela, voy" calls `chequelo_day.ana_wants()` and the `on_end` handler `after_ana` starts the walk to the church; "Otro día, abuela" just closes (it does not reject the mission). Mama's old scripts `mama_alistate`, `mama_foco`, `mama_luz` and `mama_bendicion` were removed; `mama_papas` is now the opening line of the game.

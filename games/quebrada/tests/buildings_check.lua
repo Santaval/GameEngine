@@ -208,7 +208,7 @@ end
 for _, g in ipairs({ "collision", "doors", "spawns", "zones", "interactables", "seats" }) do
   check(htmx:match('<objectgroup id="%d+" name="' .. g .. '"') ~= nil, HOUSE .. ": falta el grupo " .. g)
 end
-check(htmx:match('name="mama"[^>]*>%s*<properties>.-<property name="story" value="chequelo"/>') ~= nil, HOUSE .. ": mama pierde story=chequelo")
+check(htmx:find('value="chequelo"', 1, true) == nil and htmx:find("mama_historia", 1, true) == nil, HOUSE .. ": el chequelo ya no lo cuenta mama (ahora Abuela Ana)")
 check(htmx:match('<property name="sleep" type="bool" value="true"/>') ~= nil, HOUSE .. ": cama pierde sleep")
 check(htmx:match('<property name="target_map" value="@return"/>') ~= nil, HOUSE .. ": door_out pierde @return")
 check(htmx:match('name="seat_mama" class="seat"') ~= nil, HOUSE .. ": seat_mama sin class seat")
@@ -261,6 +261,37 @@ do
   check(n_wall == 32, "el muro de la casa de Paula debe tener 32 celdas (16x2), tiene " .. n_wall)
   check(n_int >= 30 and n_int <= 96, "los muebles de la casa de Paula deben ser entre 30 y 96 celdas, hay " .. n_int)
   check(by_name.casa_paula_wall_0_0 ~= nil and by_name.casa_paula_wall_15_1 ~= nil, "faltan las esquinas del muro de la casa de Paula")
+end
+
+-- house_ana.tmx (generado): la casa de Abuela Ana (cuenta el chequelo), 16x11 tiles
+do
+  local ANA = "games/quebrada/maps/house_ana.tmx"
+  local atmx, al = parse_map(ANA)
+  resolves(ANA, al)
+  for _, n in ipairs({ "floor", "walls", "furniture" }) do check(al[n] ~= nil, ANA .. ": falta la capa " .. n) end
+  check(al.walls and al.walls.props.ysort == "true" and al.furniture and al.furniture.props.ysort == "true", ANA .. ": walls y furniture ysort")
+  check(atmx:match('<property name="surface" value="madera"/>') ~= nil, ANA .. ": falta surface=madera del mapa")
+  local aw_, ah_ = tonumber(attr(atmx:match("<map ([^>]*)>"), "width")), tonumber(attr(atmx:match("<map ([^>]*)>"), "height"))
+  check(aw_ == 16 and ah_ == 11, ANA .. ": debe medir 16x11 tiles (" .. tostring(aw_) .. "x" .. tostring(ah_) .. ")")
+  for _, r in ipairs({ { 10, "door_out" }, { 15, "inside_door" }, { 20, "abuela" }, { 16, "zone_casa_ana" }, { 5, "mesa" },
+                       { 1, "wall_top" }, { 2, "wall_bottom" }, { 3, "wall_left" }, { 4, "wall_right" }, { 30, "seat_abuela" } }) do
+    check(atmx:match('<object id="' .. r[1] .. '" name="' .. r[2] .. '"') ~= nil, ANA .. ": falta el objeto " .. r[1] .. " " .. r[2])
+  end
+  for _, g in ipairs({ "collision", "doors", "spawns", "zones", "interactables", "seats" }) do
+    check(atmx:match('<objectgroup id="%d+" name="' .. g .. '"') ~= nil, ANA .. ": falta el grupo " .. g)
+  end
+  check(atmx:match('<property name="target_map" value="@return"/>') ~= nil, ANA .. ": door_out pierde @return")
+  check(atmx:match('<property name="npc" value="abuela_ana"/>') ~= nil, ANA .. ": falta el npc abuela_ana")
+  check(atmx:match('<property name="ambience" value="casa"/>') ~= nil, ANA .. ": la zona debe tener ambience=casa")
+  check(atmx:find('story', 1, true) == nil, ANA .. ": el cuento va por el dialogo abuela_ana, no por story=")
+  local max_id_, seen_ = 0, {}
+  for oid in atmx:gmatch('<object id="(%d+)"') do
+    oid = tonumber(oid)
+    check(not seen_[oid], ANA .. ": id de objeto repetido " .. oid)
+    seen_[oid] = true
+    if oid > max_id_ then max_id_ = oid end
+  end
+  check(tonumber(attr(atmx:match("<map ([^>]*)>"), "nextobjectid")) > max_id_, ANA .. ": nextobjectid debe ser mayor que " .. max_id_)
 end
 
 if failures > 0 then

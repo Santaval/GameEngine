@@ -105,6 +105,7 @@ sheet cells: `<name>_int_<cx>_<cy>` (non-empty cells, ids from `intBase`, error 
 `interior_map.mjs` builds the TMX (`interiorLayers(name)`, `renderInterior(name)`).
 
 - `casa_mama` (12x9, `maps/house_mama.tmx`): furniture ids rows 20-22, plaster wall row 23.
+- `casa_paula`/Ana: the house of Abuela Ana (`maps/house_ana.tmx`, `buildAnaTmx()` in `interior_map.mjs`) is a copy of the Paula layout (`interiorLayers("casa_paula")`, same tiles, no catalog change) with `abuela_ana` in the rocking chair, no abuelo, zone `casa_ana` (ambience `casa`), interactables abuela (id 20, `npc abuela_ana`), fogón, fotos, altar, cama, greca, and the seat `seat_abuela`. `house_mama.tmx` no longer has the `mama_historia` story interactable.
 - `casa_paula` (16x11 = 256x176 px, `maps/house_paula.tmx`): furniture rows 42-47 (58 cells used of 96), wood-plank back wall rows 48-49 (16x2). Wood stove with pot and kettle, firewood, clay jar, table with a check oilcloth, greca, cups and bread basket,
   Abuela's rocking chair with a crochet basket, Abuelo's bench and the radio on a small table, a bed with a granny-square blanket; on the wall: turquoise-shuttered window, old photographs, calendar, saints' shelf with candles, machete and straw hat, garlic and chili strings, the stove pipe.
   Objects: collision rects, `door_out` (`@return`), spawn `inside_door`, zone `casa_paula` (ambience `casa`), interactables (`abuela` = `npc abuela_paula`, `abuelo` = `npc abuelo_pepe`, fogón, fotos, altar, radio, calendario, cama (no `sleep`), greca) and two seats.
