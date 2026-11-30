@@ -228,11 +228,24 @@ export const PAULA_X = MAMA_AT[0], PAULA_Y = SIDEWALK_N_Y - 1 - 7 - 6; // buildi
 export const ANA_X = PAULA_X - 10 - 8; // Casa de Abuela Ana (casa_3, 8 wide): 10 tiles (20 m) of grass between its wall and Paula's wall
 const PAULA_PX0 = PAULA_X - 3, PAULA_PX1 = PAULA_X + 10, PAULA_PY0 = PAULA_Y, PAULA_PY1 = SIDEWALK_N_Y - 1; // yard fence rectangle (14 wide)
 const PAULA_LANE = [PAULA_X + 3, PAULA_X + 4];
+// FOOTBRIDGE behind Paula's yard (2 wooden planks wide, cols PAULA_PX0+1..+2): the yard's north fence has a gap there; it crosses the quebrada to the FINCA SAN LUIS on the north bank.
+// Deck rows rb0..rb1 (rb1 = the bank row just above the fence, rb0 = 2 rows past the north bank); rails on the cols beside the deck (concrete curb under them), a post at each end.
+export const FOOT = (() => {
+  const deckW = PAULA_PX0 + 1, deckE = deckW + 1, railW = deckW - 1, railE = deckE + 1;
+  let wr0 = Infinity, wr1 = -Infinity;
+  for (let r = RIVER.rMin; r <= RIVER.rMax; r++) for (let x = railW; x <= railE; x++) if (RIVER.isWater(x, r)) { wr0 = Math.min(wr0, r + TOP_PAD); wr1 = Math.max(wr1, r + TOP_PAD); }
+  const rb1 = PAULA_PY0 - 1;
+  if (wr1 + 1 > rb1) throw new Error(`footbridge: the water reaches row ${wr1}, the deck needs a bank row above the fence (row ${PAULA_PY0})`);
+  return { deckW, deckE, railW, railE, wr0, wr1, rb0: wr0 - 3, rb1 };
+})();
+// FINCA SAN LUIS (Don Enrique's legend of the man in the white shirt): a wire-fenced potrero on the north bank, its gate straight in front of the footbridge
+export const SANLUIS = { x0: 546, x1: 574, y0: 70, y1: FOOT.wr0 - 5, gate: [FOOT.deckW, FOOT.deckE] };
 const PAULA_PLAQUE_X = PAULA_LANE[1] + 1; // the name plaque (4 tiles wide) hangs in the fence just beside the gate
+// (the two fence_gap cells at the west end of the north row open the way to the footbridge)
 const paulaFence = () => {
   const cells = [], add = (name, x, y) => cells.push({ name, at: [x, y] });
   add("wire_corner_es", PAULA_PX0, PAULA_PY0); add("wire_corner_ws", PAULA_PX1, PAULA_PY0); add("wire_corner_en", PAULA_PX0, PAULA_PY1); add("wire_corner_wn", PAULA_PX1, PAULA_PY1);
-  for (let x = PAULA_PX0 + 1; x < PAULA_PX1; x++) { if (x < PAULA_X || x >= PAULA_X + 8) add("wire_h", x, PAULA_PY0); if (x < PAULA_PLAQUE_X || x >= PAULA_PLAQUE_X + 4) add(x === PAULA_LANE[0] || x === PAULA_LANE[1] ? "fence_gap" : "wire_h", x, PAULA_PY1); }
+  for (let x = PAULA_PX0 + 1; x < PAULA_PX1; x++) { if (x < PAULA_X || x >= PAULA_X + 8) add(x === PAULA_PX0 + 1 || x === PAULA_PX0 + 2 ? "fence_gap" : "wire_h", x, PAULA_PY0); if (x < PAULA_PLAQUE_X || x >= PAULA_PLAQUE_X + 4) add(x === PAULA_LANE[0] || x === PAULA_LANE[1] ? "fence_gap" : "wire_h", x, PAULA_PY1); }
   for (let y = PAULA_PY0 + 1; y < PAULA_PY1; y++) { add("wire_v", PAULA_PX0, y); add("wire_v", PAULA_PX1, y); }
   return cells;
 };
@@ -249,6 +262,7 @@ const PLAQUE_ELEMENTS = [
   plaque("berta", BERTA_X + 4, PL_N), plaque("maria_juvenal", AB_X + 12, PL_N), plaque("isabel", BAR_X + 15, PL_N), plaque("carmen", BAR_X + 35, PL_N), plaque("machillos", BAR_X + 44, PL_N),
   plaque("ingracia", AB_X + 4, PL_S), plaque("guarderia", BAR_X + 6, PL_S), plaque("caliles", CALILES_X + 4, PL_S), plaque("enrique", ENR_LANE_X + 2, PL_S),
   plaque("paula", PAULA_PLAQUE_X, PAULA_PY1),
+  plaque("san_luis", SANLUIS.gate[1] + 2, SANLUIS.y1 + 1),
   plaque("ana", (() => { const c = Math.floor(doorRect("casa_3", ANA_X, PL_NORTH_Y).x / SIZE); return c - 4 >= ANA_X ? ANA_X : c + 2; })(), PL_N),
 ];
 // village sounds (emitters.lua: one fixed sound every `interval` seconds, so several emitters with co-prime intervals; `only` = time of day, `when` = flags)
@@ -284,6 +298,14 @@ const LAND_ELEMENTS = [
   { id: "potrero_portón", kind: "path", surface: "lastre", x: POTRERO.gate[0], y: POTRERO.y1, w: 2, h: SIDEWALK_N_Y - POTRERO.y1 + 1 },
   ...[[POTRERO.x0 + 8, POTRERO.y0 + 5], [POTRERO.x0 + 40, POTRERO.y0 + 3], [POTRERO.x1 - 6, POTRERO.y1 - 4]].map(([x, y], i) => ({ id: `potrero_arbol_${i + 1}`, kind: "tree", tree: "guanacaste", at: [x, y] })),
   ...[["weeds", 20], ["rock", 6], ["stump", 4]].map(([name, count]) => ({ id: `potrero_${name}`, kind: "scatter", rect: [POTRERO.x0 + 1, POTRERO.y0 + 1, POTRERO.x1 - 1, POTRERO.y1 - 1], name, count, seed: `pot_${name}` })),
+  // ---- FINCA SAN LUIS: the potrero of the legend of the man in the white shirt (north bank, behind Abuela Paula's) ----
+  stampOf("sanluis_cerca", "objects", wireFenceRect(SANLUIS.x0, SANLUIS.y0, SANLUIS.x1, SANLUIS.y1, SANLUIS.gate)),
+  { id: "sanluis_camino", kind: "path", surface: "lastre", x: SANLUIS.gate[0], y: SANLUIS.y1, w: 2, h: FOOT.rb0 - SANLUIS.y1 },
+  ...[[SANLUIS.x0 + 5, SANLUIS.y0 + 4], [SANLUIS.x1 - 4, SANLUIS.y0 + 5], [SANLUIS.x0 + 4, SANLUIS.y1 - 4]].map(([x, y], i) => ({ id: `sanluis_arbol_${i + 1}`, kind: "tree", tree: "guanacaste", at: [x, y] })),
+  ...[["weeds", 16], ["rock", 4], ["stump", 2]].map(([name, count]) => ({ id: `sanluis_${name}`, kind: "scatter", rect: [SANLUIS.x0 + 1, SANLUIS.y0 + 1, SANLUIS.x1 - 1, SANLUIS.y1 - 1], name, count, seed: `sl_${name}` })),
+  { id: "sanluis_yegua", kind: "object", name: "vida_caballo", at: [SANLUIS.x1 - 8, SANLUIS.y0 + 8] },
+  { id: "sanluis_ternera", kind: "object", name: "vida_vaca_pinta", at: [SANLUIS.x1 - 11, SANLUIS.y0 + 10] },
+  { id: "zona_san_luis", kind: "zone", zone: "san_luis", x: (SANLUIS.x0 - 1) * SIZE, y: (SANLUIS.y0 - 1) * SIZE, w: (SANLUIS.x1 - SANLUIS.x0 + 3) * SIZE, h: (SANLUIS.y1 - SANLUIS.y0 + 3) * SIZE, title: "Finca San Luis", ambience: "quebrada" },
   { id: "bananal_machillos", kind: "tree_zone", rect: [BAR_X + 60, PL_N - 13, BAR_X + 80, PL_N - 5], step: 3, seed: "bn", trees: ["platano"] }, // trunks stay <= row 107 so the canopies clear the lamp heads
   ...[[BAR_X - 11, SIDEWALK_S_Y + 22, BAR_X + 79, SIDEWALK_S_Y + 66, "s1"], [CALILES_X - 22, SIDEWALK_S_Y + 42, EXT_LASTRE_X1 + 5, SIDEWALK_S_Y + 66, "s2"]].flatMap(([x0, y0, x1, y1, tag]) => [
     { id: `tierra_sur_arboles_${tag}`, kind: "tree_zone", rect: [x0, y0, x1, y1], step: 7, seed: `ts_${tag}`, trees: ["guanacaste", "monte", "palm", "platano"] },
@@ -727,6 +749,7 @@ export const ELEMENTS = [
   // ---- LA QUEBRADA (docs/rio.md): the river across the whole map north of the town, its bridge for the asphalt street, scattered trees on the new north land, the zone strips ----
   { id: "rio", kind: "river", river: RIVER },
   { id: "puente", kind: "bridge", ...BRIDGE },
+  { id: "pasarela", kind: "footbridge", ...FOOT }, // wooden footbridge behind Paula's yard -> Finca San Luis
   { id: "rio_arboles", kind: "north_trees", seed: "nt", density: 0.03, trees: ["monte", "guanacaste", "platano", "palm", "guanacaste"], buffer: 3, streetBuffer: 3 },
   ...RIVER_ZONES,
   ...PLACE_ELEMENTS,
@@ -988,6 +1011,14 @@ export function buildZona1(elements = ELEMENTS) {
     if (c === 2 && !(n && so) && !(e && w)) return `bank_corner_${n ? "n" : "s"}${e ? "e" : "w"}`;
     throw new Error(`river: land cell (${x},${y}) has an impossible wet neighbourhood (${n}${e}${so}${w})`);
   };
+  const FB = elements.find((e) => e.kind === "footbridge");
+  if (FB) { // wooden footbridge: planks on the deck cols, concrete curb under the rails; the water mask stays (the cells just are not water tiles any more)
+    for (let y = FB.rb0; y <= FB.rb1; y++) {
+      for (let x = FB.deckW; x <= FB.deckE; x++) { setMat(x, y, "x"); fillName[y][x] = "plank_v"; }
+      for (const [x, nm] of [[FB.railW, "rio_deck_curb_w"], [FB.railE, "rio_deck_curb_e"]]) { setMat(x, y, "x"); fillName[y][x] = nm; }
+    }
+  }
+  const inFoot = (x, y) => FB && x >= FB.railW && x <= FB.railE && y >= FB.rb0 && y <= FB.rb1;
   const bridgeBand = (x) => BR && x >= BR.pierW - 5 && x <= BR.pierE + 5; // calm water near the bridge: no rapids, no boulders
 
   // ---- the monte: forest geometry (ramp, road corridor, trail, turbine clearings) ----
@@ -1272,10 +1303,17 @@ export function buildZona1(elements = ELEMENTS) {
     }
     for (const y of [BR.wr0, (BR.wr0 + BR.wr1) >> 1, BR.wr1]) { putObj(BR.pierW, y, "rio_abutment_w"); putObj(BR.pierE, y, "rio_abutment_e"); } // piers in the water outside the rails
   }
+  if (FB) { // footbridge rails (solid) on both sides of the deck, a post at each end
+    const putF = (x, y, name) => { objFree(name, x, y); put("objects", x, y, name); };
+    for (let y = FB.rb0; y <= FB.rb1; y++) {
+      const end = y === FB.rb0 || y === FB.rb1;
+      putF(FB.railW, y, end ? "rio_post" : "rio_rail_w"); putF(FB.railE, y, end ? "rio_post" : "rio_rail_e");
+    }
+  }
   if (riverEl) {
     const BOULDERS = ["rio_boulder_a", "rio_boulder_b", "rio_boulder_c"];
     for (let y = 1; y < MAP_H - 1; y++) for (let x = 1; x < MAP_W - 1; x++) {
-      if (!wat[y * MAP_W + x] || bridgeBand(x) || dW(x, y) !== 0) continue;
+      if (!wat[y * MAP_W + x] || bridgeBand(x) || dW(x, y) !== 0 || inFoot(x, y)) continue;
       const inner = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]].every(([dx, dy]) => isW(x + dx, y + dy));
       if (!inner) continue;
       const fast = vnoise("rp", x, 0, 16) > 0.7;
@@ -1302,16 +1340,16 @@ export function buildZona1(elements = ELEMENTS) {
     }
   }
   if (riverEl) { // nothing but boulders and piers may stand on the water, and nothing at all on the bank cells
-    const okOnWater = new Set(["rio_boulder_a", "rio_boulder_b", "rio_boulder_c", "rio_abutment_w", "rio_abutment_e"].map(rgid));
+    const okOnWater = new Set(["rio_boulder_a", "rio_boulder_b", "rio_boulder_c", "rio_abutment_w", "rio_abutment_e", "rio_rail_w", "rio_rail_e", "rio_post"].map(rgid));
     for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) {
       const i = y * MAP_W + x;
       if (wat[i] && mat[y][x] === "g" && ((L.objects[i] !== 0 && !okOnWater.has(L.objects[i])) || L.buildings[i] !== 0)) throw new Error(`river: an object stands on the water at (${x},${y})`);
       if (distW[i] === 1 && !wat[i] && mat[y][x] === "g" && (L.objects[i] !== 0 || L.buildings[i] !== 0)) throw new Error(`river: an object stands on the bank at (${x},${y})`);
-      if (wat[i] && mat[y][x] !== "g" && !(BR && x >= BR.railW && x <= BR.railE && y >= BR.wr0 && y <= BR.wr1)) throw new Error(`river: water under a ${mat[y][x]} surface at (${x},${y})`);
+      if (wat[i] && mat[y][x] !== "g" && !(BR && x >= BR.railW && x <= BR.railE && y >= BR.wr0 && y <= BR.wr1) && !inFoot(x, y)) throw new Error(`river: water under a ${mat[y][x]} surface at (${x},${y})`);
     }
   }
   MONTE_REPORT.river = rstats;
-  return { L, placed, lamps, turbines, stats, wat, riverEl, bridgeEl };
+  return { L, placed, lamps, turbines, stats, wat, riverEl, bridgeEl, footEl: FB };
 }
 
 // ---------------------------------------------------------------- TMX
@@ -1388,10 +1426,12 @@ function checkWalkable(L, placed, defs, turbines = [], river = {}) {
   // the river: water is blocked everywhere except under the bridge deck, the north bank is reached over the bridge ONLY (flood again with the deck blocked: the north must be cut off)
   const riverMust = [];
   if (river.wat && river.bridge) {
-    const B = river.bridge, wat = river.wat;
-    let walkableWater = 0, deckWater = 0, deckOpen = 0;
+    const B = river.bridge, wat = river.wat, F = river.foot;
+    let walkableWater = 0, deckWater = 0, deckOpen = 0, footOpen = 0;
     for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) if (wat[y * MAP_W + x]) {
       const deck = x >= B.railW && x <= B.railE && y >= B.wr0 && y <= B.wr1;
+      const fdeck = F && x >= F.deckW && x <= F.deckE && y >= F.wr0 && y <= F.wr1; // footbridge planks over the water
+      if (fdeck) { if (!blocked[y * MAP_W + x]) footOpen++; continue; }
       if (deck) { deckWater++; if (x >= B.deckW && x <= B.deckE) { if (!blocked[y * MAP_W + x]) deckOpen++; } } else if (!blocked[y * MAP_W + x]) walkableWater++;
     }
     if (walkableWater) throw new Error(`zona1: ${walkableWater} water cells are walkable`);
@@ -1399,6 +1439,7 @@ function checkWalkable(L, placed, defs, turbines = [], river = {}) {
     const northPt = [cx, B.rb0 - 3], southPt = [cx, B.rb1 + 3];
     const cut = blocked.slice();
     for (let y = B.wr0; y <= B.wr1; y++) for (let x = B.deckW; x <= B.deckE; x++) cut[y * MAP_W + x] = 1;
+    if (F) for (let y = F.wr0; y <= F.wr1; y++) for (let x = F.deckW; x <= F.deckE; x++) cut[y * MAP_W + x] = 1; // the footbridge is a second crossing: block it too
     const seenCut = flood(cut);
     const north2 = [Math.floor(river.northX), river.northRow];
     riverMust.push(["the bridge deck (every deck column, every water row)", deckOpen === (B.deckE - B.deckW + 1) * (B.wr1 - B.wr0 + 1)],
@@ -1406,6 +1447,11 @@ function checkWalkable(L, placed, defs, turbines = [], river = {}) {
       ["north approach of the bridge (reached over the deck)", tile(northPt[0] * SIZE + 8, northPt[1] * SIZE + 8)],
       ["the north bank far from the bridge (reached over the deck)", seen[north2[1] * MAP_W + north2[0]] === 1],
       ["the river cuts the north off without the bridge", seenCut[northPt[1] * MAP_W + northPt[0]] === 0 && seenCut[north2[1] * MAP_W + north2[0]] === 0 && seenCut[southPt[1] * MAP_W + southPt[0]] === 1]);
+    if (F) riverMust.push(["the footbridge deck (every plank, every water row)", footOpen === (F.deckE - F.deckW + 1) * (F.wr1 - F.wr0 + 1)],
+      ["the gap in Paula's north fence", [F.deckW, F.deckE].every((x) => tile(x * SIZE + 8, PAULA_PY0 * SIZE + 8))],
+      ["finca San Luis gate (2 tiles)", SANLUIS.gate.every((x) => tile(x * SIZE + 8, SANLUIS.y1 * SIZE + 8))],
+      ["finca San Luis inside", tile((SANLUIS.x0 + 14) * SIZE + 8, (SANLUIS.y0 + 8) * SIZE + 8)],
+      ["finca San Luis far corner", tile((SANLUIS.x1 - 1) * SIZE + 8, (SANLUIS.y0 + 1) * SIZE + 8)]);
     MONTE_REPORT.riverWalk = { waterCells: river.nWater, deckWater, deckOpen, walkableWater, northPt, southPt, north2 };
   }
   const must = [...riverMust, ...monteMust, ...ebaisMust, ["mama's door front", tile(MAMA_X, MAMA_DOOR_Y + 8)], ["exit_mama spawn", tile(MAMA_X, MAMA_DOOR_Y + 24)], ["chayo's door front", tile(CHAYO_X, CHAYO_DOOR_Y + 8)],
@@ -1473,7 +1519,7 @@ export function buildTmx(elements = ELEMENTS) {
   const route = ROUTE.map(([x, y], i) => pt(`route_${String(i).padStart(2, "0")}`, "route", x, y));
   const walkPx = routeLength();
   const R = buildResult;
-  checkWalkable(L, placed, triggerDefs(), turbines, { wat: R.wat, bridge: R.bridgeEl, nWater: MONTE_REPORT.river.waterCells,
+  checkWalkable(L, placed, triggerDefs(), turbines, { wat: R.wat, bridge: R.bridgeEl, foot: R.footEl, nWater: MONTE_REPORT.river.waterCells,
     northX: 400, northRow: Math.round(RIVER.centre(400)) + TOP_PAD - 6 });
 
   const light = (name, x, y, radius, only, rgbv = [255, 190, 100], intensity = 0.8, flicker = 0.1) =>

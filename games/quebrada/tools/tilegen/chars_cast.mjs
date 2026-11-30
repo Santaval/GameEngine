@@ -32,6 +32,11 @@ export const CAST = {
   tina: { skin: "#d9ae88", hair: "#8a8a8a", hairStyle: "bun", scarf: "#d86a8a", shirt: "#e6a0b8", sleeve: "short", dress: "#e6a0b8", apron: "#f1ede2", shoes: "#4a3a3a" },
   tio: { skin: "#c58c60", hair: "#1e1612", hairStyle: "cap", hatColor: "#3f7a3c", shirt: "#8a6a3a", sleeve: "long", pants: "#3a3a44", shoes: "#3a2a1c" },
   simio: { skin: "#d2a58a", hair: "#4a2c1c", hairStyle: "ape", ape: true, shirt: "#4a2c1c", sleeve: "long", pants: "#3a2216", shoes: "#2a1a12", build: 2 },
+  // Duelos con leyendas (scripts/duelos_data.lua): enfermera del Ebais, sombra de la escuela, Tulevieja y el hombre de camisa blanca
+  enfermera: { skin: "#e4c4a8", hair: "#241812", hairStyle: "bun", nurse: true, shirt: "#f4f4f2", sleeve: "short", dress: "#f4f4f2", shoes: "#f0f0ee", eyes: "#2a6a8a", build: 1 },
+  sombra: { skin: "#17171f", hair: "#17171f", hairStyle: "short", shirt: "#101018", sleeve: "long", pants: "#101018", shoes: "#0c0c12", eyes: "#ff3b2f", build: 1 },
+  tulevieja: { skin: "#9aa890", hair: "#d6d6d0", hairStyle: "long", shirt: "#241d2e", sleeve: "long", dress: "#241d2e", shawl: "#4a3a56", shoes: "#1c1620", eyes: "#ffd23a", build: 0 },
+  camisa: { skin: "#c99a70", hair: "#2a1a14", hairStyle: "hat", hatColor: "#d9cfa8", shirt: "#f7f6f0", sleeve: "long", pants: "#3a3a44", shoes: "#2a2018", build: 1 },
 };
 
 const dk = (c, f) => shade(c, f);
@@ -94,6 +99,7 @@ function pose(sp, dir, s) {
     drawArm(16 + wide, 2, s, false);
   }
   // ---- cabeza ----
+  const eyeC = C(sp.eyes || "#1e1e1e");
   const hx = dir === "right" ? 12.5 : 12;
   f.ellipse(hx, 8.5, dir === "right" ? 5 : 5.5, 6.5, skin);
   if (sp.scarf && dir !== "right") f.rect(7, 12, 10, 2, C(sp.scarf));
@@ -115,14 +121,16 @@ function pose(sp, dir, s) {
   // cara
   if (dir === "down") {
     if (sp.ape) { f.rect(8, 6, 8, 6, C("#d9b8a0")); }
-    f.px(10, 8, C("#1e1e1e")); f.px(14, 8, C("#1e1e1e"));
+    f.px(10, 8, eyeC); f.px(14, 8, eyeC);
+    if (sp.eyes) { f.px(10, 7, eyeC); f.px(14, 7, eyeC); } // ojos que brillan (2 px)
     f.hline(11, 11, 2, dk(skin, 0.7));
     if (sp.glasses) { f.hline(9, 8, 3, C("#2a2a2a")); f.hline(13, 8, 3, C("#2a2a2a")); f.px(12, 8, C("#2a2a2a")); }
     if (sp.mustache) f.hline(10, 10, 5, C(sp.mustache));
     if (sp.beard) { f.rect(8, 11, 8, 4, C(sp.beard)); f.px(11, 11, dk(skin, 0.7)); f.px(12, 11, dk(skin, 0.7)); }
   } else if (dir === "right") {
     if (sp.ape) f.rect(14, 6, 4, 6, C("#d9b8a0"));
-    f.px(15, 8, C("#1e1e1e"));
+    f.px(15, 8, eyeC);
+    if (sp.eyes) f.px(15, 7, eyeC);
     f.px(17, 10, skin);
     if (sp.glasses) { f.hline(14, 8, 3, C("#2a2a2a")); }
     if (sp.mustache) f.hline(15, 11, 3, C(sp.mustache));
@@ -163,6 +171,12 @@ function pose(sp, dir, s) {
     f.rect(8, 0, 8, 5, hc);
     f.rect(3, 4, 18, 2, dk(hc, 0.9));
     f.hline(8, 4, 8, dk(hc, 0.7));
+  }
+  if (sp.nurse) { // cofia blanca con una cruz roja y cruz roja al pecho
+    const w = C("#f7f7f5"), r = C("#d8262c");
+    if (dir === "down") { f.rect(8, 1, 8, 3, w); f.rect(7, 3, 10, 1, dk(w, 0.88)); f.px(11, 2, r); f.px(12, 2, r); f.rect(11, 18, 3, 1, r); f.rect(12, 17, 1, 3, r); }
+    else if (dir === "right") { f.rect(9, 1, 7, 3, w); f.rect(8, 3, 8, 1, dk(w, 0.88)); f.rect(11, 18, 3, 1, r); f.rect(12, 17, 1, 3, r); }
+    else { f.rect(8, 1, 8, 4, w); f.rect(7, 4, 10, 1, dk(w, 0.88)); }
   }
   return f;
 }

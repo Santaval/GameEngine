@@ -6,6 +6,7 @@ local chequelo_day = require("chequelo_day") -- registra dialogue.on_end.abuela_
 update = require("town_controller").make_update({
   map = "maps/house_ana.tmx",
   tile_map = true,
+  zoom = 4, -- 256x176 -> vista de 320x180: el cuarto llena la pantalla
   world_debug = false,
   scenes = {
     ["maps/zona1.tmx"] = "scenes/main.lua",

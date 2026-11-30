@@ -94,7 +94,7 @@ for key, cells in pairs(plaques) do
   check(w >= 3 and w <= 4, "rotulo " .. key .. ": debe tener 3 o 4 celdas seguidas, tiene " .. w)
   for cx = 1, w - 1 do check(cells[cx] == cells[cx - 1] + 1, "rotulo " .. key .. ": ids seguidos en la hoja") end
 end
-check(n_plaques == 11, "deben ser 11 rotulos, hay " .. n_plaques)
+check(n_plaques == 12, "deben ser 12 rotulos, hay " .. n_plaques)
 
 -- animales (ids 64+): gallinas y gallo animados (frames de esta hoja, duraciones > 0, las dos gallinas con listas desfasadas), perros / vacas / caballo solidos
 local anim = {}

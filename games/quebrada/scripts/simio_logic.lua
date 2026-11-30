@@ -119,8 +119,12 @@ function M.step(st, cfg, dt, inp)
   local p = st.phase
 
   if p == "appear" then
-    move(st, 0, -1, cfg.appear_speed, dt)
-    if st.sy <= cfg.appear_to_y then to_phase(st, "chase"); ev[#ev + 1] = "appeared" end
+    -- appear_dy: -1 (por defecto) sube hasta appear_to_y; +1 baja (los duelos con leyendas, duelo.lua)
+    local ad = cfg.appear_dy or -1
+    move(st, 0, ad, cfg.appear_speed, dt)
+    if (ad < 0 and st.sy <= cfg.appear_to_y) or (ad > 0 and st.sy >= cfg.appear_to_y) then
+      to_phase(st, "chase"); ev[#ev + 1] = "appeared"
+    end
   elseif p == "chase" then
     local dx, dy = norm(inp.px - st.sx, inp.py - st.sy)
     local speed = M.furia(st, cfg) and cfg.chase_speed_furia or cfg.chase_speed

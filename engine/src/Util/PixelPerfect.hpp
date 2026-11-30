@@ -11,6 +11,8 @@ struct Layout {
     int scale = 1;
     int offsetX = 0;
     int offsetY = 0;
+    // Aumento del mundo (set_camera_zoom): el texto de mundo escala sus posiciones, el HUD no
+    int worldScale = 1;
 };
 
 // Escala entera maxima que cabe (minimo 1) y centra el area logica.

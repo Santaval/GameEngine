@@ -3,4 +3,8 @@
 return {
   { id = "castigados", title = "Castigados",
     desc = "Te fuiste a buscar a Lito antes de llevar las papas y llegaste tarde al almuerzo. Mamá te regañó." },
+  { id = "explorador", title = "Explorador de la quebrada",
+    desc = "Encontraste todos los objetos escondidos por el pueblo. Nadie conoce la quebrada como vos." },
+  { id = "cazaleyendas", title = "Cazaleyendas",
+    desc = "Le hiciste frente a la enfermera del Ebais, a la sombra de la escuela, a la Tulevieja y al hombre de camisa blanca. Ya no te asusta ninguna leyenda." },
 }

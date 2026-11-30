@@ -1,5 +1,5 @@
 -- Pantalla de la libreta (issue #80). Docs: games/quebrada/docs/libreta.md
--- Abre con Tab / L (lo conecta town_controller). Tres pestanas: Historias, Pistas, Misiones.
+-- Abre con Tab / L (lo conecta town_controller). Tres pestanas: Historias, Misiones, Hallazgos.
 -- Toda la logica de datos esta en libreta_logic.lua; aqui solo hay entrada y dibujo.
 -- No pausa el ambiente: el controlador solo bloquea al jugador y las interacciones.
 local ws = require("world_state")
@@ -58,7 +58,7 @@ local function build()
   local clues, lds = libreta.clues(), libreta.leads()
   local rows = {}
   rows[1] = logic.story_entries(story.list(), legends, ws.has, ws.get, clues, lds)
-  rows[2] = logic.clue_rows(logic.clue_groups(clues, titles(), ws.has))
+  rows[3] = logic.hallazgo_rows(require("hallazgos").defs_for_libreta(), ws.has)
   local mt = {}
   local ending_of = {}
   for id, d in pairs(missions.defs) do mt[id] = d.title end
@@ -70,8 +70,8 @@ local function build()
       local o = ws.get("mission." .. id .. ".outcome")
       return o ~= nil and tostring(o) or ending_of[id]
     end, mt, lds, lead_pending, ws.has)
-  rows[3] = logic.mission_rows(sec)
-  for _, r in ipairs(logic.logro_rows(require("logros"), ws.has)) do rows[3][#rows[3] + 1] = r end -- logros (Castigados...)
+  rows[2] = logic.mission_rows(sec)
+  for _, r in ipairs(logic.logro_rows(require("logros"), ws.has)) do rows[2][#rows[2] + 1] = r end -- logros (Castigados...)
   return rows
 end
 
@@ -101,7 +101,8 @@ function M.open()
   edge("u", held("walk_up", "walk_up_alt"))
   edge("d", held("walk_down", "walk_down_alt"))
   edge("ok", held("interact", "interact_alt"))
-  for t = 1, 3 do
+  for t = 1, #logic.TABS do
+    st.sel[t] = st.sel[t] or 0
     if st.sel[t] < 1 or st.sel[t] > #rows[t] or (rows[t][st.sel[t]] or {}).header then
       st.sel[t] = logic.first_selectable(rows[t])
     end
@@ -250,8 +251,14 @@ function M.draw()
       if i == st.sel[tab] then draw_rect(lx - 3, ty, lw, lh, 215, 190, 150, 255, true) end
       local label = e.title or e.text or ""
       if e.kind == "lead" then label = "-> " .. label end
-      local tw = lw - 16 - (e.recorder and 12 or 0) - (e.new and 30 or 0)
-      draw_text(lx, ty, clip(label, tw), FONT, 50, 35, 25, 255)
+      local ix = 0
+      if e.kind == "hallazgo" or e.kind == "hallazgo_hidden" then
+        ix = lh
+        local a = (e.kind == "hallazgo") and 255 or 70
+        draw_image("hallazgos", lx, ty, lh - 1, lh - 1, a, "hud", { src = { x = e.frame * 16, y = 0, w = 16, h = 16 } })
+      end
+      local tw = lw - 16 - ix - (e.recorder and 12 or 0) - (e.new and 30 or 0)
+      draw_text(lx + ix, ty, clip(label, tw), FONT, 50, 35, 25, 255)
       local rx = lx + lw - 8
       if e.new then
         rx = rx - 28
@@ -303,6 +310,16 @@ function M.draw()
     para("Logro conseguido", 40, 110, 60)
     cy = cy + 4
     para(cur.desc or "", 70, 55, 40)
+  elseif cur and (cur.kind == "hallazgo" or cur.kind == "hallazgo_hidden") then
+    local sz = 48
+    local found = cur.kind == "hallazgo"
+    draw_rect(dx, top, sz + 4, sz + 4, 225, 212, 180, 255, true)
+    draw_rect(dx, top, sz + 4, sz + 4, 120, 95, 65, 255, false)
+    draw_image("hallazgos", dx + 2, top + 2, sz, sz, found and 255 or 60, "hud", { src = { x = cur.frame * 16, y = 0, w = 16, h = 16 } })
+    cy = top + sz + 10
+    para(found and cur.text or "Algo escondido en la quebrada", 50, 35, 25)
+    cy = cy + 4
+    para(found and cur.desc or ("Pista: " .. (cur.desc or "")), found and 70 or 130, found and 55 or 110, found and 40 or 90)
   elseif cur and cur.kind == "lead" then
     para(cur.text, 50, 35, 25)
     if cur.person then para("Ir donde: " .. cur.person, 110, 85, 60) end

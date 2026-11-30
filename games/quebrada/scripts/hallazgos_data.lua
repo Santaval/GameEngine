@@ -1,0 +1,28 @@
+-- GENERADO por tools/tilegen/hallazgos.mjs (make tiles): posiciones de los hallazgos en zona1 (centro, px).
+-- No editar a mano: cambia las cajas de busqueda en el generador.
+return {
+  { id = "bota", frame = 0, x = 2536, y = 344 },
+  { id = "mono", frame = 1, x = 2296, y = 1032 },
+  { id = "moneda", frame = 2, x = 3016, y = 2584 },
+  { id = "carta", frame = 3, x = 5640, y = 2104 },
+  { id = "pelota", frame = 4, x = 3784, y = 1768 },
+  { id = "radio", frame = 5, x = 7064, y = 2152 },
+  { id = "sombrero", frame = 6, x = 5192, y = 1208 },
+  { id = "olla", frame = 7, x = 6872, y = 568 },
+  { id = "farol", frame = 8, x = 8040, y = 1784 },
+  { id = "huevo", frame = 9, x = 2408, y = 2280 },
+  { id = "foto", frame = 10, x = 6248, y = 2824 },
+  { id = "guitarra", frame = 11, x = 8168, y = 2440 },
+  { id = "cometa", frame = 12, x = 4408, y = 1336 },
+  { id = "piedra", frame = 13, x = 1160, y = 2568 },
+  { id = "espuelas", frame = 14, x = 6792, y = 1848 },
+  { id = "marimba", frame = 15, x = 4728, y = 2280 },
+  { id = "jicaro", frame = 16, x = 3224, y = 936 },
+  { id = "comal", frame = 17, x = 8536, y = 2200 },
+  { id = "lazo", frame = 18, x = 5928, y = 1016 },
+  { id = "oreja", frame = 19, x = 3256, y = 1528 },
+  { id = "machete", frame = 20, x = 6872, y = 1048 },
+  { id = "cacho", frame = 21, x = 1688, y = 1928 },
+  { id = "metate", frame = 22, x = 4344, y = 2456 },
+  { id = "guaria", frame = 23, x = 8536, y = 1592 },
+}

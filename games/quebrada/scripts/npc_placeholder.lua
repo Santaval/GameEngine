@@ -10,7 +10,8 @@ M.SPRITE_H = 38
 M.FONT = "default"
 -- Hojas propias (tools/tilegen/chars_cast.mjs): sprites/npc_<id>.png; sin hoja se usa el gris "dummy"
 M.SHEETS = { mama = true, papa = true, abuela_paula = true, abuelo_pepe = true, abuela_ana = true, maria = true,
-  lito = true, enrique = true, vecino = true, lencho = true, tina = true, tio = true, simio = true }
+  lito = true, enrique = true, vecino = true, lencho = true, tina = true, tio = true, simio = true,
+  enfermera = true, sombra = true, tulevieja = true, camisa = true }
 function M.sheet_for(id) return M.SHEETS[id] and ("npc_" .. id) or M.SPRITE_ID end
 M.DIRS = { down = true, up = true, left = true, right = true }
 
@@ -22,6 +23,10 @@ M.ROSTER = {
   lencho = { name = "Ño Lencho", color = { 255, 150, 150 } },
   enrique = { name = "Tío Enrique", color = { 190, 220, 255 } },
   simio = { name = "¿...?", color = { 255, 140, 120 } },
+  enfermera = { name = "¿...?", color = { 230, 240, 255 } },
+  sombra = { name = "¿...?", color = { 200, 160, 255 } },
+  tulevieja = { name = "¿...?", color = { 200, 255, 160 } },
+  camisa = { name = "¿...?", color = { 255, 255, 235 } },
   lito = { name = "Lito", color = { 255, 190, 120 } },
   vecino = { name = "Vecino", color = { 200, 200, 140 } },
   tina = { name = "Ña Tina", color = { 255, 255, 255 } },
@@ -44,7 +49,7 @@ function M.spawn(def)
   local e = create_entity()
   add_transform(e, def.x, def.y, 1, 1, 0)
   local sheet = M.sheet_for(def.id)
-  add_sprite(e, sheet, M.SPRITE_W, M.SPRITE_H)
+  add_sprite(e, sheet, M.SPRITE_W, M.SPRITE_H, 0, 0)
   add_animation_atlas(e, sheet, "idle_" .. dir)
 
   local tw, th = measure_text(name, M.FONT)
@@ -54,12 +59,16 @@ function M.spawn(def)
 end
 
 -- NPC de interior (sin etiqueta): el pie queda en (cx, by). Devuelve nil si el personaje no tiene hoja
+M.figures = {} -- id -> entidad (se reinicia al recargar la escena)
 function M.spawn_figure(id, cx, by, dir)
   if not M.SHEETS[id] then return nil end
+  -- el registro de interactables puede repetirse: un solo sprite por personaje y escena
+  if M.figures[id] then return M.figures[id] end
   local e = create_entity()
   add_transform(e, cx - 12, by - 34, 1, 1, 0)
-  add_sprite(e, M.sheet_for(id), M.SPRITE_W, M.SPRITE_H)
+  add_sprite(e, M.sheet_for(id), M.SPRITE_W, M.SPRITE_H, 0, 0)
   add_animation_atlas(e, M.sheet_for(id), "idle_" .. (M.DIRS[dir] and dir or "down"))
+  M.figures[id] = e
   return e
 end
 

@@ -183,4 +183,49 @@
    <point/>
   </object>
  </objectgroup>
+ <objectgroup id="20" name="lights">
+  <object id="90" name="luz_lampara" class="light" x="118" y="62" width="8" height="8">
+   <properties>
+    <property name="radius" type="int" value="100"/>
+    <property name="r" type="int" value="255"/>
+    <property name="g" type="int" value="205"/>
+    <property name="b" type="int" value="130"/>
+    <property name="intensity" type="float" value="0.95"/>
+    <property name="flicker" type="float" value="0.08"/>
+    <property name="only" value="dusk,night"/>
+   </properties>
+  </object>
+  <object id="91" name="luz_fogon" class="light" x="22" y="42" width="8" height="8">
+   <properties>
+    <property name="radius" type="int" value="55"/>
+    <property name="r" type="int" value="255"/>
+    <property name="g" type="int" value="140"/>
+    <property name="b" type="int" value="60"/>
+    <property name="intensity" type="float" value="0.85"/>
+    <property name="flicker" type="float" value="0.25"/>
+    <property name="only" value="dusk,night"/>
+   </properties>
+  </object>
+  <object id="92" name="luz_ventana" class="light" x="123" y="22" width="8" height="8">
+   <properties>
+    <property name="radius" type="int" value="75"/>
+    <property name="r" type="int" value="150"/>
+    <property name="g" type="int" value="175"/>
+    <property name="b" type="int" value="255"/>
+    <property name="intensity" type="float" value="0.5"/>
+    <property name="only" value="dusk,night"/>
+   </properties>
+  </object>
+  <object id="93" name="luz_velas" class="light" x="216" y="18" width="8" height="8">
+   <properties>
+    <property name="radius" type="int" value="45"/>
+    <property name="r" type="int" value="255"/>
+    <property name="g" type="int" value="205"/>
+    <property name="b" type="int" value="130"/>
+    <property name="intensity" type="float" value="0.7"/>
+    <property name="flicker" type="float" value="0.2"/>
+    <property name="only" value="dusk,night"/>
+   </properties>
+  </object>
+ </objectgroup>
 </map>

@@ -88,14 +88,7 @@ function M.from_map(map)
         -- Figura provisional (issue #70): `figure` = "r,g,b"; se dibuja mientras el item este habilitado
         local fr, fg, fb = logic.parse_color(p.figure)
         if fr then it.figure = { fr, fg, fb } end
-        -- NPC con hoja propia (chars_cast): sprite real en vez de la figura provisional
-        if p.npc and p.npc ~= "" and rect and create_entity then
-          local okp, ph = pcall(require, "npc_placeholder")
-          if okp and ph.SHEETS[p.npc] then
-            ph.spawn_figure(p.npc, math.floor(rect.x + rect.w / 2), math.floor(rect.y + rect.h), "down")
-            it.figure = nil
-          end
-        end
+        it.npc_id = p.npc
         if kind == "npc" then
           local npc = p.npc
           local sid = (p.story ~= nil and p.story ~= "") and p.story or nil
@@ -159,7 +152,8 @@ end
 function M.draw_figures()
   for _, it in ipairs(items) do
     local f = it.figure
-    if f and it.rect and (it.enabled == nil or it.enabled()) then
+    local sprite = it.npc_id and require("npc_placeholder").figures[it.npc_id] -- ya tiene sprite real
+    if f and not sprite and it.rect and (it.enabled == nil or it.enabled()) then
       local cx = math.floor(it.rect.x + it.rect.w / 2)
       local by = math.floor(it.rect.y + it.rect.h)
       draw_rect_world(cx - 5, by - 14, 10, 14, f[1], f[2], f[3], 255, true) -- cuerpo

@@ -11,6 +11,8 @@ local silbido = require("silbido")
 local day_npcs = require("day_npcs")
 local walkback = require("walkback")
 local mission_markers = require("mission_markers")
+local hallazgos = require("hallazgos")
+local duelos = require("duelos")
 
 update = require("town_controller").make_update({
   map = "maps/zona1.tmx",
@@ -33,6 +35,8 @@ update = require("town_controller").make_update({
     walkback.tick(dt, idx) -- volver a casa de noche: simio de los Caliles (volver_casa)
     home_hint.tick(dt, idx)
     mission_markers.tick(dt, idx) -- flechas sobre los destinos de las misiones activas
+    duelos.tick(dt) -- duelos con leyendas: enfermera, sombra, Tulevieja y hombre de camisa blanca
+    hallazgos.tick(dt, map) -- objetos escondidos (huevos de pascua) y su destello
     blackout.tick(dt)
     silbido.tick(dt)
   end,

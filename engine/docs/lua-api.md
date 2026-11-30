@@ -378,6 +378,9 @@ draw_text(20, 20, string.format("Speed: %.1f", get_speed(this)), "default", 120,
 | `set_camera_position(x, y)` | — | Sets the camera's top-left corner. In pixel-perfect mode the position is rounded to the nearest logical pixel. |
 | `get_camera_position()` | `x, y` | |
 | `get_screen_size()` | `w, h` | The logical size in pixel-perfect mode (`logical_size`), otherwise the window size. |
+| `get_view_size()` | `w, h` | The visible world size: `get_screen_size()` divided by the zoom (the same without zoom). |
+| `set_camera_zoom(z)` | - | Integer world zoom 1-8 (pixel-perfect only): the camera sees `logical_size / z`. Only the world scales; HUD, text and `get_screen_size()` stay in full logical size. Resets to 1 on every scene load. World-space text follows the zoom. |
+| `get_camera_zoom()` | `z` | The current zoom. |
 
 Nothing follows the player automatically — a script has to drive it:
 

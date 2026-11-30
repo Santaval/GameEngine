@@ -5,6 +5,7 @@
 update = require("town_controller").make_update({
   map = "maps/house_paula.tmx",
   tile_map = true,
+  zoom = 4, -- 256x176 -> vista de 320x180: el cuarto llena la pantalla
   world_debug = false,
   scenes = {
     ["maps/zona1.tmx"] = "scenes/main.lua",

@@ -19,6 +19,7 @@ scene = {
         { assetId = "dummy", filePath = "sprites/dummy.png", atlas = "sprites/dummy.json" },
         -- Personajes (tools/tilegen/chars_cast.mjs): npc_pj es el jugador
         { assetId = "npc_pj", filePath = "sprites/npc_pj.png", atlas = "sprites/npc_pj.json" },
+        { assetId = "hallazgos", filePath = "sprites/hallazgos.png" }, -- huevos de pascua (hallazgos.lua)
         { assetId = "npc_mama", filePath = "sprites/npc_mama.png", atlas = "sprites/npc_mama.json" },
         { assetId = "npc_papa", filePath = "sprites/npc_papa.png", atlas = "sprites/npc_papa.json" },
         { assetId = "npc_abuela_paula", filePath = "sprites/npc_abuela_paula.png", atlas = "sprites/npc_abuela_paula.json" },
@@ -32,6 +33,10 @@ scene = {
         { assetId = "npc_tina", filePath = "sprites/npc_tina.png", atlas = "sprites/npc_tina.json" },
         { assetId = "npc_tio", filePath = "sprites/npc_tio.png", atlas = "sprites/npc_tio.json" },
         { assetId = "npc_simio", filePath = "sprites/npc_simio.png", atlas = "sprites/npc_simio.json" },
+        { assetId = "npc_enfermera", filePath = "sprites/npc_enfermera.png", atlas = "sprites/npc_enfermera.json" },
+        { assetId = "npc_sombra", filePath = "sprites/npc_sombra.png", atlas = "sprites/npc_sombra.json" },
+        { assetId = "npc_tulevieja", filePath = "sprites/npc_tulevieja.png", atlas = "sprites/npc_tulevieja.json" },
+        { assetId = "npc_camisa", filePath = "sprites/npc_camisa.png", atlas = "sprites/npc_camisa.json" },
         { assetId = "vfx_luz", filePath = "sprites/vfx_luz.png", atlas = "sprites/vfx_luz.json" },
         { assetId = "vfx_machete", filePath = "sprites/vfx_machete.png", atlas = "sprites/vfx_machete.json" }, -- golpe del machete (simio.lua)
         { assetId = "cut_camisa_bg", filePath = "sprites/cut_camisa_bg.png" },
@@ -75,6 +80,20 @@ scene = {
         { assetId = "step_concreto_run", filePath = "sounds/sfx/sfx_step_concreto_run.mp3" },
         -- Bucles de ambiente: en streaming (solo se decodifican al sonar)
         { assetId = "amb_pueblo_day", filePath = "sounds/amb/amb_pueblo_day.mp3", stream = true },
+        -- efectos de los duelos con leyendas (tools/tilegen/sfx_duelos.mjs, duelo.lua)
+        { assetId = "duelo_golpe", filePath = "sounds/sfx/sfx_duelo_golpe.mp3" },
+        { assetId = "duelo_falla", filePath = "sounds/sfx/sfx_duelo_falla.mp3" },
+        { assetId = "duelo_herido", filePath = "sounds/sfx/sfx_duelo_herido.mp3" },
+        { assetId = "duelo_vence", filePath = "sounds/sfx/sfx_duelo_vence.mp3" },
+        { assetId = "duelo_enfermera_aparece", filePath = "sounds/sfx/sfx_duelo_enfermera_aparece.mp3" },
+        { assetId = "duelo_enfermera_huye", filePath = "sounds/sfx/sfx_duelo_enfermera_huye.mp3" },
+        { assetId = "duelo_sombra_aparece", filePath = "sounds/sfx/sfx_duelo_sombra_aparece.mp3" },
+        { assetId = "duelo_sombra_huye", filePath = "sounds/sfx/sfx_duelo_sombra_huye.mp3" },
+        { assetId = "duelo_tulevieja_llanto", filePath = "sounds/sfx/sfx_duelo_tulevieja_llanto.mp3" },
+        { assetId = "duelo_tulevieja_aparece", filePath = "sounds/sfx/sfx_duelo_tulevieja_aparece.mp3" },
+        { assetId = "duelo_tulevieja_huye", filePath = "sounds/sfx/sfx_duelo_tulevieja_huye.mp3" },
+        { assetId = "duelo_camisa_aparece", filePath = "sounds/sfx/sfx_duelo_camisa_aparece.mp3" },
+        { assetId = "duelo_camisa_huye", filePath = "sounds/sfx/sfx_duelo_camisa_huye.mp3" },
         { assetId = "sfx_libreta_new", filePath = "sounds/sfx/sfx_new.mp3" }, -- aviso "Nuevo" (issue #80)
         -- Grabacion de la leyenda para volver a oirla desde la libreta (issue #80)
         { assetId = "story_come_monos", filePath = "sounds/stories/come-mono.mp3", stream = true },

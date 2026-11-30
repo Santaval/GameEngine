@@ -4,8 +4,8 @@
 -- misiones) y lleva la cuenta de lo "Nuevo" con flags libreta.seen.<tipo>.<id>.
 local M = {}
 
-M.TABS = { "historias", "pistas", "misiones" }
-M.TAB_NAMES = { historias = "Historias", pistas = "Pistas", misiones = "Misiones" }
+M.TABS = { "historias", "misiones", "hallazgos" }
+M.TAB_NAMES = { historias = "Historias", misiones = "Misiones", hallazgos = "Hallazgos" }
 
 -- Paginas en blanco al final de Historias: numero fijo, NUNCA derivado de cuantas
 -- leyendas faltan (la coleccion esta abierta y no se dice cuantas hay)
@@ -182,6 +182,27 @@ function M.logro_rows(defs, has)
   if #list == 0 then return {} end
   local rows = { { header = true, text = "Logros" } }
   for _, e in ipairs(list) do rows[#rows + 1] = e end
+  return rows
+end
+
+-- Pestana "Hallazgos": defs { id, title, desc, hint, frame } (hallazgos.lua); has(flag).
+-- Encontrados primero (con su arte y descripcion); el resto como "???" con una pista vaga.
+function M.hallazgo_rows(defs, has)
+  local found, hidden = {}, {}
+  for _, d in ipairs(defs or {}) do
+    if has("hallazgo." .. d.id) then
+      found[#found + 1] = { kind = "hallazgo", id = d.id, text = d.title, desc = d.desc, frame = d.frame,
+        new = M.is_new("hallazgo", d.id, has) }
+    else
+      hidden[#hidden + 1] = { kind = "hallazgo_hidden", text = "???", desc = d.hint, frame = d.frame }
+    end
+  end
+  local rows = { { header = true, text = "Encontrados " .. #found .. " de " .. #defs } }
+  for _, e in ipairs(found) do rows[#rows + 1] = e end
+  if #hidden > 0 then
+    rows[#rows + 1] = { header = true, text = "Por descubrir" }
+    for _, e in ipairs(hidden) do rows[#rows + 1] = e end
+  end
   return rows
 end
 

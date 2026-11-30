@@ -59,8 +59,12 @@ function M.entries(ctx)
   if acc("lito") then
     npc("lito", "side", "Preguntarle a Lito por qué nos dicen \"come mono\"", "Su casa, al sur de la calle principal", "lito")
   end
-  if acc("camisa_blanca") then
-    add("camisa_blanca", "side", "Buscar al hombre de camisa blanca", "Nadie sabe dónde. Preguntá por el pueblo.")
+  -- Duelos con leyendas (duelos_data.lua): libres = opcionales (verde); camisa_blanca la desbloquea Tio Enrique (secundaria)
+  local duelos = require("duelos_data")
+  for _, d in ipairs(duelos.DEFS) do
+    if acc(d.mission) and not ctx.has("duelo." .. d.id .. ".vencido") then
+      add(d.mission, d.free and "optional" or "side", d.title, d.map.hint, d.map.x, d.map.y)
+    end
   end
   -- Historia opcional de Abuela Ana (chequelo_day.can_start): solo de dia y mientras no se haya contado
   if ctx.can_ana and ctx.can_ana() and (ch == "none" or ch == "failed") then

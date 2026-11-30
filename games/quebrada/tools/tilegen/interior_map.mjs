@@ -15,6 +15,40 @@ const plank = TILES.find((t) => t.name === "plank_h");
 if (!plank) throw new Error("plank_h missing");
 
 /** Tile layers (gid arrays) of an interior of the buildings sheet: plank floor, back wall cells, furniture cells. */
+// Luces de la noche (objetos `light`, solo de dusk/night; time_of_day.init las crea y las apaga de dia).
+// Cada una: [nombre, x, y, radio, [r, g, b], intensidad, parpadeo]
+function lightsGroup(startId, list) {
+  const objs = list.map(([name, x, y, radius, c, intensity, flicker], i) => `  <object id="${startId + i}" name="${name}" class="light" x="${x - 4}" y="${y - 4}" width="8" height="8">
+   <properties>
+    <property name="radius" type="int" value="${radius}"/>
+    <property name="r" type="int" value="${c[0]}"/>
+    <property name="g" type="int" value="${c[1]}"/>
+    <property name="b" type="int" value="${c[2]}"/>
+    <property name="intensity" type="float" value="${intensity}"/>
+${flicker ? `    <property name="flicker" type="float" value="${flicker}"/>\n` : ""}    <property name="only" value="dusk,night"/>
+   </properties>
+  </object>`);
+  return ` <objectgroup id="20" name="lights">\n${objs.join("\n")}\n </objectgroup>`;
+}
+const WARM = [255, 205, 130], FIRE = [255, 140, 60], MOON = [150, 175, 255], BULB = [255, 228, 175], FRIDGE = [200, 235, 255];
+// Casa de Abuela Paula / Abuela Ana (misma planta): lampara de la mesa, fogon, ventana, velas de la repisa
+const LIGHTS_ABUELA = lightsGroup(90, [
+  ["luz_lampara", 122, 66, 100, WARM, 0.95, 0.08],
+  ["luz_fogon", 26, 46, 55, FIRE, 0.85, 0.25],
+  ["luz_ventana", 127, 26, 75, MOON, 0.5, 0],
+  ["luz_velas", 220, 22, 45, WARM, 0.7, 0.2],
+]);
+const LIGHTS_MAMA = lightsGroup(90, [
+  ["luz_lampara", 52, 48, 95, WARM, 0.95, 0.08],
+  ["luz_ventana", 85, 14, 55, MOON, 0.5, 0],
+  ["luz_cama", 156, 34, 45, WARM, 0.7, 0.15],
+]);
+const LIGHTS_TIENDA = lightsGroup(90, [
+  ["luz_bombillo", 128, 56, 120, BULB, 0.95, 0.05],
+  ["luz_nevera", 226, 84, 55, FRIDGE, 0.7, 0.04],
+  ["luz_bodega", 36, 130, 60, WARM, 0.6, 0.1],
+]);
+
 export function interiorLayers(name = "casa_mama") {
   const I = INTERIOR_BY_NAME.get(name);
   if (!I) throw new Error(`unknown interior ${name}`);
@@ -137,6 +171,7 @@ ${layer(8, "furniture", L.furniture, ysort)}
    <point/>
   </object>
  </objectgroup>
+${LIGHTS_MAMA}
 </map>
 `;
 }
@@ -233,6 +268,7 @@ ${look(28, "greca", 100, 66, 20, 12, "Mirar la greca", "Café chorreado en bolsa
    <point/>
   </object>
  </objectgroup>
+${LIGHTS_ABUELA}
 </map>
 `;
 }
@@ -312,6 +348,7 @@ ${look(28, "greca", 100, 66, 20, 12, "Mirar la greca", "Café chorreado en bolsa
    <point/>
   </object>
  </objectgroup>
+${LIGHTS_ABUELA}
 </map>
 `;
 }
@@ -380,6 +417,7 @@ ${look(23, "papas", 10, 152, 24, 14, "Mirar las papas", "Un saco abierto de papa
 ${look(24, "cajas", 198, 130, 40, 28, "Mirar las cajas", "Plátanos y tomates del día.")}
 ${look(25, "balanza", 80, 80, 22, 18, "Mirar la balanza", "Una balanza de resorte, con los kilos pintados a mano.")}
  </objectgroup>
+${LIGHTS_TIENDA}
 </map>
 `;
 }

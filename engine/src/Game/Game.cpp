@@ -454,6 +454,7 @@ void Game::loadScene(const std::string& requestedScene) {
     this->spriteBuffer.clear();
     this->camera.x = 0;
     this->camera.y = 0;
+    this->setZoom(1); // el aumento es de la escena
     // El area activa es de la escena que se descarga (set_active_area la vuelve a fijar)
     activeArea().enabled = false;
     // La geometria estatica y los pares de trigger tambien son de la escena
@@ -546,6 +547,15 @@ void Game::unloadTileMap() {
     this->tileMap.reset();
 }
 
+// Aumento del mundo (solo pixel-perfect): la camara ve logical/z y SDL lo escala z veces mas.
+// El HUD usa el layout de la resolucion logica completa (get_screen_size no cambia)
+void Game::setZoom(int z) {
+    if (!this->pixelPerfect) return;
+    this->zoom = std::max(1, std::min(8, z));
+    this->camera.w = this->logicalWidth / this->zoom;
+    this->camera.h = this->logicalHeight / this->zoom;
+}
+
 // Escala entera y letterbox segun el tamaño de salida actual del renderer
 void Game::updateLayout() {
     if (!this->pixelPerfect) return;
@@ -553,6 +563,7 @@ void Game::updateLayout() {
     int outH = 0;
     SDL_GetRendererOutputSize(this->renderer, &outW, &outH);
     this->layout = pixelperfect::computeLayout(outW, outH, this->logicalWidth, this->logicalHeight);
+    this->layout.worldScale = this->zoom;
 }
 
 void Game::processInput() {
@@ -679,7 +690,7 @@ void Game::render() {
     // Pasada del mundo: todo se dibuja en coordenadas logicas y SDL lo escala entero
     if (this->pixelPerfect) {
         this->updateLayout();
-        SDL_RenderSetLogicalSize(this->renderer, this->logicalWidth, this->logicalHeight);
+        SDL_RenderSetLogicalSize(this->renderer, this->logicalWidth / this->zoom, this->logicalHeight / this->zoom);
         SDL_RenderSetIntegerScale(this->renderer, SDL_TRUE);
     }
 

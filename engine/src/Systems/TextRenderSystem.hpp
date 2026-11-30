@@ -88,8 +88,8 @@ class TextRenderSystem : public System {
             SDL_SetTextureAlphaMod(cached->texture, color.a);
 
             // Posicion logica (con camara si es de mundo); el texto no se escala, se dibuja 1:1
-            const int lx = isWorldSpace ? x - camera.x : x;
-            const int ly = isWorldSpace ? y - camera.y : y;
+            const int lx = isWorldSpace ? (x - camera.x) * view.worldScale : x;
+            const int ly = isWorldSpace ? (y - camera.y) * view.worldScale : y;
             SDL_Rect dstRec = {
                 view.offsetX + lx * view.scale,
                 view.offsetY + ly * view.scale,

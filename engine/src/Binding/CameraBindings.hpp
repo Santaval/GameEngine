@@ -32,14 +32,30 @@ inline void centerCameraOn(float x, float y) {
   camera.y = cameraCoord(y) - camera.h / 2;
 }
 
+// Tamano de la pantalla para el HUD: la resolucion logica completa (no cambia con el zoom)
 inline std::tuple<int, int> getScreenSize() {
+  auto& game = Game::getInstance();
+  if (game.isPixelPerfect()) return { game.getWindowWidth(), game.getWindowHeight() };
+  auto& camera = game.getCamera();
+  return { camera.w, camera.h };
+}
+
+// Tamano del mundo visible (logico / zoom): lo que ve la camara
+inline std::tuple<int, int> getViewSize() {
   auto& camera = Game::getInstance().getCamera();
   return { camera.w, camera.h };
 }
+
+// Aumento entero del mundo (1 = normal). Solo en pixel-perfect; se reinicia al cargar una escena
+inline void setCameraZoom(int z) { Game::getInstance().setZoom(z); }
+inline int getCameraZoom() { return Game::getInstance().getZoom(); }
 
 inline void registerCameraBindings(sol::state& lua) {
   lua.set_function("set_camera_position", setCameraPosition);
   lua.set_function("get_camera_position", getCameraPosition);
   lua.set_function("center_camera_on", centerCameraOn);
   lua.set_function("get_screen_size", getScreenSize);
+  lua.set_function("get_view_size", getViewSize);
+  lua.set_function("set_camera_zoom", setCameraZoom);
+  lua.set_function("get_camera_zoom", getCameraZoom);
 }

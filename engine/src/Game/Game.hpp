@@ -48,6 +48,8 @@ class Game {
         int logicalHeight = 0;
         // Escala entera y letterbox del area logica dentro de la salida
         pixelperfect::Layout layout;
+        // Aumento del mundo (1 = normal). Solo el mundo: el HUD sigue en la resolucion logica completa
+        int zoom = 1;
 
         SDL_Rect camera = {0, 0, 0, 0};
 
@@ -220,6 +222,8 @@ class Game {
      int getWindowHeight() const { return windowHeight; }
      bool isPixelPerfect() const { return pixelPerfect; }
      const pixelperfect::Layout& getLayout() const { return layout; }
+     int getZoom() const { return zoom; }
+     void setZoom(int z);
      bool isShowingColliders() const { return showColliders; }
      void setShowColliders(bool value) { showColliders = value; }
      void toggleShowColliders() { showColliders = !showColliders; }

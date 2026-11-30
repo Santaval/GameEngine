@@ -113,6 +113,43 @@ return {
     { speaker = "", text = "(Pegó un chillido y se fue en cuatro patas, calle de los Caliles abajo...)" },
     { speaker = "", text = "(Me tiemblan las manos. Mejor me voy rápido para la casa.)" },
   },
+  -- Duelos con leyendas (duelos.lua / duelo.lua): lo que se ve al aparecer la figura y al vencerla
+  enfermera_aparece = {
+    { speaker = "", text = "(La puerta del Ebais está cerrada... pero hay una mujer de blanco bajando la rampa.)" },
+    { speaker = "", text = "(Lleva cofia y una cruz roja en el pecho. Camina muy derecha, sin hacer ruido. Dicen que atiende a quien nadie más ve.)" },
+    { speaker = "", text = "(Me mira y levanta las manos... no para curarme. ¡El machete, con el clic!)" },
+  },
+  enfermera_huye = {
+    { speaker = "", text = "(Se deshizo como niebla, y quedó un olor a alcohol y a manzanilla.)" },
+    { speaker = "", text = "(Al otro lado de la reja del Ebais, las luces se apagaron solas.)" },
+  },
+  sombra_aparece = {
+    { speaker = "", text = "(En el patio de la escuela... esa sombra no es de nadie. Se despegó de la pared.)" },
+    { speaker = "", text = "(Tiene los ojos rojos y no hace ruido al caminar. Dicen que es un alumno que se quedó después del último timbre.)" },
+    { speaker = "", text = "(¡Viene! ¡El machete, con el clic!)" },
+  },
+  sombra_huye = {
+    { speaker = "", text = "(Se estiró hasta la pared y se la tragó el corredor. Otra vez es solo un patio vacío.)" },
+    { speaker = "", text = "(De lejos, el timbre de la escuela sonó solo una vez.)" },
+  },
+  tulevieja_aparece = {
+    { speaker = "", text = "(Ese llanto no es de ningún chiquillo. Viene de entre los árboles, de arriba.)" },
+    { speaker = "", text = "(Una mujer flaca, con el pelo blanco hasta el suelo y un vestido negro, se descuelga de una rama. Es la Tulevieja.)" },
+    { speaker = "", text = "(Cuentan que se lleva a los que se meten solos al monte. ¡No me dejo! ¡El machete, con el clic!)" },
+  },
+  tulevieja_huye = {
+    { speaker = "", text = "(Pegó un grito que se oyó hasta el cafetal y se subió a los árboles, a saltos.)" },
+    { speaker = "", text = "(El monte quedó callado. Hasta los pájaros volvieron a cantar.)" },
+  },
+  camisa_aparece = {
+    { speaker = "", text = "(Alguien está parado en el potrero, junto a la yegua. Camisa blanca, sombrero... ¿De dónde salió, si la cerca está cerrada?)" },
+    { speaker = "", text = "(Es el hombre que contó tío Enrique. Me ve y viene hacia mí, sin prisa pero sin parar.)" },
+    { speaker = "", text = "(¡El machete, con el clic!)" },
+  },
+  camisa_huye = {
+    { speaker = "", text = "(Se fue caminando hacia el fondo del potrero, y a mitad de camino ya no estaba.)" },
+    { speaker = "", text = "(La yegua resopló y se echó a comer zacate. Tío Enrique tenía razón: no se supo por dónde llegó... ni por dónde se fue.)" },
+  },
   -- Al llegar a casa tras vencer al simio (chequelo_day.on_start con volver.pendiente)
   mama_simio = {
     { speaker = "Mamá", text = "¡Mijo! ¿Qué te pasó? Venís blanco como un papel... ¿y ese machete?",

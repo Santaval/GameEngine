@@ -275,6 +275,34 @@
    <property name="solid" type="bool" value="true"/>
   </properties>
  </tile>
+ <tile id="39">
+  <properties>
+   <property name="name" value="vida_rotulo_san_luis_0_0"/>
+   <property name="layer" value="ysort"/>
+   <property name="solid" type="bool" value="true"/>
+  </properties>
+ </tile>
+ <tile id="40">
+  <properties>
+   <property name="name" value="vida_rotulo_san_luis_1_0"/>
+   <property name="layer" value="ysort"/>
+   <property name="solid" type="bool" value="true"/>
+  </properties>
+ </tile>
+ <tile id="41">
+  <properties>
+   <property name="name" value="vida_rotulo_san_luis_2_0"/>
+   <property name="layer" value="ysort"/>
+   <property name="solid" type="bool" value="true"/>
+  </properties>
+ </tile>
+ <tile id="42">
+  <properties>
+   <property name="name" value="vida_rotulo_san_luis_3_0"/>
+   <property name="layer" value="ysort"/>
+   <property name="solid" type="bool" value="true"/>
+  </properties>
+ </tile>
  <tile id="64">
   <properties>
    <property name="name" value="vida_gallina_a"/>

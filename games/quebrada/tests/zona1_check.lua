@@ -490,7 +490,7 @@ do -- placas con el nombre de las casas (hoja vida): la primera celda de cada ro
       end
     end
   end
-  check(n == 11, "deben ser 11 rotulos de casas en el mapa, hay " .. n)
+  check(n == 12, "deben ser 12 rotulos de casas en el mapa, hay " .. n)
 end
 local lamps = 0
 for _, o in ipairs(of_class("light")) do if o.name:match("^luz_farola_") then lamps = lamps + 1 end end

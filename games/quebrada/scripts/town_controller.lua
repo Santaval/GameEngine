@@ -55,6 +55,7 @@ local companion = require("companion_light")
 local tools = require("tools")
 local libreta_ui = require("libreta_ui")
 local worldmap = require("worldmap")
+local npc_sheets = require("npc_placeholder")
 
 -- La libreta o el mapa del mundo abiertos: bloquean al jugador, las interacciones y los textos del HUD
 local function ui_open() return libreta_ui.is_open() or worldmap.is_open() end
@@ -126,6 +127,7 @@ function M.make_update(cfg)
   local was_back = false
   local was_time = false
   local was_map = false
+  local figures = {}                      -- id -> {x, y, made}: NPC de interior (sprite real)
   local was_libreta = false               -- flanco de Tab / L (libreta, issue #80)
   local was_tool = {}                     -- flancos de las teclas de herramientas (issue #53)
   local toast = { text = nil, left = 0 }  -- aviso de zona (arriba)
@@ -268,10 +270,18 @@ function M.make_update(cfg)
     consequences.init()
     consequences.validate()
     interaction.from_map(m)
+    figures = {}
+    for _, o in ipairs(m.objects or {}) do -- NPC de interior con hoja propia (chars_cast): se crean al colocar al jugador
+      local pr = o.properties or {}
+      if o.type == "interactable" and o.rect and pr.npc and npc_sheets.SHEETS[pr.npc] and not figures[pr.npc] then
+        figures[pr.npc] = { x = math.floor(o.rect.x + o.rect.w / 2), y = math.floor(o.rect.y + o.rect.h), made = false }
+      end
+    end
     triggers.init(m)
     triggers.say = function(t) line.text, line.left = t, c.line_time end
     emitters.init(m)
     lighting.init()
+    if set_camera_zoom then set_camera_zoom(c.zoom or 1) end -- interiores: aumento del mundo (docs/interiores.md)
     foco.init()
     companion.init(m, c.companion)
     tod.init(m)
@@ -529,6 +539,9 @@ function M.make_update(cfg)
         amb.set_zone(z.properties.ambience) -- idempotente; tambien tras recargar escena
       end
 
+      for id, f in pairs(figures) do -- una sola vez por personaje (jugador ya colocado)
+        if not f.made then f.made = true; local okf, ef = pcall(npc_sheets.spawn_figure, id, f.x, f.y, "down"); if not okf then print("[town] figura " .. id .. ": " .. tostring(ef)) end end
+      end
       if c.on_tick then
         local ok, e = pcall(c.on_tick, dt, idx, map)
         if not ok then print("[town] on_tick fallo: " .. tostring(e)) end

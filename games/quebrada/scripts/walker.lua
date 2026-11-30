@@ -176,7 +176,8 @@ function Walker:update_camera(entity, dt)
     if mw and mw > 0 and mh and mh > 0 then bounds = { x = 0, y = 0, w = mw, h = mh } end
   end
 
-  local sw, sh = get_screen_size()
+  -- con zoom del mundo (set_camera_zoom) la camara ve menos que la pantalla completa
+  local sw, sh = (get_view_size or get_screen_size)()
   local x, y = math2.camera_step(self.cam_state, tx, ty, cam, sw, sh, bounds, dt)
   -- Si aparece temblor de subpixel con pixel_perfect: floor(x + 0.5) antes de enviar
   set_camera_position(x, y)
