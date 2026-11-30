@@ -19,9 +19,12 @@ function M.perform()
   foco_state = nil            -- foco.lua lo recrea con la bateria llena
   tools_state = { selected = nil }
   story_state = { sess = nil }
-  libreta_state = { open = false, tab = 1, sel = { 0, 0, 0 } }
+  libreta_state = { open = false, tab = 1, sel = { 0, 0, 0, 0 } }
   pcall(function() require("ambience").set_time("day") end)
   ws.set("game.started", true)
+  ws.set("tutorial.on", true) -- partida nueva: mini tutorial (tutorial.lua)
+  pcall(function() require("tutorial").reset_session() end)
+  tutorial_state = { help = false }
   ws.set_ctx({
     arrival = { map = "maps/house_mama.tmx", spawn = "inside_door", facing = "up" },
     return_map = "maps/zona1.tmx", return_spawn = "exit_mama", return_facing = "down",

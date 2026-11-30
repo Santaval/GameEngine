@@ -15,11 +15,11 @@ local leads = require("leads")
 local FONT = "default"
 
 -- GLOBAL: sobrevive a load_scene
-libreta_state = libreta_state or { open = false, tab = 1, sel = { 0, 0, 0 } }
+libreta_state = libreta_state or { open = false, tab = 1, sel = { 0, 0, 0, 0 } }
 local st = libreta_state
 
 local M = {}
-M.GRID_COLS = 5
+M.GRID_COLS = { [3] = 5, [4] = 4 }
 local was = {}
 local clock = 0
 
@@ -60,6 +60,7 @@ local function build()
   local rows = {}
   rows[1] = logic.story_entries(story.list(), legends, ws.has, ws.get, clues, lds)
   rows[3], rows.found3 = logic.hallazgo_cells(require("hallazgos").defs_for_libreta(), ws.has) -- album: celdas fijas
+  rows[4], rows.found4 = logic.leyenda_cells(require("leyendas").defs_for_libreta(), ws.has)
   local mt = {}
   local ending_of = {}
   for id, d in pairs(missions.defs) do mt[id] = d.title end
@@ -109,7 +110,8 @@ function M.open()
     end
   end
   -- Aviso suave si hay algo nuevo
-  local total = new_count(rows, 1) + new_count(rows, 2) + new_count(rows, 3)
+  local total = 0
+  for t = 1, #logic.TABS do total = total + new_count(rows, t) end
   if total > 0 and play_sound then
     libreta.notify()
   end
@@ -144,14 +146,14 @@ function M.update(dt)
   local d = edge("d", held("walk_down", "walk_down_alt"))
   local ok = edge("ok", held("interact", "interact_alt"))
 
-  if tab == 3 then
-    -- album de hallazgos: cuadricula; izquierda en la primera columna / derecha en la ultima cambian de pestana
-    local s3, n3, C = st.sel[3], #rows[3], M.GRID_COLS
-    if l then if (s3 - 1) % C == 0 then st.tab = logic.prev_tab(st.tab) else st.sel[3] = s3 - 1 end end
-    if r then if s3 % C == 0 or s3 >= n3 then st.tab = logic.next_tab(st.tab) else st.sel[3] = s3 + 1 end end
-    s3 = st.sel[3]
-    if u and s3 - C >= 1 then st.sel[3] = s3 - C end
-    if d and s3 + C <= n3 then st.sel[3] = s3 + C elseif d and s3 < n3 and math.floor((s3 - 1) / C) < math.floor((n3 - 1) / C) then st.sel[3] = n3 end
+  if tab == 3 or tab == 4 then
+    -- albumes (hallazgos, leyendas): cuadricula; izquierda en la primera columna / derecha en la ultima cambian de pestana
+    local s3, n3, C = st.sel[tab], #rows[tab], M.GRID_COLS[tab]
+    if l then if (s3 - 1) % C == 0 then st.tab = logic.prev_tab(st.tab) else st.sel[tab] = s3 - 1 end end
+    if r then if s3 % C == 0 or s3 >= n3 then st.tab = logic.next_tab(st.tab) else st.sel[tab] = s3 + 1 end end
+    s3 = st.sel[tab]
+    if u and s3 - C >= 1 then st.sel[tab] = s3 - C end
+    if d and s3 + C <= n3 then st.sel[tab] = s3 + C elseif d and s3 < n3 and math.floor((s3 - 1) / C) < math.floor((n3 - 1) / C) then st.sel[tab] = n3 end
     u, d = false, false
   else
     if l then st.tab = logic.prev_tab(st.tab) end
@@ -207,7 +209,7 @@ end
 
 -- Colores de tinta
 local INK, BROWN, BLUE, RED, GREEN, GREY = { 50, 35, 25 }, { 110, 85, 60 }, { 40, 70, 150 }, { 160, 55, 40 }, { 40, 110, 60 }, { 135, 118, 95 }
-local TAB_COLORS = { { 214, 128, 96 }, { 120, 170, 130 }, { 226, 186, 84 } }
+local TAB_COLORS = { { 214, 128, 96 }, { 120, 170, 130 }, { 226, 186, 84 }, { 156, 124, 196 } }
 
 local function ink(x, y, text, c, a) draw_text(x, y, text, FONT, c[1], c[2], c[3], a or 255) end
 local function bold(x, y, text, c) ink(x, y, text, c); ink(x + 1, y, text, c) end
@@ -231,8 +233,15 @@ local function tape(x, y, w, tilt)
   draw_rect(x + w - 1, y, 1, 5, 215, 195, 120, 200, true)
 end
 
-local function icon(asset, frame, x, y, size, a)
-  draw_image(asset, x, y, size, size, a or 255, "hud", { src = { x = frame * 16, y = 0, w = 16, h = 16 } })
+-- Arte de cada album: tira de cuadros fs x fs (hallazgos 16, leyendas 64) y su tira de siluetas
+local ALBUM = {
+  [3] = { asset = "hallazgos", sil = "hallazgos_sil", fs = 16, noun = "pegatinas", number = "Hallazgo nº %02d" },
+  [4] = { asset = "leyendas", sil = "leyendas_sil", fs = 64, noun = "leyendas", number = "Leyenda nº %02d" },
+}
+
+local function icon(asset, frame, x, y, size, a, fs)
+  fs = fs or 16
+  draw_image(asset, x, y, size, size, a or 255, "hud", { src = { x = frame * fs, y = 0, w = fs, h = fs } })
 end
 
 -- Signo de interrogacion grande (pixel art 5x7, escalado): lo que aun no se ha encontrado
@@ -248,7 +257,7 @@ local function big_q(cx, cy, k, a)
 end
 
 -- Polaroid: sombra, carton blanco, hueco para el dibujo y cinta. found = false -> silueta de lo que falta
-local function polaroid(x, y, size, frame, found, seed)
+local function polaroid(x, y, size, frame, found, seed, A)
   local pad = 4
   local w, h = size + pad * 2, size + pad * 2 + 8
   draw_rect(x + 2, y + 2, w, h, 60, 45, 30, 90, true)
@@ -256,9 +265,9 @@ local function polaroid(x, y, size, frame, found, seed)
   draw_rect(x, y, w, h, 150, 125, 90, 255, false)
   draw_rect(x + pad - 1, y + pad - 1, size + 2, size + 2, found and 226 or 205, found and 214 or 196, found and 186 or 170, 255, true)
   if found then
-    icon("hallazgos", frame, x + pad, y + pad, size)
+    icon(A.asset, frame, x + pad, y + pad, size, 255, A.fs)
   else
-    icon("hallazgos_sil", frame, x + pad, y + pad, size, 235)
+    icon(A.sil, frame, x + pad, y + pad, size, 235, A.fs)
     big_q(x + pad + math.floor(size / 2), y + pad + math.floor(size / 2), math.max(1, math.floor(size / 16)), 255)
   end
   tape(x + math.floor(w / 2) - 8, y - 3, 16, seed % 2 == 0)
@@ -322,7 +331,7 @@ function M.draw()
     end
     tx = tx + w + 3
   end
-  ink(px + pw - 76, py + 5, "Tab/L cerrar", GREY)
+  ink(px + pw - 186, py + 5, "A/D pestañas   W/S elegir   Tab/L cerrar", GREY)
 
   local top = rule0
   local lx, lw = px + 28, mid - px - 38
@@ -330,31 +339,37 @@ function M.draw()
   local list = rows[tab]
   local cur = list[st.sel[tab]]
 
-  if tab == 3 then
-    -- ===== ALBUM DE HALLAZGOS (pagina izquierda): pegatinas =====
-    local C = M.GRID_COLS
+  if tab == 3 or tab == 4 then
+    -- ===== ALBUM (pagina izquierda): pegatinas de hallazgos o de leyendas =====
+    local A = ALBUM[tab]
+    local C = M.GRID_COLS[tab]
     local nrows = math.ceil(#list / C)
     local avail_w = mid - px - 28
     local avail_h = ph - lh - 12 - 26 -- menos las pestañas y la barra de progreso
     local cell = math.max(20, math.min(math.floor(avail_w / C), math.floor(avail_h / nrows)))
-    local isz = math.max(16, math.floor((cell - 4) / 16) * 16) -- dibujo a escala entera (nitido)
+    local isz = math.max(A.fs, math.floor((cell - 4) / A.fs) * A.fs) -- dibujo a escala entera (nitido)
     local pad = math.floor((cell - isz) / 2)
     local gx, gy = px + 14 + math.floor((avail_w - C * cell) / 2), py + lh + 12
     for i, e in ipairs(list) do
       local col, row = (i - 1) % C, math.floor((i - 1) / C)
       local x, y = gx + col * cell, gy + row * cell
-      local selected = (i == st.sel[3])
+      local selected = (i == st.sel[tab])
       if e.found then
         draw_rect(x + 3, y + 3, cell - 2, cell - 2, 60, 45, 30, 70, true)   -- sombra
         draw_rect(x + 1, y + 1, cell - 3, cell - 3, 252, 250, 242, 255, true)
         draw_rect(x + 1, y + 1, cell - 3, cell - 3, 170, 145, 105, 255, false)
-        icon("hallazgos", e.frame, x + pad, y + pad, isz)
+        icon(A.asset, e.frame, x + pad, y + pad, isz, 255, A.fs)
         tape(x + math.floor(cell / 2) - 7, y - 2, 14, i % 2 == 0)
       else
         draw_rect(x + 1, y + 1, cell - 3, cell - 3, 226, 216, 190, 255, true)
         dashed(x + 1, y + 1, cell - 3, cell - 3, 150, 130, 100, 255)
-        icon("hallazgos_sil", e.frame, x + pad, y + pad, isz, 170)
+        icon(A.sil, e.frame, x + pad, y + pad, isz, 170, A.fs)
         big_q(x + math.floor(cell / 2), y + math.floor(cell / 2), math.max(1, math.floor(isz / 16 * 0.75)), 235)
+      end
+      if e.beaten then -- sello dorado: leyenda enfrentada
+        draw_rect(x + 3, y + cell - 14, 11, 11, 232, 186, 60, 255, true)
+        draw_rect(x + 3, y + cell - 14, 11, 11, 130, 90, 20, 255, false)
+        draw_text(x + 6, y + cell - 12, "V", FONT, 90, 55, 10, 255)
       end
       if e.new then
         draw_rect(x + cell - 9, y - 2, 7, 7, 225, 60, 45, 255, true)
@@ -366,13 +381,18 @@ function M.draw()
       end
     end
     -- progreso: cuantas pegatinas faltan
-    local found, total = rows.found3 or 0, #list
+    local found, total = rows["found" .. tab] or 0, #list
     local by2 = gy + nrows * cell + 6
     local barw = C * cell - 2
     draw_rect(gx, by2, barw, 8, 214, 200, 168, 255, true)
     draw_rect(gx, by2, math.floor(barw * found / math.max(1, total)), 8, found >= total and 232 or 205, found >= total and 190 or 125, 70, 255, true)
     draw_rect(gx, by2, barw, 8, 100, 75, 50, 255, false)
-    local ptxt = found .. " de " .. total .. " pegatinas" .. (found >= total and " — ¡álbum completo!" or (" — faltan " .. (total - found)))
+    local ptxt = found .. " de " .. total .. " " .. A.noun .. (found >= total and " — ¡álbum completo!" or (" — faltan " .. (total - found)))
+    if tab == 4 then
+      local beaten = 0
+      for _, e in ipairs(list) do if e.beaten then beaten = beaten + 1 end end
+      ptxt = ptxt .. "  |  enfrentadas: " .. beaten
+    end
     draw_text(gx, by2 + 11, ptxt, FONT, found >= total and 40 or 130, found >= total and 110 or 60, found >= total and 60 or 40, 255)
   else
     -- ===== LISTA (pagina izquierda) =====
@@ -446,15 +466,50 @@ function M.draw()
     para("Logro conseguido", GREEN)
     cy = cy + 4
     para(cur.desc or "", { 70, 55, 40 })
+  elseif cur and (cur.kind == "leyenda" or cur.kind == "leyenda_hidden") then
+    local found, A = cur.found, ALBUM[4]
+    ink(dx, cy, found and "Querido diario:" or "Una página sin pegar...", found and BLUE or GREY)
+    cy = cy + lh + 4
+    local size = math.max(64, math.floor(dw * 0.32 / 64) * 64)
+    local w = polaroid(dx + 2, cy + 3, size, cur.frame, found, cur.slot, A)
+    local tx2, tw2 = dx + w + 10, dw - w - 12
+    ink(tx2, cy + 3, string.format(A.number, cur.slot), GREY)
+    local ty2 = cy + 3 + lh + 2
+    for _, ln in ipairs(dlogic.wrap(found and cur.text or "???", tw2, measure)) do bold(tx2, ty2, ln, found and INK or GREY); ty2 = ty2 + lh end
+    if found then
+      for _, ln in ipairs(dlogic.wrap(cur.where or "", tw2, measure)) do ink(tx2, ty2 + 2, ln, BROWN); ty2 = ty2 + lh end
+      ty2 = ty2 + 6
+      if cur.beaten then
+        -- sello rojo de "vencida"
+        draw_rect(tx2, ty2, 72, lh + 6, 255, 240, 235, 255, true); draw_rect(tx2, ty2, 72, lh + 6, 190, 50, 40, 255, false); draw_rect(tx2 + 2, ty2 + 2, 68, lh + 2, 190, 50, 40, 255, false)
+        bold(tx2 + 8, ty2 + 4, "¡VENCIDA!", RED)
+      elseif cur.fight then
+        ink(tx2, ty2, "Aún no le hice frente", GREY)
+      else
+        ink(tx2, ty2, "Contada, sin pelea", GREEN)
+      end
+    else
+      ink(tx2, ty2 + 2, "Sin descubrir", RED)
+    end
+    cy = cy + size + 8 + 8 + 14
+    if found then
+      para(cur.desc or "", { 70, 55, 40 })
+      cy = cy + 4
+      if cur.lore then para("— " .. cur.lore, BLUE) end
+    else
+      para("Todavía no sé quién es. Hay un hueco en el álbum esperando.", { 70, 55, 40 })
+      cy = cy + 4
+      para("Pista: " .. (cur.desc or ""), BLUE)
+    end
   elseif cur and (cur.kind == "hallazgo" or cur.kind == "hallazgo_hidden") then
     local found = cur.found
     ink(dx, cy, found and "Querido diario:" or "Una página sin pegar...", found and BLUE or GREY)
     cy = cy + lh + 4
     local size = math.max(48, math.min(96, math.floor(dw * 0.3 / 16) * 16)) -- polaroid a escala entera segun el ancho de la pagina
-    local w = polaroid(dx + 2, cy + 3, size, cur.frame, found, cur.slot)
+    local w = polaroid(dx + 2, cy + 3, size, cur.frame, found, cur.slot, ALBUM[3])
     -- a la derecha de la polaroid: numero y titulo
     local tx2, tw2 = dx + w + 10, dw - w - 12
-    ink(tx2, cy + 3, string.format("Hallazgo nº %02d", cur.slot), GREY)
+    ink(tx2, cy + 3, string.format(ALBUM[3].number, cur.slot), GREY)
     local ty2 = cy + 3 + lh + 2
     local title = found and cur.text or "???"
     for _, ln in ipairs(dlogic.wrap(title, tw2, measure)) do bold(tx2, ty2, ln, found and INK or GREY); ty2 = ty2 + lh end

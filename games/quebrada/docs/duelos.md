@@ -41,3 +41,5 @@ Perder: fundido y vuelves al punto de partida (el simio hace igual); huir fuera 
 ## Ambiente tenso (sonido y pantalla)
 
 Cada pelea toca un **bucle de ambiente propio** (`duelo_amb_<id>`: hospital vacío con luz zumbando, escuela con susurros, selva en silencio con llanto lejano, potrero con viento y alambre) que se corta al terminar. Además: `duelo_aviso` (subida de terror) al preparar la embestida, `duelo_<id>_furia` al enfurecerse y `duelo_latido` cuando te quedan 2 vidas o menos (más fuerte con 1). En pantalla: viñeta oscura que se cierra (más en furia) con un tinte de la leyenda, y parpadeos de luz en la enfermera y la sombra. Los sonidos salen de `tools/tilegen/sfx_duelos.mjs` (23 en total; los bucles piden `loop` a la API y, si no lo admite, se generan normales).
+
+**El simio también suena**: `simio.lua` toca `duelo_simio_aparece`, `duelo_amb_simio` (bucle), `golpe`/`falla`/`herido`, `aviso` al preparar la embestida, `duelo_simio_furia`, el latido con poca vida y `simio_huye` + `vence` al ganar (mismos mecanismos que `duelo.lua`).

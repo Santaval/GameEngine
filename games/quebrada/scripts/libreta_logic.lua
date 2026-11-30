@@ -4,8 +4,8 @@
 -- misiones) y lleva la cuenta de lo "Nuevo" con flags libreta.seen.<tipo>.<id>.
 local M = {}
 
-M.TABS = { "historias", "misiones", "hallazgos" }
-M.TAB_NAMES = { historias = "Historias", misiones = "Misiones", hallazgos = "Hallazgos" }
+M.TABS = { "historias", "misiones", "hallazgos", "leyendas" }
+M.TAB_NAMES = { historias = "Historias", misiones = "Misiones", hallazgos = "Hallazgos", leyendas = "Leyendas" }
 
 -- Paginas en blanco al final de Historias: numero fijo, NUNCA derivado de cuantas
 -- leyendas faltan (la coleccion esta abierta y no se dice cuantas hay)
@@ -197,6 +197,22 @@ function M.hallazgo_cells(defs, has)
         found = true, new = M.is_new("hallazgo", d.id, has) }
     else
       cells[i] = { kind = "hallazgo_hidden", slot = i, text = "???", desc = d.hint, frame = d.frame, found = false, new = false }
+    end
+  end
+  return cells, n
+end
+
+-- Pestana "Leyendas" como album: una celda por leyenda (orden del arte). defs de leyendas.defs_for_libreta con
+-- seen / beaten ya calculados. Sin descubrir no se filtra ni el titulo ni la historia: solo la pista.
+function M.leyenda_cells(defs, has)
+  local cells, n = {}, 0
+  for i, d in ipairs(defs or {}) do
+    if d.seen then
+      n = n + 1
+      cells[i] = { kind = "leyenda", id = d.id, slot = i, text = d.title, where = d.where, desc = d.summary, lore = d.lore,
+        frame = d.frame, found = true, beaten = d.beaten, fight = d.fight, new = M.is_new("leyenda", d.id, has) }
+    else
+      cells[i] = { kind = "leyenda_hidden", slot = i, text = "???", desc = d.hint, frame = d.frame, found = false, new = false }
     end
   end
   return cells, n

@@ -20,8 +20,8 @@ local function get(f) return flags[f] end
 -- pestanas
 do
   eq(L.next_tab(1), 2, "next 1")
-  eq(L.next_tab(3), 1, "next envuelve")
-  eq(L.prev_tab(1), 3, "prev envuelve")
+  eq(L.next_tab(4), 1, "next envuelve")
+  eq(L.prev_tab(1), 4, "prev envuelve")
   eq(L.prev_tab(3), 2, "prev 3")
 end
 

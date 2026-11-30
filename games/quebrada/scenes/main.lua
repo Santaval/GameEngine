@@ -21,6 +21,8 @@ scene = {
         { assetId = "npc_pj", filePath = "sprites/npc_pj.png", atlas = "sprites/npc_pj.json" },
         { assetId = "hallazgos", filePath = "sprites/hallazgos.png" }, -- huevos de pascua (hallazgos.lua)
         { assetId = "hallazgos_sil", filePath = "sprites/hallazgos_sil.png" }, -- siluetas del album de la libreta
+        { assetId = "leyendas", filePath = "sprites/leyendas.png" }, -- retratos del album de leyendas
+        { assetId = "leyendas_sil", filePath = "sprites/leyendas_sil.png" },
         { assetId = "npc_mama", filePath = "sprites/npc_mama.png", atlas = "sprites/npc_mama.json" },
         { assetId = "npc_papa", filePath = "sprites/npc_papa.png", atlas = "sprites/npc_papa.json" },
         { assetId = "npc_abuela_paula", filePath = "sprites/npc_abuela_paula.png", atlas = "sprites/npc_abuela_paula.json" },
@@ -105,6 +107,10 @@ scene = {
         { assetId = "duelo_sombra_furia", filePath = "sounds/sfx/sfx_duelo_sombra_furia.mp3" },
         { assetId = "duelo_tulevieja_furia", filePath = "sounds/sfx/sfx_duelo_tulevieja_furia.mp3" },
         { assetId = "duelo_camisa_furia", filePath = "sounds/sfx/sfx_duelo_camisa_furia.mp3" },
+        { assetId = "duelo_simio_aparece", filePath = "sounds/sfx/sfx_duelo_simio_aparece.mp3" },
+        { assetId = "duelo_simio_huye", filePath = "sounds/sfx/sfx_duelo_simio_huye.mp3" },
+        { assetId = "duelo_simio_furia", filePath = "sounds/sfx/sfx_duelo_simio_furia.mp3" },
+        { assetId = "duelo_amb_simio", filePath = "sounds/sfx/sfx_duelo_amb_simio.mp3", stream = true },
         { assetId = "sfx_libreta_new", filePath = "sounds/sfx/sfx_new.mp3" }, -- aviso "Nuevo" (issue #80)
         -- Grabacion de la leyenda para volver a oirla desde la libreta (issue #80)
         { assetId = "story_come_monos", filePath = "sounds/stories/come-mono.mp3", stream = true },
@@ -183,6 +189,7 @@ scene = {
         { name = "tool3", key = 51 },
         { name = "tool4", key = 52 },
         { name = "debug_overlay", key = 1073741884 }, -- F3: overlay de flags y misiones
+        { name = "help", key = 1073741882 }, -- F1: ayuda de controles (scripts/tutorial.lua)
         { name = "reset_game", key = 1073741893 }, -- F12: reiniciar toda la partida (con confirmacion, scripts/reset_game.lua)
         { name = "reset_cancel", key = 27 }, -- Esc: cancelar el reinicio
         { name = "continue", key = 55 }, -- 7: continuar la partida guardada (issue #52)

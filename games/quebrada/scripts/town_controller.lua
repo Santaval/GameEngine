@@ -56,10 +56,11 @@ local tools = require("tools")
 local libreta_ui = require("libreta_ui")
 local worldmap = require("worldmap")
 local reset_game = require("reset_game")
+local tutorial = require("tutorial")
 local npc_sheets = require("npc_placeholder")
 
 -- La libreta o el mapa del mundo abiertos: bloquean al jugador, las interacciones y los textos del HUD
-local function ui_open() return libreta_ui.is_open() or worldmap.is_open() or reset_game.is_open() end
+local function ui_open() return libreta_ui.is_open() or worldmap.is_open() or reset_game.is_open() or tutorial.help_open() end
 local roofs = require("roofs")
 local triggers = require("triggers")
 local emitters = require("emitters")
@@ -129,6 +130,7 @@ function M.make_update(cfg)
   local was_time = false
   local was_map = false
   local figures = {}                      -- id -> {x, y, made}: NPC de interior (sprite real)
+  local was_help = false                  -- flanco de F1 (ayuda de controles, tutorial.lua)
   local was_reset = false                 -- flanco de F12 (reiniciar la partida, reset_game.lua)
   local was_libreta = false               -- flanco de Tab / L (libreta, issue #80)
   local was_tool = {}                     -- flancos de las teclas de herramientas (issue #53)
@@ -632,6 +634,22 @@ function M.make_update(cfg)
           return
         end
       end
+      -- Ayuda de controles (F1): se cierra con F1, Esc o E / Enter
+      local hdown = is_action_activated("help")
+      if hdown and not was_help then
+        if tutorial.help_open() then
+          tutorial.close_help()
+          unlock_input()
+        elseif not dlg_open and not ov.open and not story.is_open() and not libreta_ui.is_open() and not worldmap.is_open() and not reset_game.is_open() and not transition and not tod.is_busy() and fade.alpha() == 0 then
+          tutorial.open_help()
+          lock_input()
+        end
+      end
+      was_help = hdown
+      if tutorial.help_open() and (is_action_activated("reset_cancel") or interact_down()) then
+        tutorial.close_help()
+        unlock_input()
+      end
       -- Mapa del mundo (tecla M): solo en la zona 1 (cfg.world_map). Bloquea al jugador como la libreta
       local mdown = c.world_map and is_action_activated("mapa") or false
       if mdown and not was_map then
@@ -663,6 +681,7 @@ function M.make_update(cfg)
       local hidden = dlg_open or transition or ov.open or story.is_open() or ui_open() or fade.alpha() > 0 or tod.is_busy()
       story.tick(dt, { x = fcx, y = fcy, zone = ws.ctx().zone, time = amb.get_time(), phase = tod.get(), map = c.map, hidden = hidden })
       leads.tick({ hidden = hidden })
+      tutorial.tick(dt, { map = c.map, hidden = hidden })
     end
 
     -- Iluminacion: ambiente segun la hora y linterna del jugador
@@ -716,6 +735,7 @@ function M.make_update(cfg)
     worldmap.update(dt)
     libreta_ui.draw()
     worldmap.draw()
+    tutorial.draw()
     reset_game.draw()
     draw_overlay()
 

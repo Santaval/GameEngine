@@ -161,6 +161,7 @@ function M.start(id, short, px, py)
   fx.appear(sx, sy, d.light or { 255, 255, 255 })
   slash_pending, stage = false, nil
   sfx(d.id .. "_aparece", 0.9)
+  pcall(function() require("leyendas").mark_seen(d.id) end) -- album de leyendas: ya la vi
   local ok, h = pcall(play_sound, "duelo_amb_" .. d.id, { loop = true, volume = 0.6, bus = "ambience" })
   if ok and h and h ~= 0 then amb_h = h end
   if short then

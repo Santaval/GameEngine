@@ -68,6 +68,7 @@ end
 
 function M.open(idx)
   idx_ = idx or idx_
+  ws.set("worldmap.opened", true) -- el tutorial (tutorial.lua) ya sabe que lo abrio
   entries = logic.entries(context())
   if sel < 1 or sel > #entries then sel = (#entries > 0) and 1 or 0 end
   zoomed = false

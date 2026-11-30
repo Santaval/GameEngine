@@ -14,6 +14,8 @@ scene = {
         { assetId = "npc_pj", filePath = "sprites/npc_pj.png", atlas = "sprites/npc_pj.json" },
         { assetId = "hallazgos", filePath = "sprites/hallazgos.png" }, -- huevos de pascua (hallazgos.lua)
         { assetId = "hallazgos_sil", filePath = "sprites/hallazgos_sil.png" }, -- siluetas del album de la libreta
+        { assetId = "leyendas", filePath = "sprites/leyendas.png" }, -- retratos del album de leyendas
+        { assetId = "leyendas_sil", filePath = "sprites/leyendas_sil.png" },
         { assetId = "npc_mama", filePath = "sprites/npc_mama.png", atlas = "sprites/npc_mama.json" },
         { assetId = "npc_papa", filePath = "sprites/npc_papa.png", atlas = "sprites/npc_papa.json" },
         { assetId = "npc_abuela_paula", filePath = "sprites/npc_abuela_paula.png", atlas = "sprites/npc_abuela_paula.json" },
@@ -95,6 +97,7 @@ scene = {
         { name = "tool3", key = 51 },
         { name = "tool4", key = 52 },
         { name = "debug_overlay", key = 1073741884 }, -- F3: overlay de flags y misiones
+        { name = "help", key = 1073741882 }, -- F1: ayuda de controles (scripts/tutorial.lua)
         { name = "reset_game", key = 1073741893 }, -- F12: reiniciar toda la partida (con confirmacion, scripts/reset_game.lua)
         { name = "reset_cancel", key = 27 }, -- Esc: cancelar el reinicio
         { name = "libreta", key = 9 },       -- Tab: libreta (issue #80)

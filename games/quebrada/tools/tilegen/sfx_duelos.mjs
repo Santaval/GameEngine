@@ -36,6 +36,11 @@ export const SFX = [
   ["sombra_furia", 3, "A deep demonic whispering growl and a bone-chilling hiss, dark swirling wind, horror." + NEG.replace(" No voice,", "")],
   ["tulevieja_furia", 3, "A blood-curdling witch screech and cackle echoing in the jungle, branches violently shaking, horror." + NEG.replace(" No voice,", "")],
   ["camisa_furia", 3, "A violent horse scream and a roaring supernatural gust of wind, fence wire snapping, horror." + NEG.replace(" No voice,", "")],
+  // El simio de los Caliles (volver_casa, simio.lua): la pelea tambien suena
+  ["simio_aparece", 3, "A huge ape-like creature emerging at night: deep guttural growl, heavy breathing and low chest drumming, a branch snapping, horror." + NEG.replace(" No voice,", "")],
+  ["simio_huye", 2, "An ape screeching in pain and crashing away through the dark, fading into the distance." + NEG.replace(" No voice,", "")],
+  ["simio_furia", 3, "An enraged ape roar, violent chest pounding and a savage scream, terrifying, close." + NEG.replace(" No voice,", "")],
+  ["amb_simio", 12, "Dark empty village street at night, tense: distant dogs barking nervously, low unsettling drone, faint heavy footsteps far away, a cold wind, horror dread." + NEG, { loop: true }],
 ];
 
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
