@@ -25,6 +25,17 @@ export const SFX = [
   ["tulevieja_huye", 2, "A fading screech echoing through a rainforest, leaves rustling as something leaps away through the branches." + NEG.replace(" No voice,", "")],
   ["camisa_aparece", 3, "A horse neighing and snorting in an open pasture, then a dry uncanny wind blowing through tall grass and a wire fence creaking." + NEG],
   ["camisa_huye", 2, "A gust of dry wind fading away over a pasture, a horse snorting softly, calm after fear." + NEG],
+  // Ambiente tenso de cada pelea (bucle, mientras dura) y avisos de peligro. 4.o campo: { loop: true } = bucle sin costura
+  ["amb_enfermera", 12, "Unsettling empty hospital at night: low electrical hum, a fluorescent light flickering and buzzing, distant slow squeaking wheels, faint dripping, a very low dissonant drone, horror tension." + NEG, { loop: true }],
+  ["amb_sombra", 12, "Empty abandoned school at night: deep dark drone, faint whispering children far away, a slow creak of wood, cold wind in a corridor, rising unease, horror tension." + NEG.replace(" No voice,", ""), { loop: true }],
+  ["amb_tulevieja", 12, "Dense tropical jungle at night, tense: crickets abruptly going silent, distant echoing baby crying, rustling branches, low dissonant drone, horror folklore, dread." + NEG.replace(" No voice,", ""), { loop: true }],
+  ["amb_camisa", 12, "Open cattle pasture at dusk, uncanny: howling dry wind through grass, a wire fence creaking, a distant horse nervously snorting, low ominous drone, folk horror tension." + NEG, { loop: true }],
+  ["latido", 3, "Loud slow human heartbeat thumping, deep bass, tense, getting faster, close up." + NEG],
+  ["aviso", 1, "A short sharp horror riser stinger, rising dissonant screech and a sudden hit, warning of an attack." + NEG],
+  ["enfermera_furia", 3, "A ghostly nurse's distorted scream mixed with screeching metal surgical tools and a flickering electrical surge, horror." + NEG.replace(" No voice,", "")],
+  ["sombra_furia", 3, "A deep demonic whispering growl and a bone-chilling hiss, dark swirling wind, horror." + NEG.replace(" No voice,", "")],
+  ["tulevieja_furia", 3, "A blood-curdling witch screech and cackle echoing in the jungle, branches violently shaking, horror." + NEG.replace(" No voice,", "")],
+  ["camisa_furia", 3, "A violent horse scream and a roaring supernatural gust of wind, fence wire snapping, horror." + NEG.replace(" No voice,", "")],
 ];
 
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
@@ -38,12 +49,14 @@ if (!key) { console.error("sfx_duelos: falta ELEVEN_API_KEY en el entorno"); pro
 
 mkdirSync(OUT, { recursive: true });
 let fails = 0;
-for (const [id, secs, text] of todo) {
-  const res = await fetch("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128", {
+for (const [id, secs, text, opts] of todo) {
+  const call = (extra) => fetch("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128", {
     method: "POST",
     headers: { "xi-api-key": key, "Content-Type": "application/json" },
-    body: JSON.stringify({ text, duration_seconds: secs, prompt_influence: 0.5 }),
+    body: JSON.stringify({ text, duration_seconds: secs, prompt_influence: 0.5, ...extra }),
   });
+  let res = await call(opts?.loop ? { loop: true, model_id: "eleven_text_to_sound_v2" } : {});
+  if (!res.ok && opts?.loop && res.status !== 401) { console.error(`  ${id}: sin bucle nativo (HTTP ${res.status}), se genera normal`); res = await call({}); }
   if (!res.ok) { fails++; console.error(`  ${id}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`); if (res.status === 401) break; continue; }
   writeFileSync(join(OUT, `sfx_duelo_${id}.mp3`), Buffer.from(await res.arrayBuffer()));
   console.log(`  ${id}: ok`);

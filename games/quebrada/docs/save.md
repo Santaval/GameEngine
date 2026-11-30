@@ -58,3 +58,7 @@ Un guardado de una version **mas nueva** que el juego se rechaza sin tocarlo.
 - Para borrar la partida, elimina `save_slot1.json` y `save_slot1.json.bak` de la carpeta de datos.
 - Pruebas: `make test` (`engine/tests/SaveFileTest.cpp` para el disco, `tests/save_logic.lua` para la
   logica).
+
+## Reiniciar la partida desde el juego (F12)
+
+`F12` (en el pueblo y en las casas) abre una confirmación ("¿Reiniciar TODA la partida?"): **E / Enter** reinicia, **Esc / F12** cancelan. `scripts/reset_game.lua` borra flags, misiones, hallazgos, duelos, hora, foco, herramientas y libreta, guarda ya el estado inicial y carga la casa de mamá (igual que la tecla 8 al arrancar, que ahora usa la misma función). No se puede abrir con un diálogo, la libreta, el mapa o un fundido en curso; mientras está abierta bloquea al jugador y las interacciones (`reset_state`).

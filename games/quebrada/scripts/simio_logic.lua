@@ -154,7 +154,17 @@ function M.step(st, cfg, dt, inp)
         return ev
       end
     end
-    if st.t >= cfg.lunge_time then st.cd = cfg.attack_cooldown; to_phase(st, "recover") end
+    if st.t >= cfg.lunge_time then
+      -- cfg.combo_furia (duelos): en furia encadena una segunda embestida antes de descansar
+      if cfg.combo_furia and M.furia(st, cfg) and not st.chained then
+        st.chained, st.cd = true, 0
+        to_phase(st, "chase")
+      else
+        st.chained = false
+        st.cd = cfg.attack_cooldown
+        to_phase(st, "recover")
+      end
+    end
   elseif p == "recover" then
     if st.t >= cfg.recover then to_phase(st, "chase") end
   elseif p == "stagger" then

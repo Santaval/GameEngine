@@ -94,6 +94,16 @@ scene = {
         { assetId = "duelo_tulevieja_huye", filePath = "sounds/sfx/sfx_duelo_tulevieja_huye.mp3" },
         { assetId = "duelo_camisa_aparece", filePath = "sounds/sfx/sfx_duelo_camisa_aparece.mp3" },
         { assetId = "duelo_camisa_huye", filePath = "sounds/sfx/sfx_duelo_camisa_huye.mp3" },
+        { assetId = "duelo_amb_enfermera", filePath = "sounds/sfx/sfx_duelo_amb_enfermera.mp3", stream = true },
+        { assetId = "duelo_amb_sombra", filePath = "sounds/sfx/sfx_duelo_amb_sombra.mp3", stream = true },
+        { assetId = "duelo_amb_tulevieja", filePath = "sounds/sfx/sfx_duelo_amb_tulevieja.mp3", stream = true },
+        { assetId = "duelo_amb_camisa", filePath = "sounds/sfx/sfx_duelo_amb_camisa.mp3", stream = true },
+        { assetId = "duelo_latido", filePath = "sounds/sfx/sfx_duelo_latido.mp3" },
+        { assetId = "duelo_aviso", filePath = "sounds/sfx/sfx_duelo_aviso.mp3" },
+        { assetId = "duelo_enfermera_furia", filePath = "sounds/sfx/sfx_duelo_enfermera_furia.mp3" },
+        { assetId = "duelo_sombra_furia", filePath = "sounds/sfx/sfx_duelo_sombra_furia.mp3" },
+        { assetId = "duelo_tulevieja_furia", filePath = "sounds/sfx/sfx_duelo_tulevieja_furia.mp3" },
+        { assetId = "duelo_camisa_furia", filePath = "sounds/sfx/sfx_duelo_camisa_furia.mp3" },
         { assetId = "sfx_libreta_new", filePath = "sounds/sfx/sfx_new.mp3" }, -- aviso "Nuevo" (issue #80)
         -- Grabacion de la leyenda para volver a oirla desde la libreta (issue #80)
         { assetId = "story_come_monos", filePath = "sounds/stories/come-mono.mp3", stream = true },
@@ -172,6 +182,8 @@ scene = {
         { name = "tool3", key = 51 },
         { name = "tool4", key = 52 },
         { name = "debug_overlay", key = 1073741884 }, -- F3: overlay de flags y misiones
+        { name = "reset_game", key = 1073741893 }, -- F12: reiniciar toda la partida (con confirmacion, scripts/reset_game.lua)
+        { name = "reset_cancel", key = 27 }, -- Esc: cancelar el reinicio
         { name = "continue", key = 55 }, -- 7: continuar la partida guardada (issue #52)
         { name = "new_game", key = 56 }, -- 8: nueva partida (borra el progreso, scripts/new_game.lua)
         { name = "zona1", key = 122 },   -- z: reiniciar con el atajo de la noche del chequelo (issue #78)

@@ -45,7 +45,7 @@ end
 
 -- Interaccion bloqueada mientras haya dialogo o libreta abiertos
 function M.is_blocked()
-  return ws.has("dialogue.open") or ws.has("libreta.open") or ws.has("story.open")
+  return ws.has("dialogue.open") or ws.has("libreta.open") or ws.has("story.open") or (reset_state ~= nil and reset_state.open == true)
 end
 
 local function say(text)

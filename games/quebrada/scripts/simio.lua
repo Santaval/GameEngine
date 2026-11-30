@@ -266,6 +266,7 @@ function M.tick(dt)
       return
     end
     if e == "simio_hit" or e == "miss" then
+      pcall(function() require("duelo_vfx").slash(px, py, facing, e == "simio_hit") end) -- el barrido se dibuja desde duelos.tick
       effect("slash", px + vx * 22 - 16, py - 8 + vy * 22 - 16, facing == "left")
     end
   end

@@ -31,3 +31,13 @@ Perder: fundido y vuelves al punto de partida (el simio hace igual); huir fuera 
 ## Sonido
 
 `tools/tilegen/sfx_duelos.mjs` genera 13 efectos con la API de ElevenLabs (`ELEVEN_API_KEY` solo del entorno; `DRY=1` lista sin gastar; no regenera los que existen) en `sounds/sfx/sfx_duelo_*.mp3`, registrados en `scenes/main.lua` como `duelo_<nombre>`. `duelo.lua` los toca con `sfx()` (a prueba de fallos): `<id>_aparece` al empezar, `golpe`/`falla`/`herido` en la pelea, `<id>_huye` y `vence` al ganar; `tulevieja_llanto` suena con el aviso de `duelos.lua`.
+
+## Efectos visuales y dificultad
+
+- `scripts/duelo_vfx.lua`: partículas con `draw_rect_world` (sin arte; color = `light` del duelo). Aura propia (`aura` en `duelos_data.lua`: `motas` enfermera, `humo` sombra, `hojas` Tulevieja, `polvo` camisa), anillo + chispas al aparecer, espíritus que suben al desvanecerse, chispas al golpear (más fuertes en el último golpe), chispas rojas si te alcanza, **aviso rojo parpadeante en el suelo** con la dirección de la embestida, estela fantasma durante la embestida, y borde rojo que late en pantalla durante la furia.
+- Dificultad (antes → ahora): enfermera 5→6 de vida, sombra 4→5, Tulevieja 8→10, camisa 6→8; todas más rápidas (+10-15 px/s), preparan el golpe más rápido (-0,1 s) y descansan menos. Nuevo `combo_furia` (`simio_logic`, solo duelos): en furia encadenan **dos embestidas seguidas**; al entrar en furia avisa "¡Se enfureció!". El simio no cambia.
+- **Machetazo** (`duelo_vfx.slash`, desde `duelo.lua` y `simio.lua`): arco de acero blanco con borde azulado que barre 0,2 s delante del jugador hacia donde mira, más brillante y con chispas si acierta. Se dibuja por código además del sprite `vfx_machete` (32x32, muy pequeño y rápido), que seguía ahí pero casi no se veía.
+
+## Ambiente tenso (sonido y pantalla)
+
+Cada pelea toca un **bucle de ambiente propio** (`duelo_amb_<id>`: hospital vacío con luz zumbando, escuela con susurros, selva en silencio con llanto lejano, potrero con viento y alambre) que se corta al terminar. Además: `duelo_aviso` (subida de terror) al preparar la embestida, `duelo_<id>_furia` al enfurecerse y `duelo_latido` cuando te quedan 2 vidas o menos (más fuerte con 1). En pantalla: viñeta oscura que se cierra (más en furia) con un tinte de la leyenda, y parpadeos de luz en la enfermera y la sombra. Los sonidos salen de `tools/tilegen/sfx_duelos.mjs` (23 en total; los bucles piden `loop` a la API y, si no lo admite, se generan normales).

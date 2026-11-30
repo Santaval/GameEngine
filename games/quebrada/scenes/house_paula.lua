@@ -65,6 +65,8 @@ scene = {
         { name = "tool3", key = 51 },
         { name = "tool4", key = 52 },
         { name = "debug_overlay", key = 1073741884 }, -- F3: overlay de flags y misiones
+        { name = "reset_game", key = 1073741893 }, -- F12: reiniciar toda la partida (con confirmacion, scripts/reset_game.lua)
+        { name = "reset_cancel", key = 27 }, -- Esc: cancelar el reinicio
         { name = "libreta", key = 9 },       -- Tab: libreta (issue #80)
         { name = "libreta_alt", key = 108 }, -- l
         { name = "story_pause", key = 32 },      -- Espacio: pausa / reanudar la historia

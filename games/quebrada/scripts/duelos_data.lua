@@ -5,13 +5,14 @@
 --            desbloquea Tio Enrique (legends/camisa_blanca.lua) y solo hay duelo con la mision aceptada
 --   dynamic  la arena se calcula alrededor del jugador al empezar (Tulevieja: aparece entre los arboles)
 --   appear_dy +1 = la figura baja desde su punto de aparicion (de la puerta / la sombra del aula al patio)
+--   aura     estilo de particulas de duelo_vfx.lua (motas | humo | hojas | polvo)
 --   cfg      cambios sobre simio_logic.CONFIG (vida, velocidad, tiempos); sin ARENA/LEASH: los pone duelo.lua
 --   map      punto del mapa del mundo y su pista
 local M = {}
 
 M.DEFS = {
   {
-    id = "enfermera", sprite = "enfermera", mission = "enfermera", free = true,
+    id = "enfermera", aura = "motas", sprite = "enfermera", mission = "enfermera", free = true,
     title = "La enfermera del Ebais (opcional)",
     label = "Enfermera",
     -- Patio y parqueo del Ebais (cols 298-311, filas 172-177)
@@ -21,12 +22,12 @@ M.DEFS = {
     leash = { x = 4690, y = 2660, w = 370, h = 270 },
     retry = { x = 4788, y = 2796, facing = "right" },
     light = { 200, 230, 255 },
-    cfg = { simio_hp = 5, chase_speed = 85, chase_speed_furia = 105, windup = 0.65, windup_furia = 0.5, appear_speed = 40 },
+    cfg = { simio_hp = 6, chase_speed = 98, chase_speed_furia = 120, windup = 0.55, windup_furia = 0.4, attack_cooldown = 1.15, furia_hp = 3, combo_furia = true, appear_speed = 40 },
     intro = "enfermera_aparece", win = "enfermera_huye",
     map = { x = 4880, y = 2790, hint = "El Ebais, al sur del parque. Dicen que de noche atiende ella sola." },
   },
   {
-    id = "sombra", sprite = "sombra", mission = "sombra", free = true,
+    id = "sombra", aura = "humo", sprite = "sombra", mission = "sombra", free = true,
     title = "La sombra de la escuela (opcional)",
     label = "Sombra",
     -- Patio de la escuela (cols 245-256, filas 137-143)
@@ -36,12 +37,12 @@ M.DEFS = {
     leash = { x = 3860, y = 2120, w = 320, h = 270 },
     retry = { x = 4040, y = 2250, facing = "up" },
     light = { 150, 90, 220 },
-    cfg = { simio_hp = 4, chase_speed = 118, chase_speed_furia = 135, windup = 0.4, windup_furia = 0.32, recover = 0.7, appear_speed = 70 },
+    cfg = { simio_hp = 5, chase_speed = 130, chase_speed_furia = 150, windup = 0.34, windup_furia = 0.26, recover = 0.6, attack_cooldown = 1.0, furia_hp = 2, combo_furia = true, appear_speed = 70 },
     intro = "sombra_aparece", win = "sombra_huye",
     map = { x = 4016, y = 2250, hint = "El patio de la escuela. Una sombra se queda cuando todos se van." },
   },
   {
-    id = "tulevieja", sprite = "tulevieja", mission = "tulevieja", free = true,
+    id = "tulevieja", aura = "hojas", sprite = "tulevieja", mission = "tulevieja", free = true,
     title = "La Tulevieja del monte (opcional)",
     label = "Tulevieja",
     dynamic = true,
@@ -51,12 +52,12 @@ M.DEFS = {
     spawn_dy = -150, appear_dy = 1, appear_to_dy = -70,
     arena_half = { w = 280, h = 230 }, leash_half = { w = 360, h = 300 },
     light = { 170, 255, 150 },
-    cfg = { simio_hp = 8, chase_speed = 88, chase_speed_furia = 118, windup = 0.55, windup_furia = 0.4, lunge_speed = 300, appear_speed = 50 },
+    cfg = { simio_hp = 10, chase_speed = 102, chase_speed_furia = 132, windup = 0.5, windup_furia = 0.36, lunge_speed = 320, attack_cooldown = 1.1, furia_hp = 5, combo_furia = true, appear_speed = 50 },
     intro = "tulevieja_aparece", win = "tulevieja_huye",
     map = { x = 640, y = 1000, hint = "El monte de hule y níspero, adentro, entre los árboles." },
   },
   {
-    id = "camisa", sprite = "camisa", mission = "camisa_blanca", free = false,
+    id = "camisa", aura = "polvo", sprite = "camisa", mission = "camisa_blanca", free = false,
     title = "Buscar al hombre de camisa blanca",
     label = "Camisa blanca",
     -- Finca San Luis, al otro lado de la quebrada detras de la casa de Abuela Paula (cols 547-573, filas 71-87)
@@ -66,7 +67,7 @@ M.DEFS = {
     leash = { x = 8700, y = 1080, w = 520, h = 360 },
     retry = { x = 8948, y = 1356, facing = "up" },
     light = { 255, 255, 230 },
-    cfg = { simio_hp = 6, appear_speed = 45 },
+    cfg = { simio_hp = 8, chase_speed = 108, chase_speed_furia = 130, windup = 0.48, windup_furia = 0.36, attack_cooldown = 1.1, furia_hp = 4, combo_furia = true, appear_speed = 45 },
     intro = "camisa_aparece", win = "camisa_huye",
     map = { x = 8960, y = 1330, hint = "Finca San Luis, al otro lado de la quebrada, detrás de la casa de Abuela Paula." },
   },

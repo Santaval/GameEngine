@@ -55,10 +55,11 @@ local companion = require("companion_light")
 local tools = require("tools")
 local libreta_ui = require("libreta_ui")
 local worldmap = require("worldmap")
+local reset_game = require("reset_game")
 local npc_sheets = require("npc_placeholder")
 
 -- La libreta o el mapa del mundo abiertos: bloquean al jugador, las interacciones y los textos del HUD
-local function ui_open() return libreta_ui.is_open() or worldmap.is_open() end
+local function ui_open() return libreta_ui.is_open() or worldmap.is_open() or reset_game.is_open() end
 local roofs = require("roofs")
 local triggers = require("triggers")
 local emitters = require("emitters")
@@ -128,6 +129,7 @@ function M.make_update(cfg)
   local was_time = false
   local was_map = false
   local figures = {}                      -- id -> {x, y, made}: NPC de interior (sprite real)
+  local was_reset = false                 -- flanco de F12 (reiniciar la partida, reset_game.lua)
   local was_libreta = false               -- flanco de Tab / L (libreta, issue #80)
   local was_tool = {}                     -- flancos de las teclas de herramientas (issue #53)
   local toast = { text = nil, left = 0 }  -- aviso de zona (arriba)
@@ -607,6 +609,29 @@ function M.make_update(cfg)
         end
       end
       was_libreta = ldown
+      -- Reiniciar toda la partida (F12): pide confirmacion; E / Enter confirma, Esc / F12 cancelan
+      local rdown = is_action_activated("reset_game")
+      if rdown and not was_reset then
+        if reset_game.is_open() then
+          reset_game.close()
+          unlock_input()
+        elseif not dlg_open and not ov.open and not story.is_open() and not libreta_ui.is_open() and not worldmap.is_open() and not transition and not tod.is_busy() and fade.alpha() == 0 then
+          reset_game.open()
+          lock_input()
+        end
+      end
+      was_reset = rdown
+      if reset_game.is_open() then
+        local act = reset_game.update()
+        if act == "cancel" then
+          reset_game.close()
+          unlock_input()
+        elseif act == "confirm" then
+          unlock_input()
+          reset_game.perform()
+          return
+        end
+      end
       -- Mapa del mundo (tecla M): solo en la zona 1 (cfg.world_map). Bloquea al jugador como la libreta
       local mdown = c.world_map and is_action_activated("mapa") or false
       if mdown and not was_map then
@@ -691,6 +716,7 @@ function M.make_update(cfg)
     worldmap.update(dt)
     libreta_ui.draw()
     worldmap.draw()
+    reset_game.draw()
     draw_overlay()
 
     fade.draw() -- siempre el ultimo del fundido de puertas

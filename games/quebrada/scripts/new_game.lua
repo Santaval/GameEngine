@@ -1,6 +1,6 @@
 -- Arranque de la partida (el motor siempre arranca scenes/main.lua):
 --   * al abrir el juego, si hay partida guardada se continua automaticamente (la tecla 7 sigue sirviendo);
---   * sin partida, o con la tecla 8 ("nueva partida", borra el progreso), empieza en la casa de mama
+--   * sin partida, o con la tecla 8 ("nueva partida", borra el progreso; dentro del juego: F12 con confirmacion), empieza en la casa de mama
 --     (chequelo_day.lua): mama pide las papas; el chequelo es opcional (Abuela Ana).
 -- No actua con la mision empezada ni con el atajo de la tecla z (zona1.demo_start).
 local ws = require("world_state")
@@ -9,20 +9,7 @@ local save = require("save")
 
 local was_new = false
 
-local function start_new_game()
-  ws.restore({})
-  ws.set_ctx({})
-  time_state = time_state or { phase = "day" }
-  time_state.phase, time_state.card = "day", nil
-  foco_state = nil -- foco.lua lo recrea con la bateria llena
-  ws.set("game.started", true)
-  ws.set_ctx({
-    arrival = { map = "maps/house_mama.tmx", spawn = "inside_door", facing = "up" },
-    return_map = "maps/zona1.tmx", return_spawn = "exit_mama", return_facing = "down",
-  })
-  save.autosave({ map = "maps/house_mama.tmx", scene = "scenes/house_demo.lua" })
-  load_scene("scenes/house_demo.lua")
-end
+local start_new_game = require("reset_game").perform -- scripts/reset_game.lua (tambien F12 dentro del juego)
 
 update = function()
   -- Tecla 8: nueva partida (flanco de subida)
