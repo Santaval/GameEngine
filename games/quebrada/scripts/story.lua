@@ -8,6 +8,7 @@ local missions = require("missions")
 local libreta = require("libreta")
 local interaction = require("interaction")
 local dialogue = require("dialogue")
+local cutscene = require("cutscene")
 
 -- GLOBAL: la sesion de reproduccion sobrevive a la recarga de modulos
 story_state = story_state or { sess = nil }
@@ -18,8 +19,9 @@ M.FONT = "default"
 M.FADE_MS = 150
 M.legends = {}  -- id -> leyenda
 M.order = {}    -- ids en orden de carga
+M.classic = false -- true: overlay clasico aun con animacion (tecla story_view)
 
-local was = { pause = false, stop = false }
+local was = { pause = false, stop = false, view = false, subs = false }
 local clue_q, clue_cur, clue_left = {}, nil, 0
 
 function M.define(def)
@@ -148,6 +150,11 @@ function M.play(id, opts)
               replay = opts and opts.replay or false }
   -- Flancos sembrados con el estado actual: la tecla que abrio no cuenta
   was.pause, was.stop = held("story_pause"), held("story_stop", "story_stop_alt")
+  if lg.animation then
+    local okm, def = pcall(require, lg.animation)
+    if okm and type(def) == "table" then st.sess.anim = def
+    else print("[story] animacion no disponible: " .. tostring(def)) end
+  end
   ws.set("story.open", true)
   lock_input(st.sess)
   return true
@@ -246,6 +253,12 @@ function M.update(dt)
   local pd, sd = held("story_pause"), held("story_stop", "story_stop_alt")
   local p_edge, s_edge = pd and not was.pause, sd and not was.stop
   was.pause, was.stop = pd, sd
+  local vd, cd = held("story_view"), held("story_subs")
+  if s.anim then
+    if vd and not was.view then M.classic = not M.classic end
+    if cd and not was.subs then cutscene.subs = not cutscene.subs end
+  end
+  was.view, was.subs = vd, cd
 
   if s_edge then close("stopped"); return end
 
@@ -275,6 +288,8 @@ function M.update(dt)
       end
     end
   end
+  s.heard = ws.has(logic.key(s.id, "heard"))
+  if s.anim and not M.classic and cutscene.frame(s.anim, s, M.legends[s.id]) then return end
   draw(s)
 end
 

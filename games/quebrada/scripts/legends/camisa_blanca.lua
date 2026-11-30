@@ -7,6 +7,7 @@ return {
   teller_name = "Tío Enrique",
   sound = "story_camisa_blanca",   -- assetId (declarar en la escena con stream = true)
   kind = "real",
+  animation = "cut_camisa_blanca",  -- cinematica animada (scripts/cutscenes/, docs/cutscenes.md)
   title = "El hombre de camisa blanca",
   summary = "Lo que le pasó a Tío Enrique en la finca San Luis: un hombre de camisa blanca y sombrero le puso el gamarrón a la yegua y no se supo por dónde llegó.",
   heard_at = 0.8,

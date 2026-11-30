@@ -14,8 +14,10 @@ LUA_BIN := $(firstword $(shell command -v lua5.3 lua5.4 lua 2>/dev/null))
 # games/quebrada/tests/tileset_check.lua, buildings_check.lua, park_check.lua, school_check.lua, ebais_check.lua, monte_check.lua, rio_check.lua y vida_check.lua tambien validan esos archivos (opcional, con Lua).
 NODE_BIN := $(firstword $(shell command -v node 2>/dev/null))
 TILEGEN := games/quebrada/tools/tilegen/gen.mjs
+# Cinematica animada de las leyendas (docs/cutscenes.md): hojas de sprites de games/quebrada/sprites/cut_*.png
+CUTGEN := cut_stage cut_people cut_animals
 
-.PHONY: build release test deps clean clean-deps lua-info run run-quebrada tiles
+.PHONY: build release test deps clean clean-deps lua-info run run-quebrada tiles cutscenes
 
 # `make release`: engine-bin compilado con -O2 (ver engine/Makefile)
 build release deps clean clean-deps lua-info:
@@ -43,11 +45,14 @@ ifneq ($(LUA_BIN),)
 	$(LUA_BIN) games/quebrada/tests/vida_check.lua
 	$(LUA_BIN) games/quebrada/tests/triggers_logic.lua
 	$(LUA_BIN) games/quebrada/tests/zona1_check.lua
+	$(LUA_BIN) games/quebrada/tests/cutscene_logic.lua
+	$(LUA_BIN) games/quebrada/tests/cut_camisa_blanca_check.lua
 else
 	@echo "Sin interprete de Lua (lua5.3/lua): se omiten games/aval/tests/map_determinism.lua y games/quebrada/tests/walker_math.lua y games/quebrada/tests/door_logic.lua y games/quebrada/tests/time_of_day_logic.lua y games/quebrada/tests/foco_logic.lua y games/quebrada/tests/save_logic.lua y games/quebrada/tests/tools_logic.lua y games/quebrada/tests/libreta_logic.lua y games/quebrada/tests/tileset_check.lua y games/quebrada/tests/roofs_logic.lua y games/quebrada/tests/buildings_check.lua y games/quebrada/tests/park_check.lua y games/quebrada/tests/school_check.lua y games/quebrada/tests/ebais_check.lua y games/quebrada/tests/monte_check.lua y games/quebrada/tests/rio_check.lua y games/quebrada/tests/vida_check.lua y games/quebrada/tests/triggers_logic.lua y games/quebrada/tests/zona1_check.lua"
 endif
 ifneq ($(NODE_BIN),)
 	$(NODE_BIN) $(TILEGEN) --check
+	@for g in $(CUTGEN); do if [ -f games/quebrada/tools/tilegen/$$g.mjs ]; then CHECK=1 $(NODE_BIN) games/quebrada/tools/tilegen/$$g.mjs || exit 1; fi; done
 else
 	@echo "Sin node: se omite la comprobacion del generador del tileset ($(TILEGEN) --check)"
 endif
@@ -57,6 +62,13 @@ ifneq ($(NODE_BIN),)
 	$(NODE_BIN) $(TILEGEN)
 else
 	@echo "Hace falta node para regenerar el tileset ($(TILEGEN))"; exit 1
+endif
+
+cutscenes:
+ifneq ($(NODE_BIN),)
+	@for g in $(CUTGEN); do $(NODE_BIN) games/quebrada/tools/tilegen/$$g.mjs || exit 1; done
+else
+	@echo "Hace falta node para regenerar las hojas de la cinematica ($(CUTGEN))"; exit 1
 endif
 
 run:

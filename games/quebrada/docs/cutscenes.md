@@ -1,0 +1,58 @@
+# Cinematica animada de las leyendas (camisa blanca)
+
+Especificacion de los assets y de la linea de tiempo. Las rutas son relativas a `games/quebrada/`.
+
+## 1. Enfoque (resumen)
+- La leyenda `camisa_blanca` ya suena como audio (`scripts/legends/camisa_blanca.lua`, `sounds/stories/camisa-blanca.mp3`, 1:58). Transcripcion en `docs/transcripciones/camisa-blanca.srt` (21 cues).
+- Es un overlay, no una escena nueva (`load_scene` detendria los sonidos). `story.update` llama a `cutscene.frame(def, s, lg)` cuando la leyenda tiene `animation = "cut_camisa_blanca"`. Teclas: `v` (overlay clasico) y `c` (subtitulos on/off).
+- Reloj = posicion del audio `s.pos`; el frame es funcion pura de t, asi la pausa sincroniza sola.
+- Tabla de beats escrita a mano (portada del SRT): el Lua del motor no tiene `io` ni `table.*`.
+- Escenario: fondo baked 320x240; viewport 320x150 a x4 (1280x600) entre una banda superior de 40px y una inferior de 80px (subtitulos, barra de progreso). La camara solo se mueve en vertical. La UI usa `draw_image` en la capa `hud` con una tira de paleta (`cut_ui.png`), porque las imagenes hud dibujan por encima de `draw_rect`.
+- Trampas de `draw_image`: `src` usa campos con nombre `{x=,y=,w=,h=}`; no hay flip (se hornean frames izquierda/derecha); assets desconocidos se omiten en silencio.
+- Nombres de modulo unicos (`cut_*`). Decisiones: gamarron desaparece con el hombre; dia luminoso; sin fantasma extra (`echo_glimpse=false`, `gamarron_stays=false`).
+
+## 2. Hojas de sprites
+Todas son una sola fila de frames iguales, PNG + JSON Aseprite (array) + atlas Lua generado `scripts/cutscenes/atlas_<name>.lua`
+(`return { w=, h=, n=, tags = { nombre = {from=, to=, ms=, dir="forward"|"pingpong"|"oneshot"} } }`, indices base 0).
+Generadores: `tools/tilegen/cut_stage.mjs`, `cut_people.mjs`, `cut_animals.mjs` (comparten `cut_shared.mjs`). Los animales miran a la izquierda (la ternera, a la derecha).
+
+| Hoja | Frame | N | Tags (frames, direccion, ms) |
+|---|---|---|---|
+| `cut_camisa_bg` | 320x240 | 1 | fondo: potrero, silueta del Rincon de la Vieja, ojo de agua, cercas de alambre |
+| `cut_camisa_fg` | 320x240 | 1 | primer plano (cercas, pasto) con transparencia |
+| `cut_agua` | 96x32 | 4 | `shimmer` 0-3 pingpong 280 |
+| `cut_props` | 16x16 | 10 | `gamarron_coil` 0; `gamarron_ground` 1; `excl` 2-3 200; `quest` 4-5 200; `zzz` 6-8 400; `poste` 9 |
+| `cut_ui` | 8x1 | 8 | paleta, un pixel por color: 0 negro, 1 oro (255,220,80), 2 (40,36,60), 3 crema (235,225,200), 4 negro alfa 160, 5 blanco, 6 verde (120,220,140), 7 gris (150,150,160) |
+| `cut_enrique` | 16x24 | 22 | `idle_r` 0; `idle_l` 1; `walk_r` 2-5; `walk_l` 6-9; `walk_up` 10-13 (los tres walk a 140); `look_up` 14-15 pingpong 350; `surprised` 16-17 oneshot 180; `tie` 18-21 160 |
+| `cut_hombre` | 16x26 | 22 | `idle_carry_l` 0; `idle_carry_r` 1; `walk_carry_l` 2-5 y `walk_carry_r` 6-9 (150); `halter` 10-13 oneshot 300; `idle_l` 14; `idle_r` 15; `vanish` 16-21 oneshot 150 |
+| `cut_yegua` | 40x28 | 19 | `stand` 0-1 pingpong 500; `drink` 2-5 pingpong 350; `head_up` 6-7 400; `stand_halter` 8-9; `head_up_halter` 10-11; `lie_down` 12-14 oneshot 250; `sleep` 15-16 pingpong 700; `sleep_halter` 17-18 |
+| `cut_potranca` | 28x22 | 8 | `stand` 0-1 500; `nuzzle` 2-3 400; `lie_down` 4-5 oneshot 300; `sleep` 6-7 700 |
+| `cut_ternera` | 24x16 | 10 | `idle` 0-1 500; `graze` 2-3 450; `pull` 4-5 250; `tied` 6-7 600; `moo` 8-9 oneshot 300 |
+
+Notas de duracion: donde la tabla no da ms para un tag (`idle_*`, `stand_halter`, `head_up_halter`, `sleep_halter`, `gamarron_*`, `poste`) el tag es de un frame estatico o hereda el ms del tag hermano (`stand_halter` 500, `head_up_halter` 400, `sleep_halter` 700); los frames sin tag valen 100 ms en el JSON.
+
+Personajes: Enrique joven (gorra, camiseta); hombre de camisa blanca manga larga, sombrero, impecable (con halter/gamarron y disolucion `vanish`); yegua colorada; potranca; ternera. Los generadores usan `PALETTE` de `cut_shared.mjs`.
+
+## 3. Linea de tiempo (segundos -> accion)
+
+| t (s) | Accion |
+|---|---|
+| 0-15 | fade in, potrero; la yegua bebe, la potranca, la ternera pasta |
+| 12.9-17 | tarjeta "Finca San Luis" |
+| 25.7-34.7 | yegua y potranca descansan |
+| 36.6-45 | paneo a la cerca sur; el narrador camina a lo largo de ella |
+| 48-55 | mira hacia arriba (excl) |
+| 53-55 | el hombre aparece (fade in) en la cerca lejana |
+| 58-64 | plano fijo en el hombre |
+| 64-68 | el hombre camina hacia la yegua |
+| 68-72 | animacion del halter |
+| 75-83 | narrador sorprendido, quest |
+| 84.5-86.4 | el narrador amarra a la ternera; el hombre se desvanece (dither), el halter desaparece |
+| 88-98 | yegua y potranca se acuestan y duermen; el narrador mira alrededor |
+| 102-114 | paneo lento hacia arriba al potrero vacio |
+| 117-118 | fade a negro; luego el dialogo de cierre |
+
+## 4. Paquetes y verificacion
+- WP-A: `cut_shared.mjs` (writeSheet, outline, mirror, dither, CHECK/PREVIEW_DIR), stub `scripts/cutscene_logic.lua`, esqueleto `scripts/cutscenes/cut_camisa_blanca.lua`, este documento.
+- Paralelos: B1 `cut_stage.mjs`; B2 `cut_people.mjs`; B3 `cut_animals.mjs`; B4 `cutscene_logic.lua` + `tests/cutscene_logic.lua` (pone `table=nil`); B5 timeline + 21 subs + `tests/cut_camisa_blanca_check.lua`; B6 `scripts/cutscene.lua`, hook en `story.lua`, registro de sprites en escenas, Makefile (`cutscenes`, CHECK=1), `docs/stories.md`.
+- Verificacion: generadores con `PREVIEW_DIR` para revisar a ojo; `CHECK=1` para detectar deriva; `lua tests/cutscene_logic.lua`; `make test`.

@@ -1,0 +1,18 @@
+# Transcripciones de las historias
+
+Subtítulos (`.srt`) de las grabaciones de `sounds/stories/`, para usarlos después (animaciones sincronizadas, subtítulos, pistas). Los tiempos son los de cada audio **tal como está en el juego**.
+
+| Historia | Audio en el juego | Transcripción | Notas |
+| --- | --- | --- | --- |
+| El hombre de camisa blanca (Tío Enrique) | `camisa-blanca.mp3` (1:58, recortado) | `camisa-blanca.srt` | Solo la primera parte: hasta "camisa blanca y manga larga". |
+| | `camisa-blanca-completo.mp3` (4:19) | `camisa-blanca.completo.srt` | Original sin recortar (perros, hachas y cementerios de indios incluidos). |
+| El simio de los Caliles (papá) | `mono.mp3` (2:12, resumido) | `mono.srt` | Los tiempos están reajustados al audio resumido (10 fragmentos, 0,45 s de silencio entre ellos). |
+| | `mono-completo.mp3` (5:12) | `mono.completo.srt` | Original sin recortar; termina con "Gracias, amigos. Se despide Tauro." |
+
+Faltan las transcripciones de `chequelo.mp3` y `come-mono.mp3` (Lito): no se han pasado todavía.
+
+## Formato
+SRT estándar: índice, `HH:MM:SS,mmm --> HH:MM:SS,mmm` y el texto. Se quitó la etiqueta `[Speaker 0]`; las anotaciones de sonido entre corchetes (`[gritos de niño recurrentes]`, `[sonido de fricción]`) se mantienen.
+
+## Cómo se reajustó `mono.srt`
+`mono.mp3` se armó con `lame` uniendo fragmentos del original (margen de 0,18 s antes y 0,30 s después, 0,45 s de silencio entre fragmentos). Cada frase de `mono.srt` es una frase del original desplazada a su nueva posición; las frases que quedaron fuera del resumen no están. Fragmentos usados (segundos del audio completo): 0,9–15,82 · 103,78–110,86 · 134,8–149,02 · 156,72–169,96 · 183,06–187,64 · 202,86–230,3 · 233,78–251,1 · 252,54–261,76 · 267,9–275,38 · 290,44–298,48.

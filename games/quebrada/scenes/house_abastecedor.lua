@@ -53,6 +53,8 @@ scene = {
         { name = "story_pause", key = 32 },      -- Espacio: pausa / reanudar la historia
         { name = "story_stop", key = 8 },        -- Retroceso: detener (Esc cierra el motor)
         { name = "story_stop_alt", key = 113 },  -- q
+        { name = "story_view", key = 118 },      -- v: cinematica / overlay clasico
+        { name = "story_subs", key = 99 },       -- c: subtitulos on/off
     },
     -- Clic izquierdo = usar la herramienta elegida (antes tecla X; el nombre de accion sigue siendo tool_use)
     mouse = {

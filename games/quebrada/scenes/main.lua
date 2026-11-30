@@ -19,6 +19,16 @@ scene = {
         { assetId = "dummy", filePath = "sprites/dummy.png", atlas = "sprites/dummy.json" },
         { assetId = "vfx_luz", filePath = "sprites/vfx_luz.png", atlas = "sprites/vfx_luz.json" },
         { assetId = "vfx_machete", filePath = "sprites/vfx_machete.png", atlas = "sprites/vfx_machete.json" }, -- golpe del machete (simio.lua)
+        { assetId = "cut_camisa_bg", filePath = "sprites/cut_camisa_bg.png" },
+        { assetId = "cut_camisa_fg", filePath = "sprites/cut_camisa_fg.png" },
+        { assetId = "cut_agua", filePath = "sprites/cut_agua.png" },
+        { assetId = "cut_props", filePath = "sprites/cut_props.png" },
+        { assetId = "cut_ui", filePath = "sprites/cut_ui.png" },
+        { assetId = "cut_enrique", filePath = "sprites/cut_enrique.png" },
+        { assetId = "cut_hombre", filePath = "sprites/cut_hombre.png" },
+        { assetId = "cut_yegua", filePath = "sprites/cut_yegua.png" },
+        { assetId = "cut_potranca", filePath = "sprites/cut_potranca.png" },
+        { assetId = "cut_ternera", filePath = "sprites/cut_ternera.png" },
     },
     fonts = {
         [0] =
@@ -125,6 +135,8 @@ scene = {
         { name = "story_pause", key = 32 },      -- Espacio: pausa / reanudar la historia (repeticion desde la libreta)
         { name = "story_stop", key = 8 },        -- Retroceso: detener
         { name = "story_stop_alt", key = 113 },  -- q
+        { name = "story_view", key = 118 },      -- v: cinematica / overlay clasico
+        { name = "story_subs", key = 99 },       -- c: subtitulos on/off
     },
     -- Clic izquierdo = usar la herramienta elegida (antes tecla X; el nombre de accion sigue siendo tool_use)
     mouse = {

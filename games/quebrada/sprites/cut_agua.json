@@ -1,0 +1,110 @@
+{
+ "frames": [
+  {
+   "filename": "cut_agua 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 32
+   },
+   "duration": 280
+  },
+  {
+   "filename": "cut_agua 1",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 32
+   },
+   "duration": 280
+  },
+  {
+   "filename": "cut_agua 2",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 32
+   },
+   "duration": 280
+  },
+  {
+   "filename": "cut_agua 3",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 32
+   },
+   "duration": 280
+  }
+ ],
+ "meta": {
+  "app": "pixelfx-demo",
+  "version": "1.0",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 32
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "shimmer",
+    "from": 0,
+    "to": 3,
+    "direction": "pingpong"
+   }
+  ]
+ }
+}
