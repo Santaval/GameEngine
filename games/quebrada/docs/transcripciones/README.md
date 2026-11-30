@@ -7,9 +7,10 @@ Subtítulos (`.srt`) de las grabaciones de `sounds/stories/`, para usarlos despu
 | El hombre de camisa blanca (Tío Enrique) | `camisa-blanca.mp3` (1:58, recortado) | `camisa-blanca.srt` | Solo la primera parte: hasta "camisa blanca y manga larga". |
 | | `camisa-blanca-completo.mp3` (4:19) | `camisa-blanca.completo.srt` | Original sin recortar (perros, hachas y cementerios de indios incluidos). |
 | El simio de los Caliles (papá) | `mono.mp3` (2:12, resumido) | `mono.srt` | Los tiempos están reajustados al audio resumido (10 fragmentos, 0,45 s de silencio entre ellos). |
+| Los come-monos (Lito) | `come-mono.mp3` (80,5 s) | `come-mono.srt` | Quitados `[Speaker 0]` y `[ríe]`; el cue largo (20,6-80,4 s) se partió en frases con tiempos proporcionales al número de caracteres. |
 | | `mono-completo.mp3` (5:12) | `mono.completo.srt` | Original sin recortar; termina con "Gracias, amigos. Se despide Tauro." |
 
-Faltan las transcripciones de `chequelo.mp3` y `come-mono.mp3` (Lito): no se han pasado todavía.
+Falta la transcripción de `chequelo.mp3` (Lito): no se ha pasado todavía.
 
 ## Formato
 SRT estándar: índice, `HH:MM:SS,mmm --> HH:MM:SS,mmm` y el texto. Se quitó la etiqueta `[Speaker 0]`; las anotaciones de sonido entre corchetes (`[gritos de niño recurrentes]`, `[sonido de fricción]`) se mantienen.

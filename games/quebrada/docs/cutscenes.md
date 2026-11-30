@@ -73,3 +73,21 @@ Personajes: Enrique joven (gorra, camiseta); hombre de camisa blanca manga larga
 | 101.7-109 | excl del simio; pasan casi rozandose (x 205 -> 175) |
 | 111-119 | Papa camina a x=250, look_back 115.6; el simio sigue a x=60 y se desvanece (120-121) |
 | 125-130 | emote quest; 131-132 fade out |
+
+## 6. Tercera cinematica: "Los come-monos" (`cut_come_monos`)
+- Leyenda `come_monos` (`animation = "cut_come_monos"`), audio `sounds/stories/come-mono.mp3` (80,5 s), 16 cues de `docs/transcripciones/come-mono.srt`. Datos: `scripts/cutscenes/cut_come_monos.lua`. No es leyenda: es una comedia caricaturesca, sin sangre.
+- Hojas (generadores `cut_cm_stage.mjs`, `cut_cm_people.mjs`): `cut_cm_bg`/`cut_cm_fg` 320x240; `cut_parcelero` 16x26 (idle_r, idle_l, walk_r, walk_l, walk_bundle_r, hungry, wave, stir, shrug, point); `cut_cm_mono` 16x16 (idle, peek, walk_l, walk_r, run_l, run_r, disguise, shrug, chill); `cut_cm_fauna` 28x20 (cuzuco, pizote, jabali, venado); `cut_cm_props` 32x28 (olla, cartel, hatillo, jaja, polvo, sudor, grr); reusa `cut_props` (excl, quest).
+- Aviso: el Lua del motor no tiene `table.*`, `os.*` ni `io.*`; los datos usan solo `#` y `t[#t+1]`.
+
+| t (s) | evento |
+|---|---|
+| 0-1.2 | fade in; tres monos espian desde los arbustos; parceleros entran con hatillo (3, 4.2, 5.5) |
+| 11.7-15.9 | tarjeta "Parceleros de Las Lilas", 4.o parcelero; olla con polvo en 13 |
+| 17.5-19.3 | "gente de afuera": señalan y saludan |
+| 22-24.6 | burbuja jaja sobre el campamento (risa del narrador) |
+| 29-34.4 | desfile de fauna derecha a izquierda con tarjetas (mono, cuzuco, pizote, jabali, venados) |
+| 34.2-41 | gag: mono disfrazado entre los animales; el parcelero lo mira (hungry, quest), el mono suda, el parcelero se encoge de hombros |
+| 41.5-45.5 | parceleros con hambre (grr); 45.5 los monos huyen (uno corre en el sitio) con polvo |
+| 47.8-52.3 | parceleros revuelven la olla; monos asustados espian de lejos |
+| 52.4-67 | recogen hatillos y se van saludando; tarjetas San Lima, Buenos Aires, Colonia Las Lilas |
+| 73.5-80.5 | aparece el cartel COME MONOS (polvo); un mono con lentes se recuesta (chill) y jaja; fade out 79.3 |

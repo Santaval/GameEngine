@@ -7,6 +7,7 @@ return {
   teller_name = "Lito",
   sound = "story_come_monos",      -- assetId (declarar en la escena con stream = true)
   kind = "real",
+  animation = "cut_come_monos",  -- cinematica comica animada (scripts/cutscenes/, docs/cutscenes.md)
   title = "Los come-monos",
   summary = "Lo que cuenta Lito de por qué a los de Quebrada Grande nos dicen come-monos.",
   heard_at = 0.8,

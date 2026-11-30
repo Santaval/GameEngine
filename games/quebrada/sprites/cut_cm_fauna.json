@@ -1,0 +1,216 @@
+{
+ "frames": [
+  {
+   "filename": "cut_cm_fauna 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 20
+   },
+   "duration": 200
+  },
+  {
+   "filename": "cut_cm_fauna 1",
+   "frame": {
+    "x": 28,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 20
+   },
+   "duration": 200
+  },
+  {
+   "filename": "cut_cm_fauna 2",
+   "frame": {
+    "x": 56,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 20
+   },
+   "duration": 200
+  },
+  {
+   "filename": "cut_cm_fauna 3",
+   "frame": {
+    "x": 84,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 20
+   },
+   "duration": 200
+  },
+  {
+   "filename": "cut_cm_fauna 4",
+   "frame": {
+    "x": 112,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 20
+   },
+   "duration": 200
+  },
+  {
+   "filename": "cut_cm_fauna 5",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 20
+   },
+   "duration": 200
+  },
+  {
+   "filename": "cut_cm_fauna 6",
+   "frame": {
+    "x": 168,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 20
+   },
+   "duration": 200
+  },
+  {
+   "filename": "cut_cm_fauna 7",
+   "frame": {
+    "x": 196,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 20
+   },
+   "duration": 200
+  }
+ ],
+ "meta": {
+  "app": "pixelfx-demo",
+  "version": "1.0",
+  "format": "RGBA8888",
+  "size": {
+   "w": 224,
+   "h": 20
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "cuzuco",
+    "from": 0,
+    "to": 1,
+    "direction": "pingpong"
+   },
+   {
+    "name": "pizote",
+    "from": 2,
+    "to": 3,
+    "direction": "pingpong"
+   },
+   {
+    "name": "jabali",
+    "from": 4,
+    "to": 5,
+    "direction": "pingpong"
+   },
+   {
+    "name": "venado",
+    "from": 6,
+    "to": 7,
+    "direction": "pingpong"
+   }
+  ]
+ }
+}

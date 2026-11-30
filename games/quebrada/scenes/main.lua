@@ -34,6 +34,12 @@ scene = {
         { assetId = "cut_mono_brisa", filePath = "sprites/cut_mono_brisa.png" },
         { assetId = "cut_papa", filePath = "sprites/cut_papa.png" },
         { assetId = "cut_simio", filePath = "sprites/cut_simio.png" },
+        { assetId = "cut_cm_bg", filePath = "sprites/cut_cm_bg.png" },
+        { assetId = "cut_cm_fg", filePath = "sprites/cut_cm_fg.png" },
+        { assetId = "cut_cm_props", filePath = "sprites/cut_cm_props.png" },
+        { assetId = "cut_parcelero", filePath = "sprites/cut_parcelero.png" },
+        { assetId = "cut_cm_mono", filePath = "sprites/cut_cm_mono.png" },
+        { assetId = "cut_cm_fauna", filePath = "sprites/cut_cm_fauna.png" },
     },
     fonts = {
         [0] =
