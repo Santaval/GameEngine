@@ -20,6 +20,7 @@ scene = {
         -- Personajes (tools/tilegen/chars_cast.mjs): npc_pj es el jugador
         { assetId = "npc_pj", filePath = "sprites/npc_pj.png", atlas = "sprites/npc_pj.json" },
         { assetId = "hallazgos", filePath = "sprites/hallazgos.png" }, -- huevos de pascua (hallazgos.lua)
+        { assetId = "hallazgos_sil", filePath = "sprites/hallazgos_sil.png" }, -- siluetas del album de la libreta
         { assetId = "npc_mama", filePath = "sprites/npc_mama.png", atlas = "sprites/npc_mama.json" },
         { assetId = "npc_papa", filePath = "sprites/npc_papa.png", atlas = "sprites/npc_papa.json" },
         { assetId = "npc_abuela_paula", filePath = "sprites/npc_abuela_paula.png", atlas = "sprites/npc_abuela_paula.json" },

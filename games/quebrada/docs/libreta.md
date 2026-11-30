@@ -65,3 +65,10 @@ The sound is `sounds/sfx/sfx_new.mp3`, declared as `sfx_libreta_new` in both sce
 - `chayo` (after entering her house) shows as *Encontrada* with no icon and no replay.
 - Clues are grouped by legend; *Por hacer* shows the Chayo lead until you enter her house.
 - *Nuevo* disappears after selecting the entry; it stays gone after save and continue (key 7).
+
+## Diario (rediseño visual)
+
+La libreta es ahora un **diario abierto**: tapa de cuero con costura, dos páginas con renglones y margen rojo, lomo con sombra, listón de marcador, esquina doblada, y pestañas de colores (Historias, Misiones, Hallazgos). Selección como resaltador amarillo. Todo se dibuja con rects (`libreta_ui.lua`); se adapta al tamaño de pantalla.
+
+**Hallazgos = álbum de pegatinas** (`libreta_logic.hallazgo_cells`): cuadrícula de 5 columnas con una celda fija por objeto, en el orden del arte (no se mueven al encontrar). Encontrado: cartón blanco con el dibujo y cinta adhesiva (punto rojo si es nuevo). Sin descubrir: hueco con borde discontinuo, **silueta** del objeto (`sprites/hallazgos_sil.png`, generado por `hallazgos.mjs`) y un «?» grande. Barra de progreso "N de 24 pegatinas — faltan X". Navegación: flechas por la cuadrícula; izquierda en la primera columna / derecha en la última cambian de pestaña.
+Página derecha: polaroid grande, «Hallazgo nº NN», título, descripción y una **nota de diario** en tinta azul (`M.LORE` en `hallazgos.lua`, una por objeto, en primera persona y ligada a la familia y el pueblo). Sin descubrir solo muestra la silueta, «Sin descubrir» y la pista (el título y el lore no se filtran).

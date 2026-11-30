@@ -185,6 +185,23 @@ function M.logro_rows(defs, has)
   return rows
 end
 
+-- Pestana "Hallazgos" como album: una celda por objeto, en el orden de la tira de arte (las celdas no se mueven al
+-- encontrar cosas). Devuelve celdas, cantidad de encontrados. Las no encontradas no filtran el titulo ni el lore:
+-- solo la pista. defs { id, title, desc, hint, lore, frame }; has(flag).
+function M.hallazgo_cells(defs, has)
+  local cells, n = {}, 0
+  for i, d in ipairs(defs or {}) do
+    if has("hallazgo." .. d.id) then
+      n = n + 1
+      cells[i] = { kind = "hallazgo", id = d.id, slot = i, text = d.title, desc = d.desc, lore = d.lore, frame = d.frame,
+        found = true, new = M.is_new("hallazgo", d.id, has) }
+    else
+      cells[i] = { kind = "hallazgo_hidden", slot = i, text = "???", desc = d.hint, frame = d.frame, found = false, new = false }
+    end
+  end
+  return cells, n
+end
+
 -- Pestana "Hallazgos": defs { id, title, desc, hint, frame } (hallazgos.lua); has(flag).
 -- Encontrados primero (con su arte y descripcion); el resto como "???" con una pista vaga.
 function M.hallazgo_rows(defs, has)

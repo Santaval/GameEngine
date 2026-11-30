@@ -327,12 +327,21 @@ function dataLua(placed) {
 const sh = sheet();
 const png = Buffer.from(encodePng(sh.w, sh.h, sh.data));
 const lua = dataLua(pick());
+// Siluetas para la libreta (hallazgos sin descubrir): mismo recorte, relleno plano de tinta desvaida y borde mas oscuro
+const sil = new Frame(sh.w, sh.h);
+for (let y = 0; y < sh.h; y++) for (let x = 0; x < sh.w; x++) {
+  if (!sh.get(x, y)[3]) continue;
+  const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !sh.get(x + dx, y + dy)[3]);
+  sil.set(x, y, edge ? C("#6a5a46") : C("#9a8a70"));
+}
+const silPng = Buffer.from(encodePng(sil.w, sil.h, sil.data));
+const sp = join(GAME, "sprites", "hallazgos_sil.png");
 const pp = join(GAME, "sprites", "hallazgos.png"), lp = join(GAME, "scripts", "hallazgos_data.lua");
 if (process.env.CHECK) {
-  const same = existsSync(pp) && readFileSync(pp).equals(png) && existsSync(lp) && readFileSync(lp, "utf8") === lua;
+  const same = existsSync(pp) && readFileSync(pp).equals(png) && existsSync(lp) && readFileSync(lp, "utf8") === lua && existsSync(sp) && readFileSync(sp).equals(silPng);
   if (!same) { console.error("hallazgos: deriva entre el generador y lo escrito en disco"); process.exit(1); }
 } else {
-  writeFileSync(pp, png); writeFileSync(lp, lua);
+  writeFileSync(pp, png); writeFileSync(lp, lua); writeFileSync(sp, silPng);
 }
 if (process.env.PREVIEW_DIR) {
   const big = sh.scaled(8);

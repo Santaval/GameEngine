@@ -108,6 +108,34 @@ M.DEFS = {
     hint = "Una flor morada, entre los árboles del noreste." },
 }
 
+-- Lore: nota de diario (voz del jugador) que aparece al descubrir cada objeto, en la hoja del hallazgo en la libreta.
+M.LORE = {
+  bota = "Mamá juraba que la había lavado y puesto a secar en el corredor. Papá dice que una bota sola no sirve de nada... yo creo que la otra la tiene el río, y que algún día me la devuelve.",
+  mono = "Lito me contó que por esto nos dicen «come mono»: un día un chiquito lloró tanto por uno igual que el pueblo entero lo recordó. Nadie sabe de quién era. Lo voy a guardar por si aparece el dueño.",
+  moneda = "Con una de estas Doña María me daba dos confites y un pan, y todavía me decía «no se lo gaste todo junto». La guardé en el bolsillo de la camisa, donde no se pierde.",
+  carta = "Casi no se lee, pero la letra es de alguien con prisa. «...y no le diga a nadie dónde la dejé». Me pregunto qué dejó, y a quién se la dejó. Hay secretos que el zacate guarda mejor que la gente.",
+  pelota = "Los domingos, después de misa, la cancha era nuestra. Esta pelota debe tener mil picaditos encima. Está floja, sí, pero todavía rebota un poquito. Igual que nosotros.",
+  radio = "En los apagones, papá lo prendía con las últimas pilas y toda la cuadra se quedaba oyendo Radio Guanacaste en la oscuridad. Nadie hablaba. Creo que ahí aprendí lo que es una noche tranquila.",
+  sombrero = "Abuelo Pepe dice que un sombrero así se hereda como un apellido. Este tiene la forma de una cabeza que madrugó muchas veces. Me lo probé y me quedó enorme. Todavía.",
+  olla = "Abuela Paula cocinaba el gallo pinto en una igual cuando había velorio o fiesta. Decía que la olla sabe quién cocina y que por eso hay que tratarla bien. Ésta debió tratarla bien alguien.",
+  farol = "Abuela Ana dice que el farol se prendía para que el alma en pena supiera que alguien la esperaba, no para espantarla. Todavía no me decido si creerle. Por las dudas, lo cuido.",
+  huevo = "Papá siempre dice que la gallina que se escapa es la más lista. Éste estaba tibio, así que ella no anda lejos. No le voy a decir a mamá dónde está el nido; que haga su vida.",
+  foto = "Se ve la iglesia, pero el cielo es más grande y no hay ni un poste de luz. Alguien parado a la orilla de la quebrada la tomó con cariño. Me gustaría preguntarle qué estaba mirando.",
+  guitarra = "Dicen que cuando se va la luz esta guitarra se toca sola, aunque no tenga cuerdas. Yo me quedé un rato oyendo. Escuché la quebrada, un grillo y mi propio corazón. Quizá es esa la canción.",
+  cometa = "Tío Enrique siempre decía que una cometa se hace con papel, caña y paciencia, y que lo más difícil es la paciencia. A ésta se le cortó el hilo. La voy a arreglar y la voy a levantar otra vez.",
+  piedra = "Un corazón rosado y tres puntos amarillos. Alguien se tomó el trabajo de pintarla y dejarla donde la fueran a encontrar. Me hizo sentir que no estoy tan solo explorando esta quebrada.",
+  espuelas = "Todavía suenan: chin, chin, chin. Un sabanero las perdió con prisa y yo me las imagino galopando por la sabana sin ellas. En Guanacaste, quien no las trae puestas, no se atreve a presumir.",
+  marimba = "Cuando hay turno en el pueblo, la marimba es la primera en llegar y la última en irse. Yo le pegué con un dedo y sonó. Alguien por ahí extrañará bailar un punto guanacasteco.",
+  jicaro = "Ya casi nadie toma agua de un jícaro, pero así sabe distinto: a tierra buena y a quebrada limpia. Mi abuela lo llenaba de pozol y decía que con eso uno aguanta cualquier chaparrón.",
+  comal = "Las tortillas estaban tibias y no había nadie. Me dio hambre y miedo a la vez. Dejé una piedrita encima, para que quien vuelva sepa que alguien pasó, y que no me las comí... mucho.",
+  lazo = "Un lazo bien enrollado es la mano más larga de un sabanero. Este está tan bien torcido que no puede ser de nadie del pueblo; seguramente vino de las fincas grandes, de más allá del río.",
+  oreja = "Mi profe dijo que el guanacaste da nombre a toda la provincia, y que su vaina parece una oreja porque el árbol escucha todo. Yo le conté un secreto por si acaso. Ya veremos si lo cuenta.",
+  machete = "Sin machete no se sale al monte. Este tiene el filo gastado de tanto limpiar potrero, lo que quiere decir que su dueño era honrado y trabajador. Lo limpié y lo dejé en su sitio.",
+  cacho = "Un cacho hueco: los sabaneros lo soplan y el ganado entiende de lejos. Soplé una vez y creí oír, muy lejos, una vaca contestando. No sé si fue ella o fue el cuento que yo me inventé.",
+  metate = "Abuela Paula decía que el maíz molido a mano tiene alma, y que por eso la tortilla de metate se come con respeto. Pesa como una piedra de verdad; no sé cómo llegó hasta aquí.",
+  guaria = "La guaria morada, la flor de todos. Nadie la siembra; ella sola decide dónde vivir. Me la llevé en la mano un rato y después la volví a dejar, porque una flor así solo es bonita en su rama.",
+}
+
 M.TOTAL = #M.DEFS
 M.TOAST_ALL = "¡Encontraste todos los hallazgos de la quebrada!"
 
@@ -128,7 +156,7 @@ end
 function M.defs_for_libreta()
   local out = {}
   for i, d in ipairs(M.DEFS) do
-    out[i] = { id = d.id, title = d.title, desc = d.desc, hint = d.hint, frame = i - 1 }
+    out[i] = { id = d.id, title = d.title, desc = d.desc, hint = d.hint, lore = M.LORE[d.id], found_line = d.found, frame = i - 1 }
   end
   return out
 end
