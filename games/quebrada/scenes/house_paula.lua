@@ -28,8 +28,8 @@ scene = {
     },
     fonts = {
         [0] =
-        { fontId = "default", filePath = "@common/fonts/DejaVuSansMono.ttf", fontSize = 10 },
-        { fontId = "dialogue", filePath = "@common/fonts/DejaVuSansMono.ttf", fontSize = 16 },
+        { fontId = "default", filePath = "@common/fonts/DejaVuSansMono.ttf", fontSize = 13 },
+        { fontId = "dialogue", filePath = "@common/fonts/DejaVuSansMono.ttf", fontSize = 20 },
     },
     -- Pasos por superficie y ambiente de la casa (issue #65)
     sounds = {

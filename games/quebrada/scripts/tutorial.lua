@@ -119,9 +119,10 @@ local function draw_line(x, y, segs, a)
   for _, s in ipairs(segs) do
     local tw = measure(s.text)
     if s.key then
-      draw_rect(x, y - 2, tw + 8, 13, 60, 45, 32, a, true)
-      draw_rect(x, y - 2, tw + 8, 13, 240, 215, 150, a, false)
-      draw_rect(x + 1, y + 10, tw + 6, 1, 20, 12, 8, a, true) -- sombra de la tecla
+      local kh = (get_line_height("default") or 12) + 3
+      draw_rect(x, y - 2, tw + 8, kh, 60, 45, 32, a, true)
+      draw_rect(x, y - 2, tw + 8, kh, 240, 215, 150, a, false)
+      draw_rect(x + 1, y + kh - 3, tw + 6, 1, 20, 12, 8, a, true) -- sombra de la tecla
       draw_text(x + 4, y, s.text, "default", 255, 235, 170, a)
       x = x + tw + 10
     else
@@ -138,7 +139,8 @@ local function draw_tip()
   local a = math.floor(255 * math.min(1, shown_for / 0.4))
   local rows, w = {}, 0
   for i, l in ipairs(t.lines) do rows[i] = segments(l); w = math.max(w, line_width(rows[i])) end
-  local bw, bh = w + 36, #rows * 16 + 24
+  local lh = (get_line_height("default") or 12) + 6
+  local bw, bh = w + 36, #rows * lh + 24
   local bx, by = math.floor((sw - bw) / 2), sh - bh - 46
   draw_rect(bx + 2, by + 3, bw, bh, 0, 0, 0, math.floor(a * 0.4), true)
   draw_rect(bx, by, bw, bh, 28, 20, 16, math.floor(a * 0.93), true)
@@ -147,7 +149,7 @@ local function draw_tip()
   draw_text(bx + 10, by - 11, "Consejo", "default", 255, 210, 110, a)
   for i, segs in ipairs(rows) do
     local lw = line_width(segs)
-    draw_line(bx + math.floor((bw - lw) / 2), by + 11 + (i - 1) * 16, segs, a)
+    draw_line(bx + math.floor((bw - lw) / 2), by + 11 + (i - 1) * lh, segs, a)
   end
 end
 
@@ -172,7 +174,8 @@ function M.draw_help()
   if not ts.help then return end
   local sw, sh = get_screen_size()
   draw_rect(0, 0, sw, sh, 0, 0, 0, 170, true)
-  local w, h = math.min(sw - 80, 720), #HELP * 30 + 56
+  local lh = (get_line_height("default") or 12) + 14
+  local w, h = math.min(sw - 80, 900), #HELP * lh + 56
   local x, y = math.floor((sw - w) / 2), math.floor((sh - h) / 2)
   draw_rect(x + 4, y + 4, w, h, 0, 0, 0, 100, true)
   draw_rect(x, y, w, h, 238, 228, 200, 255, true)
@@ -182,16 +185,16 @@ function M.draw_help()
   draw_text(x + 36, y + 14, "Cómo se juega", "default", 160, 55, 40, 255)
   draw_text(x + 37, y + 14, "Cómo se juega", "default", 160, 55, 40, 255)
   for i, row in ipairs(HELP) do
-    local yy = y + 38 + (i - 1) * 30
-    draw_rect(x + 30, yy + 22, w - 56, 1, 205, 200, 178, 255, true)
+    local yy = y + 38 + (i - 1) * lh
+    draw_rect(x + 30, yy + lh - 8, w - 56, 1, 205, 200, 178, 255, true)
     draw_text(x + 36, yy + 3, row[1], "default", 50, 35, 25, 255)
     local segs = segments(row[2])
-    local xx = x + 36 + 200
+    local xx = x + 36 + 260
     for _, s in ipairs(segs) do
       local tw = measure(s.text)
       if s.key then
-        draw_rect(xx, yy + 1, tw + 8, 14, 90, 65, 45, 255, true)
-        draw_rect(xx, yy + 1, tw + 8, 14, 50, 35, 25, 255, false)
+        draw_rect(xx, yy + 1, tw + 8, lh - 10, 90, 65, 45, 255, true)
+        draw_rect(xx, yy + 1, tw + 8, lh - 10, 50, 35, 25, 255, false)
         draw_text(xx + 4, yy + 3, s.text, "default", 255, 240, 200, 255)
         xx = xx + tw + 10
       else

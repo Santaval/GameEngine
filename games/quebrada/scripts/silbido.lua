@@ -21,10 +21,10 @@ local function say(text, secs) notice, notice_left = text, secs or 3 end
 
 local function draw_box(text, y, r, g, b)
   local sw = get_screen_size()
-  local w = #text * 6 + 16
+  local w, lh = measure_text(text, "default") + 16, get_line_height("default") + 6
   local x = math.floor((sw - w) / 2)
-  draw_rect(x, y, w, 16, 10, 10, 20, 220, true)
-  draw_rect(x, y, w, 16, r, g, b, 255, false)
+  draw_rect(x, y, w, lh, 10, 10, 20, 220, true)
+  draw_rect(x, y, w, lh, r, g, b, 255, false)
   draw_text(x + 8, y + 3, text, "default", r, g, b, 255)
 end
 

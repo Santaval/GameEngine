@@ -18,3 +18,7 @@
 Añadir uno = una entrada en `TIPS` (`id`, `lines` con `[Tecla]`, `when`, `done`, `after`, `max`).
 
 **Ayuda (F1)**: hoja de "Cómo se juega" con todos los controles (movimiento, interactuar, libreta y sus teclas, mapa, herramientas, reinicio). Funciona siempre, también en partidas ya empezadas; se cierra con F1, Esc o E / Enter y bloquea al jugador mientras está abierta (`tutorial_state.help` también bloquea las interacciones). La libreta muestra además su ayuda en la esquina ("A/D pestañas  W/S elegir  Tab/L cerrar").
+
+## Pantalla y tipografía de la demo
+
+`game.lua`: sin `width`/`height` el juego va en **pantalla completa** a tamaño del escritorio, y `logical_size` = **1440x900** (portátil de la demo, 16:10; escala 1 o 2 exacta, sin barras). Cambiar de equipo = cambiar esos dos números (y los `zoom` de los interiores: el cuarto debe llenar `logical / zoom`). Fuentes: `default` 13 px y `dialogue` 20 px (antes 10 y 16), en los 5 `scenes/*.lua`; los anchos de texto salen de `measure_text` (ya no hay "6 px por carácter").

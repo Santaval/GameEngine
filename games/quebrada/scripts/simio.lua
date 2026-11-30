@@ -140,10 +140,10 @@ end
 -- ---- HUD (en pantalla: draw_rect_world se oscurece con la noche) ----
 local function draw_box(text, y, r, g, b)
   local sw = get_screen_size()
-  local w = #text * 6 + 16
+  local w, lh = measure_text(text, "default") + 16, get_line_height("default") + 6
   local x = math.floor((sw - w) / 2)
-  draw_rect(x, y, w, 16, 10, 10, 20, 220, true)
-  draw_rect(x, y, w, 16, r, g, b, 255, false)
+  draw_rect(x, y, w, lh, 10, 10, 20, 220, true)
+  draw_rect(x, y, w, lh, r, g, b, 255, false)
   draw_text(x + 8, y + 3, text, "default", r, g, b, 255)
 end
 
@@ -170,7 +170,7 @@ local function draw_hud()
   end
   local w = 120
   local x = math.floor((sw - w) / 2)
-  draw_text(math.floor((sw - #M.LABEL * 6) / 2), 58, M.LABEL, "default", 255, 140, 120, 255)
+  draw_text(math.floor((sw - measure_text(M.LABEL, "default")) / 2), 58, M.LABEL, "default", 255, 140, 120, 255)
   draw_rect(x, 70, w, 5, 40, 30, 30, 230, true)
   draw_rect(x, 70, math.floor(w * math.max(0, st.hp) / CFG.simio_hp), 5, 220, 70, 60, 255, true)
   draw_rect(x, 70, w, 5, 235, 225, 200, 255, false)

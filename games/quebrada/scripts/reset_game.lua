@@ -58,14 +58,15 @@ function M.draw()
   if not reset_state.open then return end
   local sw, sh = get_screen_size()
   draw_rect(0, 0, sw, sh, 0, 0, 0, 170, true)
-  local w, h = 250, 62
+  local lh = get_line_height("default") + 4
+  local w, h = 380, lh * 3 + 24
   local x, y = math.floor((sw - w) / 2), math.floor((sh - h) / 2)
   draw_rect(x, y, w, h, 20, 12, 12, 245, true)
   draw_rect(x, y, w, h, 230, 70, 60, 255, false)
-  local function centered(t, yy, r, g, b) draw_text(math.floor((sw - #t * 6) / 2), yy, t, "default", r, g, b, 255) end
+  local function centered(t, yy, r, g, b) draw_text(math.floor((sw - measure_text(t, "default")) / 2), yy, t, "default", r, g, b, 255) end
   centered("¿Reiniciar TODA la partida?", y + 9, 255, 120, 100)
-  centered("Se borra todo el progreso.", y + 24, 230, 220, 200)
-  centered("E / Enter: reiniciar     Esc / F12: cancelar", y + 42, 255, 220, 120)
+  centered("Se borra todo el progreso.", y + 9 + lh, 230, 220, 200)
+  centered("E / Enter: reiniciar     Esc / F12: cancelar", y + 9 + lh * 2, 255, 220, 120)
 end
 
 return M

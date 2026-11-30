@@ -43,10 +43,10 @@ end
 
 local function draw_message(text)
   local sw = get_screen_size()
-  local w = #text * 6 + 16
+  local w, lh = measure_text(text, "default") + 16, get_line_height("default") + 6
   local x = math.floor((sw - w) / 2)
-  draw_rect(x, 50, w, 16, 10, 10, 20, 210, true)
-  draw_rect(x, 50, w, 16, 235, 225, 200, 255, false)
+  draw_rect(x, 50, w, lh, 10, 10, 20, 210, true)
+  draw_rect(x, 50, w, lh, 235, 225, 200, 255, false)
   draw_text(x + 8, 53, text, "default", 255, 230, 140, 255)
 end
 

@@ -89,11 +89,10 @@ M.DEFAULTS = {
 }
 
 local FONT = "default"
-local CHAR_W = 6 -- ancho aproximado de DejaVuSansMono a tamano 10
 
--- Ancho aproximado del texto en px (cuenta caracteres UTF-8, no bytes)
+-- Ancho del texto en unidades logicas (segun la fuente real)
 local function text_width(s)
-  return ((utf8 and utf8.len(s)) or #s) * CHAR_W
+  return (measure_text(s, FONT))
 end
 
 -- Texto centrado en x con un fondo oscuro (los rects HUD se pintan bajo el texto)
@@ -101,7 +100,7 @@ local function draw_centered(text, y)
   local sw = get_screen_size()
   local w = text_width(text)
   local x = math.floor((sw - w) / 2)
-  draw_rect(x - 4, y - 2, w + 8, 14, 0, 0, 0, 170, true)
+  draw_rect(x - 4, y - 2, w + 8, (get_line_height(FONT) or 12) + 4, 0, 0, 0, 170, true)
   draw_text(x, y, text, FONT, 255, 255, 255, 255)
 end
 
@@ -724,9 +723,9 @@ function M.make_update(cfg)
       if ct then draw_centered("Pista: " .. ct, 30) end
       if line.left > 0 then
         line.left = line.left - dt
-        draw_centered(line.text, 226)
+        draw_centered(line.text, select(2, get_screen_size()) - 56)
       elseif prompt then
-        draw_centered(prompt, 226)
+        draw_centered(prompt, select(2, get_screen_size()) - 56)
       end
       foco.draw_hud()
       tools.draw_hud()

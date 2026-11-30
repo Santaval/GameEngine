@@ -165,8 +165,8 @@ function M.draw()
   if a <= 0 then return end
   local w, h = get_screen_size()
   draw_rect(0, 0, w, h, 0, 0, 0, math.floor(255 * a + 0.5), true)
-  local len = (utf8 and utf8.len(card.text)) or #card.text
-  draw_text(math.floor((w - len * CHAR_W) / 2), math.floor(h / 2) - 5, card.text, FONT,
+  local tw, th = measure_text(card.text, FONT)
+  draw_text(math.floor((w - tw) / 2), math.floor(h / 2 - th / 2), card.text, FONT,
     255, 255, 255, math.floor(255 * a + 0.5))
 end
 
