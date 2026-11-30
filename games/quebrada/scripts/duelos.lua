@@ -90,7 +90,7 @@ function M.tick(dt)
       if d.trigger.warn and not warned[d.id] and t > 0.2 then
         warned[d.id] = true
         duelo.say(d.trigger.warn, 3)
-        if d.id == "tulevieja" then duelo.sfx("tulevieja_llanto", 0.8) end
+        if d.trigger.warn_sfx then duelo.sfx(d.trigger.warn_sfx, 0.8) end
       end
       if t >= d.trigger.dwell then
         dwell[d.id], warned[d.id], armed[d.id] = 0, false, false

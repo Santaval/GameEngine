@@ -141,6 +141,15 @@ return {
     { speaker = "", text = "(Pegó un grito que se oyó hasta el cafetal y se subió a los árboles, a saltos.)" },
     { speaker = "", text = "(El monte quedó callado. Hasta los pájaros volvieron a cantar.)" },
   },
+  llorona_aparece = {
+    { speaker = "", text = "(Ese llanto sale del agua... y ahora hay una mujer de blanco parada en la orilla, con el pelo negro hasta los pies.)" },
+    { speaker = "", text = "(«¡Ay, mis hijos!» Se vuelve hacia mí. No tiene miedo del río. Yo sí tengo miedo de ella. Es la Llorona.)" },
+    { speaker = "", text = "(Dicen que no se le puede mirar a la cara. ¡El machete, con el clic!)" },
+  },
+  llorona_huye = {
+    { speaker = "", text = "(Soltó un alarido que hizo callar a todos los grillos y se metió al río sin levantar una sola gota.)" },
+    { speaker = "", text = "(Al rato solo quedó el agua, y un llanto muy lejos, que ya no es para mí.)" },
+  },
   camisa_aparece = {
     { speaker = "", text = "(Alguien está parado en el potrero, junto a la yegua. Camisa blanca, sombrero... ¿De dónde salió, si la cerca está cerrada?)" },
     { speaker = "", text = "(Es el hombre que contó tío Enrique. Me ve y viene hacia mí, sin prisa pero sin parar.)" },

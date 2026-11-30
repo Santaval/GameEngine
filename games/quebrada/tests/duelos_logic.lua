@@ -12,7 +12,7 @@ end
 local D = require("duelos_data")
 local L = require("simio_logic")
 
-check(#D.DEFS == 4, "deben ser 4 duelos")
+check(#D.DEFS == 5, "deben ser 5 duelos")
 local ids = {}
 for _, d in ipairs(D.DEFS) do
   check(not ids[d.id], "id repetido " .. d.id)
@@ -37,7 +37,7 @@ for _, d in ipairs(D.DEFS) do
   check(appeared, d.id .. ": debe terminar la fase appear")
 end
 check(D.def("camisa").free == false, "camisa_blanca no es libre")
-check(D.def("enfermera").free and D.def("sombra").free and D.def("tulevieja").free, "enfermera, sombra y Tulevieja son libres")
+check(D.def("enfermera").free and D.def("sombra").free and D.def("tulevieja").free and D.def("llorona").free, "enfermera, sombra, Tulevieja y Llorona son libres")
 check(D.in_trigger(D.def("enfermera"), 4800, 2780) and not D.in_trigger(D.def("enfermera"), 100, 100), "in_trigger")
 -- el appear de siempre (simio) no cambia
 local st = L.new(L.CONFIG, 7712, 2044)

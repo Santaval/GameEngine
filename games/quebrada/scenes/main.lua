@@ -40,6 +40,7 @@ scene = {
         { assetId = "npc_sombra", filePath = "sprites/npc_sombra.png", atlas = "sprites/npc_sombra.json" },
         { assetId = "npc_tulevieja", filePath = "sprites/npc_tulevieja.png", atlas = "sprites/npc_tulevieja.json" },
         { assetId = "npc_camisa", filePath = "sprites/npc_camisa.png", atlas = "sprites/npc_camisa.json" },
+        { assetId = "npc_llorona", filePath = "sprites/npc_llorona.png", atlas = "sprites/npc_llorona.json" },
         { assetId = "vfx_luz", filePath = "sprites/vfx_luz.png", atlas = "sprites/vfx_luz.json" },
         { assetId = "vfx_machete", filePath = "sprites/vfx_machete.png", atlas = "sprites/vfx_machete.json" }, -- golpe del machete (simio.lua)
         { assetId = "cut_camisa_bg", filePath = "sprites/cut_camisa_bg.png" },
@@ -110,6 +111,12 @@ scene = {
         { assetId = "duelo_simio_aparece", filePath = "sounds/sfx/sfx_duelo_simio_aparece.mp3" },
         { assetId = "duelo_simio_huye", filePath = "sounds/sfx/sfx_duelo_simio_huye.mp3" },
         { assetId = "duelo_simio_furia", filePath = "sounds/sfx/sfx_duelo_simio_furia.mp3" },
+        -- La Llorona: el audio de sounds/llorona.mp3 es su ambiente; el resto se genero con sfx_duelos.mjs
+        { assetId = "duelo_amb_llorona", filePath = "sounds/llorona.mp3", stream = true },
+        { assetId = "duelo_llorona_llanto", filePath = "sounds/sfx/sfx_duelo_llorona_llanto.mp3" },
+        { assetId = "duelo_llorona_aparece", filePath = "sounds/sfx/sfx_duelo_llorona_aparece.mp3" },
+        { assetId = "duelo_llorona_huye", filePath = "sounds/sfx/sfx_duelo_llorona_huye.mp3" },
+        { assetId = "duelo_llorona_furia", filePath = "sounds/sfx/sfx_duelo_llorona_furia.mp3" },
         { assetId = "duelo_amb_simio", filePath = "sounds/sfx/sfx_duelo_amb_simio.mp3", stream = true },
         { assetId = "sfx_libreta_new", filePath = "sounds/sfx/sfx_new.mp3" }, -- aviso "Nuevo" (issue #80)
         -- Grabacion de la leyenda para volver a oirla desde la libreta (issue #80)

@@ -3,7 +3,7 @@
 //   node tools/tilegen/leyendas.mjs            escribe sprites/leyendas.png y sprites/leyendas_sil.png (tiras de 64x64)
 //   PREVIEW_DIR=dir node ...                   ademas escribe leyendas_x4.png
 //   CHECK=1 node ...                           falla si lo escrito en disco difiere (deriva)
-// Orden de las tarjetas = scripts/leyendas.lua (DEFS): chequelo, mono, camisa_blanca, enfermera, sombra, tulevieja, come_monos.
+// Orden de las tarjetas = scripts/leyendas.lua (DEFS): chequelo, mono, camisa_blanca, enfermera, sombra, tulevieja, llorona, come_monos.
 import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -84,6 +84,16 @@ const LEG = [
       for (const x of [14, 22, 44]) f.line(x, 0, x + 1, 18 + (x % 7), C("#10301a"));
     },
     id: "tulevieja",
+  },
+  { // La Llorona: orilla de la quebrada de noche, con luna y niebla
+    bg: (f) => {
+      gradient(f, "#070d24", "#16385a"); stars(f, 12, 21, 26);
+      f.ellipse(14, 12, 7, 7, C("#eef0d8")); f.ellipse(14, 12, 12, 12, withAlpha(C("#eef0d8"), 38));
+      f.rect(0, 44, S, 20, C("#0e2a44")); for (const [x, y, w] of [[4, 47, 14], [30, 50, 18], [8, 56, 20], [40, 58, 16], [22, 53, 10]]) f.rect(x, y, w, 1, C("#5f8fb4"));
+      f.ellipse(32, 46, 34, 5, withAlpha(C("#c8d8e8"), 70)); // niebla sobre el agua
+      for (const x of [3, 8, 55, 60]) { f.line(x, 44, x - 1, 32, C("#0a2018")); f.line(x + 1, 44, x + 2, 34, C("#0a2018")); }
+    },
+    id: "llorona",
   },
   { // Los come-monos: dia soleado, platanos y una banana
     bg: (f) => {

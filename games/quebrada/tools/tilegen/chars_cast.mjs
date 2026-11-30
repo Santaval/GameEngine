@@ -36,6 +36,7 @@ export const CAST = {
   enfermera: { skin: "#e4c4a8", hair: "#241812", hairStyle: "bun", nurse: true, shirt: "#f4f4f2", sleeve: "short", dress: "#f4f4f2", shoes: "#f0f0ee", eyes: "#2a6a8a", build: 1 },
   sombra: { skin: "#17171f", hair: "#17171f", hairStyle: "short", shirt: "#101018", sleeve: "long", pants: "#101018", shoes: "#0c0c12", eyes: "#ff3b2f", build: 1 },
   tulevieja: { skin: "#9aa890", hair: "#d6d6d0", hairStyle: "long", shirt: "#241d2e", sleeve: "long", dress: "#241d2e", shawl: "#4a3a56", shoes: "#1c1620", eyes: "#ffd23a", build: 0 },
+  llorona: { skin: "#d4dde2", hair: "#0c0c14", hairStyle: "long", shirt: "#e8ecf4", sleeve: "long", dress: "#e8ecf4", shawl: "#c4cedc", shoes: "#c4cedc", eyes: "#7ad0ff", build: 0 },
   camisa: { skin: "#c99a70", hair: "#2a1a14", hairStyle: "hat", hatColor: "#d9cfa8", shirt: "#f7f6f0", sleeve: "long", pants: "#3a3a44", shoes: "#2a2018", build: 1 },
 };
 

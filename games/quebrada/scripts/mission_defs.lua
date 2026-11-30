@@ -54,6 +54,7 @@ return {
   enfermera = { title = "La enfermera del Ebais (opcional)" },
   sombra = { title = "La sombra de la escuela (opcional)" },
   tulevieja = { title = "La Tulevieja del monte (opcional)" },
+  llorona = { title = "La Llorona de la quebrada (opcional)" },
   -- Obligatoria: papa manda a pagarle a Doña Maria las papas (mandados.after_papa_escalera); el pueblo ya de noche
   pagar_maria = {
     title = "Pagarle a Doña María lo de las papas",

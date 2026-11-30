@@ -11,7 +11,7 @@ M.FONT = "default"
 -- Hojas propias (tools/tilegen/chars_cast.mjs): sprites/npc_<id>.png; sin hoja se usa el gris "dummy"
 M.SHEETS = { mama = true, papa = true, abuela_paula = true, abuelo_pepe = true, abuela_ana = true, maria = true,
   lito = true, enrique = true, vecino = true, lencho = true, tina = true, tio = true, simio = true,
-  enfermera = true, sombra = true, tulevieja = true, camisa = true }
+  enfermera = true, sombra = true, tulevieja = true, camisa = true, llorona = true }
 function M.sheet_for(id) return M.SHEETS[id] and ("npc_" .. id) or M.SPRITE_ID end
 M.DIRS = { down = true, up = true, left = true, right = true }
 
@@ -27,6 +27,7 @@ M.ROSTER = {
   sombra = { name = "¿...?", color = { 200, 160, 255 } },
   tulevieja = { name = "¿...?", color = { 200, 255, 160 } },
   camisa = { name = "¿...?", color = { 255, 255, 235 } },
+  llorona = { name = "¿...?", color = { 170, 215, 255 } },
   lito = { name = "Lito", color = { 255, 190, 120 } },
   vecino = { name = "Vecino", color = { 200, 200, 140 } },
   tina = { name = "Ña Tina", color = { 255, 255, 255 } },

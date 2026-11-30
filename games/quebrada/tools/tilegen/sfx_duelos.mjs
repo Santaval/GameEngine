@@ -36,6 +36,11 @@ export const SFX = [
   ["sombra_furia", 3, "A deep demonic whispering growl and a bone-chilling hiss, dark swirling wind, horror." + NEG.replace(" No voice,", "")],
   ["tulevieja_furia", 3, "A blood-curdling witch screech and cackle echoing in the jungle, branches violently shaking, horror." + NEG.replace(" No voice,", "")],
   ["camisa_furia", 3, "A violent horse scream and a roaring supernatural gust of wind, fence wire snapping, horror." + NEG.replace(" No voice,", "")],
+  // La Llorona (el ambiente de la pelea es sounds/llorona.mp3, no se genera)
+  ["llorona_llanto", 3, "Distant mournful woman weeping and wailing near a river at night, echoing, a faint cry of 'ay mis hijos' without clear words, folk horror, lonely." + NEG.replace(" No voice,", "")],
+  ["llorona_aparece", 3, "A ghostly woman's long piercing wail rising out of flowing river water, water splashing, an unearthly cold wind, horror." + NEG.replace(" No voice,", "")],
+  ["llorona_huye", 2, "A sorrowful wail fading away over a river, water rippling, descending into silence." + NEG.replace(" No voice,", "")],
+  ["llorona_furia", 3, "A terrifying screaming wail of a weeping ghost woman, distorted and echoing over a river, violent water splash, horror." + NEG.replace(" No voice,", "")],
   // El simio de los Caliles (volver_casa, simio.lua): la pelea tambien suena
   ["simio_aparece", 3, "A huge ape-like creature emerging at night: deep guttural growl, heavy breathing and low chest drumming, a branch snapping, horror." + NEG.replace(" No voice,", "")],
   ["simio_huye", 2, "An ape screeching in pain and crashing away through the dark, fading into the distance." + NEG.replace(" No voice,", "")],

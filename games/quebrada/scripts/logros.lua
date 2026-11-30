@@ -6,5 +6,5 @@ return {
   { id = "explorador", title = "Explorador de la quebrada",
     desc = "Encontraste todos los objetos escondidos por el pueblo. Nadie conoce la quebrada como vos." },
   { id = "cazaleyendas", title = "Cazaleyendas",
-    desc = "Le hiciste frente a la enfermera del Ebais, a la sombra de la escuela, a la Tulevieja y al hombre de camisa blanca. Ya no te asusta ninguna leyenda." },
+    desc = "Le hiciste frente a la enfermera del Ebais, a la sombra de la escuela, a la Tulevieja, a la Llorona y al hombre de camisa blanca. Ya no te asusta ninguna leyenda." },
 }

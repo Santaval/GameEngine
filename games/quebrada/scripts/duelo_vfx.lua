@@ -68,6 +68,12 @@ function M.aura(style, x, y, dt, c, furia)
     add({ x = x + rnd(-10, 10), y = y - rnd(0, 30), vx = rnd(-6, 6), vy = rnd(-26, -10), life = rnd(0.7, 1.2), s = 2, c = c, fade = "flick" })
   elseif style == "humo" then
     add({ x = x + rnd(-8, 8), y = y - rnd(2, 20), vx = rnd(-10, 10), vy = rnd(-34, -14), life = rnd(0.5, 0.9), s = rnd(3, 5), c = c })
+  elseif style == "lagrimas" then -- niebla del rio y lagrimas que caen de los ojos
+    if math.random() < 0.5 then
+      add({ x = x + rnd(-6, 6), y = y - 29, vx = rnd(-3, 3), vy = rnd(10, 24), life = rnd(0.6, 1.0), s = 2, c = { 150, 215, 255 }, g = 140 })
+    else
+      add({ x = x + rnd(-16, 16), y = y - rnd(0, 18), vx = rnd(-8, 8), vy = rnd(-14, -4), life = rnd(0.7, 1.2), s = rnd(4, 6), c = { 190, 215, 235 } })
+    end
   elseif style == "hojas" then
     local a = rnd(0, 6.2832)
     add({ x = x + math.cos(a) * 22, y = y - 16 + math.sin(a) * 14, vx = -math.sin(a) * 40, vy = rnd(-10, 14), life = rnd(0.6, 1.1), s = 2, c = a > 3.1 and c or { 120, 90, 50 }, g = 20 })

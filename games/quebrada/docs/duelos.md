@@ -1,12 +1,13 @@
 # Duelos con leyendas
 
-Cuatro peleas contra figuras de leyenda, con las mecánicas del simio de los Caliles (`simio_logic.lua`, machete con el clic, 5 corazones, barra de vida).
+Cinco peleas contra figuras de leyenda, con las mecánicas del simio de los Caliles (`simio_logic.lua`, machete con el clic, 5 corazones, barra de vida).
 
 | Duelo | Dónde | Cómo empieza | Misión |
 | --- | --- | --- | --- |
 | `enfermera` — mujer de blanco con cofia y cruz roja | Patio y parqueo del Ebais | Quedarse 0,8 s en el patio: sale por la puerta del Ebais | `enfermera` (libre) |
 | `sombra` — silueta negra de ojos rojos | Patio de la escuela | Quedarse 0,8 s en el patio: se despega del corredor | `sombra` (libre) |
 | `tulevieja` — mujer flaca de pelo blanco, vestido negro | Dentro del monte de hule y níspero (cols 22-58, norte y sur de la carretera) | 3,5 s entre los árboles (avisa con un llanto); la arena se calcula alrededor del jugador | `tulevieja` (libre) |
+| `llorona` — mujer de blanco con el pelo negro hasta los pies, ojos celestes | Orilla sur de la quebrada, detrás de la casa de Abuela Ana (cols 528-548, filas 97-105) | 2,5 s en la orilla (avisa con un llanto: «¡Ay, mis hijos!»); sale del agua. Su ambiente es `sounds/llorona.mp3`; aura de niebla y lágrimas | `llorona` (libre) |
 | `camisa` — hombre de camisa blanca y sombrero | Finca San Luis | 1,5 s dentro de la finca | `camisa_blanca` (**no libre**: la desbloquea Tío Enrique) |
 
 **Misiones libres**: nacen aceptadas la primera vez que se carga el pueblo (`duelos.tick`), salen en la libreta y en el mapa (tecla M) en verde ("opcional"). `camisa_blanca` es secundaria (blanca) y solo hay duelo con la misión aceptada. Al vencer: flag `duelo.<id>.vencido`, misión a `done` (outcome `vencido`), autoguardado; con los cuatro, logro `cazaleyendas`.

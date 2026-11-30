@@ -5,7 +5,7 @@
 --            desbloquea Tio Enrique (legends/camisa_blanca.lua) y solo hay duelo con la mision aceptada
 --   dynamic  la arena se calcula alrededor del jugador al empezar (Tulevieja: aparece entre los arboles)
 --   appear_dy +1 = la figura baja desde su punto de aparicion (de la puerta / la sombra del aula al patio)
---   aura     estilo de particulas de duelo_vfx.lua (motas | humo | hojas | polvo)
+--   aura     estilo de particulas de duelo_vfx.lua (motas | humo | hojas | polvo | lagrimas)
 --   cfg      cambios sobre simio_logic.CONFIG (vida, velocidad, tiempos); sin ARENA/LEASH: los pone duelo.lua
 --   map      punto del mapa del mundo y su pista
 local M = {}
@@ -48,13 +48,29 @@ M.DEFS = {
     dynamic = true,
     -- Monte de hule y nispero: entre los arboles, lejos de la carretera (cols 22-58; norte y sur de la carretera)
     trigger = { rects = { { x = 352, y = 320, w = 608, h = 1344 }, { x = 352, y = 2080, w = 608, h = 800 } }, dwell = 3.5,
-                warn = "(Se oye un llanto entre los árboles... cada vez más cerca.)" },
+                warn = "(Se oye un llanto entre los árboles... cada vez más cerca.)", warn_sfx = "tulevieja_llanto" },
     spawn_dy = -150, appear_dy = 1, appear_to_dy = -70,
     arena_half = { w = 280, h = 230 }, leash_half = { w = 360, h = 300 },
     light = { 170, 255, 150 },
     cfg = { simio_hp = 10, chase_speed = 102, chase_speed_furia = 132, windup = 0.5, windup_furia = 0.36, lunge_speed = 320, attack_cooldown = 1.1, furia_hp = 5, combo_furia = true, appear_speed = 50 },
     intro = "tulevieja_aparece", win = "tulevieja_huye",
     map = { x = 640, y = 1000, hint = "El monte de hule y níspero, adentro, entre los árboles." },
+  },
+  {
+    id = "llorona", aura = "lagrimas", sprite = "llorona", mission = "llorona", free = true,
+    title = "La Llorona de la quebrada (opcional)",
+    label = "Llorona",
+    -- Orilla sur de la quebrada, detras de la casa de Abuela Ana (cols 528-548, filas 97-105)
+    trigger = { rects = { { x = 8448, y = 1552, w = 320, h = 144 } }, dwell = 2.5,
+                warn = "(¿Quién llora junto al agua...? «¡Ay, mis hijos!»)", warn_sfx = "llorona_llanto" },
+    spawn = { x = 8600, y = 1568 }, appear_dy = 1, appear_to_y = 1630,
+    arena = { x = 8416, y = 1556, w = 400, h = 150 },
+    leash = { x = 8370, y = 1500, w = 490, h = 250 },
+    retry = { x = 8500, y = 1630, facing = "up" },
+    light = { 150, 205, 255 },
+    cfg = { simio_hp = 7, chase_speed = 100, chase_speed_furia = 126, windup = 0.5, windup_furia = 0.37, lunge_speed = 310, attack_cooldown = 1.1, furia_hp = 4, combo_furia = true, appear_speed = 45 },
+    intro = "llorona_aparece", win = "llorona_huye",
+    map = { x = 8600, y = 1640, hint = "La orilla de la quebrada, detrás de la casa de Abuela Ana. Se oye un llanto." },
   },
   {
     id = "camisa", aura = "polvo", sprite = "camisa", mission = "camisa_blanca", free = false,
