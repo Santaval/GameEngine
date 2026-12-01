@@ -99,6 +99,10 @@ local function frame(def, s, lg)
   lay.vx, lay.vy = lay.ox, lay.oy
   lay.vw, lay.vh = def.view.w * k, def.view.h * k
 
+  local recording = record_time and record_time() ~= nil
+  -- Grabacion: fondo negro completo (a los lados del viewport no hay mundo que tapar)
+  if recording then ui(PX_BLACK, 0, 0, sw, sh, 1) end
+
   -- las imagenes pueden desbordar el viewport; las bandas negras (abajo) lo tapan
   for _, c in ipairs(list) do
     draw_image(c.sheet, lay.ox + c.dx * k, lay.oy + c.dy * k, c.dw * k, c.dh * k, alpha255(c.a), "hud",
@@ -140,6 +144,9 @@ local function frame(def, s, lg)
       for i = 1, n do centered(sw / 2, by + 6 + (i - 1) * lh, lines[i], 235, 225, 200) end
     end
   end
+
+  -- En el video no van la barra, el estado ni las teclas: solo la imagen y los subtitulos
+  if recording then return true end
 
   local bx, bw, bh = 32, sw - 64, 6
   local bar_y = sh - 3 * lh - 6

@@ -4,7 +4,9 @@
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
+#include <cstdio>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 
 #include "../Network/NetClient.hpp"
@@ -216,6 +218,8 @@ std::string Game::buildPackagePath() const {
 }
 
 std::string Game::entryScenePath() const {
+    // Grabacion: escena propia del juego que solo reproduce la leyenda (sin HUD ni mundo)
+    if (this->recorder.on) return this->gameRoot + "/scenes/record.lua";
     return this->gameRoot + "/scenes/main.lua";
 }
 
@@ -243,6 +247,16 @@ void Game::init() {
     const bool customSize = this->configWidth > 0 && this->configHeight > 0;
     this->nativeWidth = customSize ? this->configWidth : displayMode.w;
     this->nativeHeight = customSize ? this->configHeight : displayMode.h;
+    if (this->recorder.on) {
+        // El video tiene el tamaño logico del juego (escala 1, sin barras) y, si no hay, el de game.lua
+        if (this->configLogicalW > 0 && this->configLogicalH > 0 && this->configPixelPerfect) {
+            this->nativeWidth = this->configLogicalW;
+            this->nativeHeight = this->configLogicalH;
+        } else if (!customSize) {
+            this->nativeWidth = 1280;
+            this->nativeHeight = 720;
+        }
+    }
 
     // Pixel-perfect: logical_size > 0 y pixel_perfect = true. Sin pixel_perfect, logical_size se ignora
     const bool hasLogical = this->configLogicalW > 0 && this->configLogicalH > 0;
@@ -270,7 +284,8 @@ void Game::init() {
         SDL_WINDOWPOS_CENTERED,
         this->nativeWidth,
         this->nativeHeight,
-        customSize ? SDL_WINDOW_SHOWN : (SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP)
+        this->recorder.on ? SDL_WINDOW_SHOWN
+            : (customSize ? SDL_WINDOW_SHOWN : (SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP))
     );
 
     if (!this->window) {
@@ -763,19 +778,74 @@ void Game::render() {
     this->rectBuffer.clear();
     this->spriteBuffer.clear();
 
+    if (this->recorder.on) this->captureFrame();
     SDL_RenderPresent(this->renderer);
     if (this->profile.on) this->profile.renderMs += (SDL_GetPerformanceCounter() - renderT0) * 1000.0 / static_cast<double>(SDL_GetPerformanceFrequency());
+}
+
+void Game::setRecord(const std::string& legend, const std::string& dir, int fps) {
+    this->recorder.on = true;
+    this->recorder.legend = legend;
+    this->recorder.dir = dir;
+    this->recorder.fps = std::max(1, fps);
+}
+
+// Guarda el frame ya dibujado (antes de RenderPresent) como PNG; despues avanza el reloj
+void Game::captureFrame() {
+    Recorder& r = this->recorder;
+    if (!r.failed) {
+        int w = 0, h = 0;
+        SDL_GetRendererOutputSize(this->renderer, &w, &h);
+        SDL_Surface* surface = SDL_CreateRGBSurfaceWithFormat(0, w, h, 32, SDL_PIXELFORMAT_ARGB8888);
+        bool ok = surface != nullptr
+            && SDL_RenderReadPixels(this->renderer, nullptr, surface->format->format, surface->pixels, surface->pitch) == 0;
+        if (ok) {
+            char name[64];
+            std::snprintf(name, sizeof(name), "/frames/frame_%06d.png", r.frame);
+            ok = IMG_SavePNG(surface, (r.dir + name).c_str()) == 0;
+        }
+        if (!ok) {
+            std::cout << "[Record] could not save frame " << r.frame << ": " << SDL_GetError() << std::endl;
+            r.failed = true;
+            this->isRunning = false;
+        }
+        if (surface) SDL_FreeSurface(surface);
+    }
+    r.frame++;
+    if (r.frame % (r.fps * 10) == 0) {
+        std::cout << "[Record] " << r.frame / r.fps << " s (" << r.frame << " frames)" << std::endl;
+    }
+}
+
+void Game::finishRecord(const std::string& audioPath) {
+    Recorder& r = this->recorder;
+    if (!r.on) return;
+    int w = 0, h = 0;
+    SDL_GetRendererOutputSize(this->renderer, &w, &h);
+    // r.frame cuenta los frames ya guardados; este (el del fin) tambien se guarda al terminar el render
+    const int frames = r.frame + 1;
+    std::ofstream meta(r.dir + "/meta.txt");
+    meta << "legend=" << r.legend << "\n"
+         << "fps=" << r.fps << "\n"
+         << "frames=" << frames << "\n"
+         << "width=" << w << "\n"
+         << "height=" << h << "\n"
+         << "audio=" << audioPath << "\n";
+    std::cout << "[Record] done: " << frames << " frames in " << r.dir << "/frames" << std::endl;
+    this->isRunning = false;
 }
 
 void Game::update() {
     int timeToWait = MILISECS_PER_FRAMES - (SDL_GetTicks() - this->milisecsPreviousFrame);
 
-    if(timeToWait > 0 &&   MILISECS_PER_FRAMES >= timeToWait) {
+    // Grabando no se espera: el reloj es el numero de frame, no el del sistema
+    if(!this->recorder.on && timeToWait > 0 &&   MILISECS_PER_FRAMES >= timeToWait) {
         SDL_Delay(timeToWait);
     }
 
     this->profile.updateStart = SDL_GetPerformanceCounter(); // el trabajo cuenta desde aqui: despues de la espera de 30 FPS
     double deltaTime = (SDL_GetTicks() - this->milisecsPreviousFrame) / 1000.0;
+    if (this->recorder.on) deltaTime = 1.0 / this->recorder.fps;
     this->deltaTime = deltaTime;
 
     this->milisecsPreviousFrame = SDL_GetTicks();

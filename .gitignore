@@ -4,3 +4,4 @@ luatest
 graphify-out
 /engine/tests/*_test
 engine-bin
+/recordings

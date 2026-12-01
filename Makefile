@@ -17,7 +17,7 @@ TILEGEN := games/quebrada/tools/tilegen/gen.mjs
 # Cinematica animada de las leyendas (docs/cutscenes.md): hojas de sprites de games/quebrada/sprites/cut_*.png
 CUTGEN := cut_stage cut_people cut_animals cut_mono_stage cut_mono_people cut_cm_stage cut_cm_people cut_caballos_stage cut_caballos_people chars_cast hallazgos leyendas
 
-.PHONY: build release test deps clean clean-deps lua-info run run-quebrada tiles cutscenes
+.PHONY: build release test deps clean clean-deps lua-info run run-quebrada tiles cutscenes record record-all record-mp4 record-mp4-all
 
 # `make release`: engine-bin compilado con -O2 (ver engine/Makefile)
 build release deps clean clean-deps lua-info:
@@ -77,3 +77,20 @@ run:
 
 run-quebrada:
 	./engine/engine-bin --game quebrada
+
+# Exportar las cinematicas de las leyendas a video (docs/cutscenes.md, "Exportar a mp4").
+# `make record LEGEND=carrera_caballos` renderiza offline (reloj fijo de 30 fps, sin audio en vivo)
+# los frames PNG en recordings/<leyenda>/frames; `make record-mp4 LEGEND=...` los codifica con ffmpeg.
+LEGENDS_ANIM := camisa_blanca mono come_monos carrera_caballos
+LEGEND ?= carrera_caballos
+record:
+	./engine/engine-bin --game quebrada --record $(LEGEND)
+
+record-all:
+	@for l in $(LEGENDS_ANIM); do ./engine/engine-bin --game quebrada --record $$l || exit 1; done
+
+record-mp4:
+	./games/quebrada/tools/export_story_mp4.sh $(LEGEND)
+
+record-mp4-all:
+	@for l in $(LEGENDS_ANIM); do ./games/quebrada/tools/export_story_mp4.sh $$l || exit 1; done

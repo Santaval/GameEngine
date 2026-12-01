@@ -148,6 +148,8 @@ function M.play(id, opts)
   st.sess = { id = id, handle = handle, dur = dur, pos = 0, frac = 0,
               state = logic.next_state("idle", "start"), newly = false,
               replay = opts and opts.replay or false }
+  -- Grabacion offline (--record): el reloj es el frame del video, no la posicion del audio
+  if record_time and record_time() then st.sess.rec_t0 = record_time() end
   -- Flancos sembrados con el estado actual: la tecla que abrio no cuenta
   was.pause, was.stop = held("story_pause"), held("story_stop", "story_stop_alt")
   if lg.animation then
@@ -259,6 +261,21 @@ function M.update(dt)
     if cd and not was.subs then cutscene.subs = not cutscene.subs end
   end
   was.view, was.subs = vd, cd
+
+  -- Grabacion offline: la posicion sale del reloj de frames; al llegar al final se cierra el video.
+  -- No se guarda progreso ni se cierra la sesion (la grabacion no toca la partida).
+  if s.rec_t0 then
+    s.pos = record_time() - s.rec_t0
+    s.frac = logic.fraction(s.pos, s.dur)
+    s.heard = false
+    if s.pos >= s.dur then
+      record_finish(s.rec_audio)
+      return
+    end
+    if s.anim and cutscene.frame(s.anim, s, M.legends[s.id]) then return end
+    draw(s)
+    return
+  end
 
   if s_edge then close("stopped"); return end
 

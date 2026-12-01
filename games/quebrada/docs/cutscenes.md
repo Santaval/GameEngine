@@ -127,3 +127,10 @@ Personajes: Enrique joven (gorra, camiseta); hombre de camisa blanca manga larga
 | 54.6-62.4 | los guilas miran de lejos; 58.2 la figura sale en la poza; se asustan y salen corriendo |
 | 62.2-81.3 | noche: los guilas en la puerta de la casita; jinetes fantasma (65-70.8 y 75.5-81.3) con ruido de cascos, se desvanecen en el puente |
 | 82-91.2 | la camara sube a la poza; la figura palida entre la niebla; fade out 89.8 |
+
+## Exportar a mp4
+Render offline de la cinematica: el motor corre con reloj fijo (1/30 s por frame, sin esperas, audio mudo) y guarda cada frame como PNG; el mp4 se codifica aparte con ffmpeg.
+- `make record LEGEND=<id>` (o `./engine/engine-bin --game quebrada --record <id> [--record-out dir] [--record-fps N]`) escribe `recordings/<id>/frames/frame_000000.png...` y `recordings/<id>/meta.txt` (fps, frames, tamano, audio). `make record-all` hace las cuatro (`camisa_blanca mono come_monos carrera_caballos`).
+- `make record-mp4 LEGEND=<id>` (o `games/quebrada/tools/export_story_mp4.sh <id> [salida.mp4]`) junta los frames con el mp3 de la leyenda (H.264 yuv420p + AAC). Necesita `ffmpeg` en el PATH. `make record-mp4-all` para todas.
+- Salida: 1440x900 (tamano logico de `game.lua`), solo la cinematica y los subtitulos; sin barra de progreso ni teclas. Duracion = la del audio. Una leyenda de ~90 s renderiza en pocos minutos (~2700 frames PNG, ~160 MB en disco; `recordings/` esta en `.gitignore`).
+- Como funciona: `scenes/record.lua` (reusa los assets de `house_demo.lua`) + `scripts/record_scene.lua` arrancan la leyenda; `story.lua` toma `s.pos` de `record_time()` en vez de `sound_position`, y al llegar a `s.dur` llama `record_finish(audio)`. La grabacion no guarda progreso ni toca la partida. Bindings: `record_legend()`, `record_time()`, `record_finish(audio)` (nil / no-op fuera del modo `--record`).

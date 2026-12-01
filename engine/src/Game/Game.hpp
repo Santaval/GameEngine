@@ -74,6 +74,17 @@ class Game {
             size_t draws = 0;
         } profile;
 
+        // Modo grabacion (--record <leyenda>): reloj fijo de 1/fps por frame, sin espera, y cada
+        // frame se guarda como PNG en <dir>/frames. Lua lee el reloj con record_time()
+        struct Recorder {
+            bool on = false;
+            std::string legend;
+            std::string dir;
+            int fps = 30;
+            int frame = 0;
+            bool failed = false;
+        } recorder;
+
         std::unique_ptr<AssetManager> assetManager;
         // Declarado despues de assetManager: guarda una referencia a el
         std::unique_ptr<AudioManager> audioManager;
@@ -172,6 +183,7 @@ class Game {
         void updateSpatialAudio(double dt);
         void setup();
         void loadScene(const std::string& requestedScene);
+        void captureFrame();
     
     public:
     static Game& getInstance();
@@ -195,6 +207,14 @@ class Game {
      WorldSync* getWorldSync() const { return worldSync.get(); }
      SceneLoader* getSceneLoader() const { return sceneLoader.get(); }
      void quit() { isRunning = false; }
+     // --record <leyenda> [--record-out <dir>] [--record-fps N]: llamar antes de init()
+     void setRecord(const std::string& legend, const std::string& dir, int fps);
+     bool isRecording() const { return recorder.on; }
+     const std::string& getRecordLegend() const { return recorder.legend; }
+     // Segundos de video grabados hasta ahora (frame / fps)
+     double getRecordTime() const { return static_cast<double>(recorder.frame) / recorder.fps; }
+     // Fin de la grabacion: escribe <dir>/meta.txt (fps, frames, audio) y cierra el motor
+     void finishRecord(const std::string& audioPath);
     void reportProfile();
      double getDeltaTime() const { return deltaTime; }
      AudioManager* getAudio() const { return audioManager.get(); }
