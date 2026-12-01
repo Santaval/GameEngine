@@ -55,6 +55,8 @@ return {
   sombra = { title = "La sombra de la escuela (opcional)" },
   tulevieja = { title = "La Tulevieja del monte (opcional)" },
   llorona = { title = "La Llorona de la quebrada (opcional)" },
+  -- Libre (hallazgos.lua): nace aceptada al cargar el pueblo; se cumple al recoger el machete perdido (hallazgo "machete")
+  machete_perdido = { title = "Encontrar el machete perdido (opcional)" },
   -- Obligatoria: papa manda a pagarle a Doña Maria las papas (mandados.after_papa_escalera); el pueblo ya de noche
   pagar_maria = {
     title = "Pagarle a Doña María lo de las papas",

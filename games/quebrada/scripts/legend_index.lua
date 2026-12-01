@@ -5,4 +5,5 @@ return {
   require("legends.come_monos"),
   require("legends.camisa_blanca"),
   require("legends.mono"),
+  require("legends.carrera_caballos"),
 }

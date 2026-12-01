@@ -98,7 +98,9 @@ function M.parts(data)
 
   local ctx = copy_ctx(place.ctx)
   -- sin llegada pendiente (se guardo en pleno mapa): aparece en el spawn por defecto
-  if type(ctx.arrival) ~= "table" then
+  -- (salvo que traiga la posicion exacta: town_controller.try_place la ignora si hay arrival)
+  local has_pos = type(ctx.pos) == "table" and type(ctx.pos.x) == "number" and type(ctx.pos.y) == "number"
+  if type(ctx.arrival) ~= "table" and not has_pos then
     ctx.arrival = { map = place.map, spawn = "default" }
   end
 

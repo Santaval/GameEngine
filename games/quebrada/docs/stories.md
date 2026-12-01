@@ -40,7 +40,7 @@ The overlay and the dialogue box never show at the same time.
 | `ending_flag`, `endings` | Optional. Flag holding the ending reached and a `value -> text` table; the libreta shows it on the story page (see [libreta.md](libreta.md)). |
 | `title` | Title shown on the overlay. |
 | `summary` | Short text shown on the overlay (wrapped, at most 6 lines). |
-| `animation` | Optional. Module name (under `scripts/cutscenes/`) of an animated cutscene drawn instead of the classic overlay, synced to the recording position (`cut_camisa_blanca`, `cut_mono`, `cut_come_monos`). `V` toggles the classic overlay, `C` toggles subtitles. If the module fails to load or draw, the classic overlay is used. See [cutscenes.md](cutscenes.md). |
+| `animation` | Optional. Module name (under `scripts/cutscenes/`) of an animated cutscene drawn instead of the classic overlay, synced to the recording position (`cut_camisa_blanca`, `cut_mono`, `cut_come_monos`, `cut_carrera_caballos`). `V` toggles the classic overlay, `C` toggles subtitles. If the module fails to load or draw, the classic overlay is used. See [cutscenes.md](cutscenes.md). |
 | `heard_at` | Fraction (0 < x <= 1) at which the story counts as heard. Default `0.8`. |
 | `lived` | Optional. `value -> text` table (same keys as `endings`): the libreta shows the text below the summary for that ending. A key with no entry shows nothing extra (issue #82). |
 | `repeatable` | `true` lets a heard story be listened to again from the prompt. It was used by the chequelo story (issue #82) while it had a recording. |
@@ -174,3 +174,6 @@ the pause key does nothing and the hint on the overlay does not show it.
   session is saved (progress and "heard" if reached) and the overlay closes.
 - Only one story plays at a time.
 - `next` is handled by `leads.lua`, see [leads.md](leads.md).
+
+## La carrera de caballos (Tío Henry, parque)
+Leyenda sin misión: Tío Henry está en el parque (área de juegos, junto a las bancas; `day_npcs.lua`, `M.LENCHO`) solo de día y cuenta la historia de Freddy y la poza de Dos Ríos (`legends/carrera_caballos.lua`, `sounds/stories/carrera-caballos.mp3`, recortada sin el nombre de quien la grabó). Con cinemática animada `cut_carrera_caballos` (`animation`; ver [cutscenes.md](cutscenes.md), sección 7): Dos Ríos al atardecer, los piques hasta la parcela de Don Moy, el foco nuevo del puente que encandila al caballo, la caída al río, la poza con niebla y los güilas que no se arriman.

@@ -17,3 +17,6 @@ SRT estándar: índice, `HH:MM:SS,mmm --> HH:MM:SS,mmm` y el texto. Se quitó la
 
 ## Cómo se reajustó `mono.srt`
 `mono.mp3` se armó con `lame` uniendo fragmentos del original (margen de 0,18 s antes y 0,30 s después, 0,45 s de silencio entre fragmentos). Cada frase de `mono.srt` es una frase del original desplazada a su nueva posición; las frases que quedaron fuera del resumen no están. Fragmentos usados (segundos del audio completo): 0,9–15,82 · 103,78–110,86 · 134,8–149,02 · 156,72–169,96 · 183,06–187,64 · 202,86–230,3 · 233,78–251,1 · 252,54–261,76 · 267,9–275,38 · 290,44–298,48.
+
+## Carrera de caballos (Tío Henry, parque)
+`carrera-caballos.mp3` (91 s) es el original (`carrera-caballos-completo.mp3`, 94 s) sin los primeros 2,95 s ("Hay otra Aaron, de que había un--"), donde se nombra a quien lo grabó. `carrera-caballos.srt` ya va con los tiempos del recorte. Los cortes entre las frases 3-5 son aproximados (la transcripción original venía revuelta en ese tramo).

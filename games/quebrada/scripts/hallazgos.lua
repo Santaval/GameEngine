@@ -173,6 +173,12 @@ local function collect(d, p)
   if e then destroy_entity(e); ents[d.id] = nil end
   local inter = require("interaction")
   if regs[d.id] then inter.unregister(regs[d.id]); regs[d.id] = nil end
+  if d.id == "machete" then
+    pcall(function()
+      local ms = require("missions")
+      if ms.state("machete_perdido") == "accepted" then ms.jump("machete_perdido", "done", "encontrado") end
+    end)
+  end
   local n = M.count()
   local text = d.found
   if n >= M.TOTAL then
@@ -209,6 +215,14 @@ function M.tick(dt, map)
   if map ~= last_map then
     last_map, ents, regs = map, {}, {}
     spawn_all()
+    -- Mision libre del machete: nace aceptada la primera vez que se carga el pueblo (si aun no lo tienes)
+    pcall(function()
+      local ms = require("missions")
+      if ms.state("machete_perdido") == "none" and not M.is_found("machete") then
+        ms.offer("machete_perdido")
+        ms.accept("machete_perdido")
+      end
+    end)
   end
   clock = clock + dt
   for i, p in ipairs(data) do

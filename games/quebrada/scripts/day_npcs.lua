@@ -29,6 +29,11 @@ local lito, lito_item = nil, nil
 M.ENRIQUE = { id = "enrique", x = 8408, y = 2156, dir = "down" }
 local enrique, enrique_item = nil, nil
 
+-- Tío Henry, en el parque (arena del area de juegos, junto a las bancas). Siempre de dia, sin mision: cuenta la
+-- historia de la carrera de caballos (legends/carrera_caballos.lua)
+M.HENRY = { id = "henry", x = 4648, y = 2244, dir = "left" }
+local henry, henry_item = nil, nil
+
 local entity = nil
 local papa, papa_item = nil, nil
 
@@ -57,6 +62,24 @@ local function tick_enrique()
     interaction.unregister(enrique_item)
     pcall(destroy_entity, enrique)
     enrique, enrique_item = nil, nil
+  end
+end
+
+local function tick_henry()
+  local want = tod.get() == "day"
+  if want and not henry then
+    henry = npc.spawn(M.HENRY)
+    henry_item = interaction.register({
+      entity = henry, size = { npc.SPRITE_W, npc.SPRITE_H }, radius = 40, label = "Hablar", target = "Tío Henry",
+      on_interact = function()
+        if dialogue.is_open() then return end
+        require("story").listen("carrera_caballos")
+      end,
+    })
+  elseif not want and henry then
+    interaction.unregister(henry_item)
+    pcall(destroy_entity, henry)
+    henry, henry_item = nil, nil
   end
 end
 
@@ -120,6 +143,7 @@ function M.tick(dt)
   tick_papa()
   tick_lito()
   tick_enrique()
+  tick_henry()
   local want = should_exist()
   if want and not entity then
     entity = npc.spawn(M.COME_MONO)

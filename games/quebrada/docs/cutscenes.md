@@ -91,3 +91,39 @@ Personajes: Enrique joven (gorra, camiseta); hombre de camisa blanca manga larga
 | 47.8-52.3 | parceleros revuelven la olla; monos asustados espian de lejos |
 | 52.4-67 | recogen hatillos y se van saludando; tarjetas San Lima, Buenos Aires, Colonia Las Lilas |
 | 73.5-80.5 | aparece el cartel COME MONOS (polvo); un mono con lentes se recuesta (chill) y jaja; fade out 79.3 |
+
+## 7. Cuarta cinematica: "La carrera de caballos" (`cut_carrera_caballos`)
+- Leyenda `carrera_caballos` (Tio Henry, parque; `animation = "cut_carrera_caballos"`), audio `sounds/stories/carrera-caballos.mp3` (91,2 s, recortado). Datos: `scripts/cutscenes/cut_carrera_caballos.lua`. Subtitulos de los 9 cues de `docs/transcripciones/carrera-caballos.srt`; los cues largos (3, 4 y 9) se parten en frases con tiempos repartidos por longitud (14 entradas; los tiempos de 3-5 ya eran aproximados). Check: `tests/cut_carrera_caballos_check.lua`.
+- Tono: leyenda inquietante para todo publico. La caida es un giro del caballo y un chapuzon (sin sangre): quedan las ondas y el sombrero flotando. La figura de la poza es una silueta palida sin cara, entre niebla.
+- Escenario en vista 3/4 (como `cut_mono`): camino horizontal y128-146, puente x196-252, foco nuevo en la entrada del puente (193,100), cantina x28-104 con baranda de amarre, casita x118-146, claro de los guilas x150-186 y102-114, poza rio arriba en (228,82), rio bajo el puente x200-248 (y148-240, `def.agua` = `cut_cc_rio`).
+- Noche: `cut_cc_noche` es un actor 320x240 con pies en (160,240) e id `zz_noche` (queda encima de todos los actores y debajo del `fg`); tiene huecos con luz calida en el foco, las ventanas y la puerta de la cantina. Sus claves de alfa hacen la transicion tarde -> noche (25,7-27,7), el amanecer en negro (47,65) y la noche final (62,2-64,2). El destello `cut_cc_luz` cae dentro del hueco del foco, asi no lo oscurece la capa.
+- Hojas nuevas (generadores `tools/tilegen/cut_caballos_stage.mjs`, `cut_caballos_people.mjs`):
+
+| Hoja | Frame | N | Tags |
+|---|---|---|---|
+| `cut_cc_bg` / `cut_cc_fg` | 320x240 | 1 | fondo al atardecer; primer plano (zacate, rama) |
+| `cut_cc_noche` | 320x240 | 1 | `noche` |
+| `cut_cc_rio` | 48x92 | 4 | `flow` 150 (corriente bajo el puente) |
+| `cut_cc_niebla` | 96x32 | 4 | `drift` pingpong 600 |
+| `cut_cc_luz` | 64x48 | 4 | `flash` pingpong 90 |
+| `cut_cc_props` | 32x24 | 11 | `splash` oneshot 130; `ondas` 320; `sombrero` pingpong 450; `ruido` pingpong 220 |
+| `cut_cc_jinete` | 48x40 | 44 | `freddy_r/_l`, `amigo_r/_l`, `amigo2_r/_l` (galope 90); `*_stand_r/_l`; `freddy_rear` pingpong 170; `freddy_fall` oneshot 170; `ghost_r/_l` 100 |
+| `cut_cc_gente` | 16x26 | 13 | `freddy_idle_r`, `freddy_drink_r`, `freddy_walk_r`, `amigo_idle_l`, `amigo_drink_l`, `amigo2_idle_l`, `amigo2_drink_l` |
+| `cut_cc_guilas` | 12x18 | 27 | `g1/g2/g3` x (`_idle_r`, `_look_r`, `_scared`, `_run_l`) |
+| `cut_cc_figura` | 20x32 | 11 | `rise` oneshot 260; `sway` pingpong 700; `sink` oneshot 260 (pies = superficie del agua) |
+
+- Reusa: `cut_yegua` (caballos amarrados en la cantina), `cut_cm_props` (`polvo` al montar/desmontar, tapa el cambio de hoja jinete <-> gente), `cut_props` (`excl`), `cut_ui`.
+
+| t (s) | evento |
+|---|---|
+| 0-4.6 | fade in al atardecer; tres jinetes llegan a Dos Rios; tarjetas "Gente de Buenos Aires", 4.9-6.7 "Freddy" |
+| 6-10 | la camara baja al camino y al rio; 7.9 se bajan (polvo) y toman en la cantina; tarjeta "Dos Rios" |
+| 15-19.8 | montan y corren el pique hacia las parcelas (Freddy gana); 20.9-23.8 tarjeta "La parcela de Don Moy"; 22.4-25.7 vuelven |
+| 25.7-27.7 | anochece (capa de noche); 27.5-31.5 otra vez a tomar guaro |
+| 31.5-35.4 | salen corriendo; tarjeta "El puente"; Freddy llega al puente |
+| 35.2-38.9 | el foco lo encandila: destello, el caballo se para de manos (excl) |
+| 39-41.2 | cae del puente al rio; la camara sigue la caida; splash, ondas, el sombrero flota rio abajo |
+| 46.6-48.8 | fundido a negro; otro dia, la poza; tarjeta "La poza" (49.8-53.6), niebla |
+| 54.6-62.4 | los guilas miran de lejos; 58.2 la figura sale en la poza; se asustan y salen corriendo |
+| 62.2-81.3 | noche: los guilas en la puerta de la casita; jinetes fantasma (65-70.8 y 75.5-81.3) con ruido de cascos, se desvanecen en el puente |
+| 82-91.2 | la camara sube a la poza; la figura palida entre la niebla; fade out 89.8 |

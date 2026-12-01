@@ -33,6 +33,7 @@ scene = {
         { assetId = "npc_enrique", filePath = "sprites/npc_enrique.png", atlas = "sprites/npc_enrique.json" },
         { assetId = "npc_vecino", filePath = "sprites/npc_vecino.png", atlas = "sprites/npc_vecino.json" },
         { assetId = "npc_lencho", filePath = "sprites/npc_lencho.png", atlas = "sprites/npc_lencho.json" },
+        { assetId = "npc_henry", filePath = "sprites/npc_henry.png", atlas = "sprites/npc_henry.json" },
         { assetId = "npc_tina", filePath = "sprites/npc_tina.png", atlas = "sprites/npc_tina.json" },
         { assetId = "npc_tio", filePath = "sprites/npc_tio.png", atlas = "sprites/npc_tio.json" },
         { assetId = "npc_simio", filePath = "sprites/npc_simio.png", atlas = "sprites/npc_simio.json" },
@@ -65,6 +66,17 @@ scene = {
         { assetId = "cut_parcelero", filePath = "sprites/cut_parcelero.png" },
         { assetId = "cut_cm_mono", filePath = "sprites/cut_cm_mono.png" },
         { assetId = "cut_cm_fauna", filePath = "sprites/cut_cm_fauna.png" },
+        { assetId = "cut_cc_bg", filePath = "sprites/cut_cc_bg.png" }, -- cinematica La carrera de caballos (cut_carrera_caballos.lua)
+        { assetId = "cut_cc_fg", filePath = "sprites/cut_cc_fg.png" },
+        { assetId = "cut_cc_noche", filePath = "sprites/cut_cc_noche.png" },
+        { assetId = "cut_cc_rio", filePath = "sprites/cut_cc_rio.png" },
+        { assetId = "cut_cc_niebla", filePath = "sprites/cut_cc_niebla.png" },
+        { assetId = "cut_cc_luz", filePath = "sprites/cut_cc_luz.png" },
+        { assetId = "cut_cc_props", filePath = "sprites/cut_cc_props.png" },
+        { assetId = "cut_cc_jinete", filePath = "sprites/cut_cc_jinete.png" },
+        { assetId = "cut_cc_gente", filePath = "sprites/cut_cc_gente.png" },
+        { assetId = "cut_cc_guilas", filePath = "sprites/cut_cc_guilas.png" },
+        { assetId = "cut_cc_figura", filePath = "sprites/cut_cc_figura.png" },
     },
     fonts = {
         [0] =
@@ -123,6 +135,7 @@ scene = {
         { assetId = "story_come_monos", filePath = "sounds/stories/come-mono.mp3", stream = true },
         { assetId = "story_camisa_blanca", filePath = "sounds/stories/camisa-blanca.mp3", stream = true },
         { assetId = "story_mono", filePath = "sounds/stories/mono.mp3", stream = true },
+        { assetId = "story_carrera_caballos", filePath = "sounds/stories/carrera-caballos.mp3", stream = true },
         { assetId = "amb_pueblo_night", filePath = "sounds/amb/amb_pueblo_night.mp3", stream = true },
         { assetId = "amb_monte_day", filePath = "sounds/amb/amb_monte_day.mp3", stream = true },
         { assetId = "amb_monte_night", filePath = "sounds/amb/amb_monte_night.mp3", stream = true },

@@ -66,6 +66,15 @@ function M.entries(ctx)
       add(d.mission, d.free and "optional" or "side", d.title, d.map.hint, d.map.x, d.map.y)
     end
   end
+  -- Hallazgo del machete (hallazgos.lua): libre, opcional (verde) hasta recogerlo
+  if acc("machete_perdido") and not ctx.has("hallazgo.machete") then
+    for _, h in ipairs(require("hallazgos_data")) do
+      if h.id == "machete" then
+        add("machete_perdido", "optional", "Encontrar el machete perdido (opcional)",
+          "Alguien se olvidó la herramienta del monte, al norte", h.x, h.y)
+      end
+    end
+  end
   -- Historia opcional de Abuela Ana (chequelo_day.can_start): solo de dia y mientras no se haya contado
   if ctx.can_ana and ctx.can_ana() and (ch == "none" or ch == "failed") then
     door("ana", "optional", "Escuchar a Abuela Ana (opcional)", "Su casa, al este de la de Abuela Paula", "door_ana")

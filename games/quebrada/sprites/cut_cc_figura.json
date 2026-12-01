@@ -1,0 +1,276 @@
+{
+ "frames": [
+  {
+   "filename": "cut_cc_figura 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  },
+  {
+   "filename": "cut_cc_figura 1",
+   "frame": {
+    "x": 20,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  },
+  {
+   "filename": "cut_cc_figura 2",
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  },
+  {
+   "filename": "cut_cc_figura 3",
+   "frame": {
+    "x": 60,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  },
+  {
+   "filename": "cut_cc_figura 4",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  },
+  {
+   "filename": "cut_cc_figura 5",
+   "frame": {
+    "x": 100,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 700
+  },
+  {
+   "filename": "cut_cc_figura 6",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 700
+  },
+  {
+   "filename": "cut_cc_figura 7",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  },
+  {
+   "filename": "cut_cc_figura 8",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  },
+  {
+   "filename": "cut_cc_figura 9",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  },
+  {
+   "filename": "cut_cc_figura 10",
+   "frame": {
+    "x": 200,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 20,
+    "h": 32
+   },
+   "duration": 260
+  }
+ ],
+ "meta": {
+  "app": "pixelfx-demo",
+  "version": "1.0",
+  "format": "RGBA8888",
+  "size": {
+   "w": 220,
+   "h": 32
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "rise",
+    "from": 0,
+    "to": 4,
+    "direction": "forward"
+   },
+   {
+    "name": "sway",
+    "from": 5,
+    "to": 6,
+    "direction": "pingpong"
+   },
+   {
+    "name": "sink",
+    "from": 7,
+    "to": 10,
+    "direction": "forward"
+   }
+  ]
+ }
+}

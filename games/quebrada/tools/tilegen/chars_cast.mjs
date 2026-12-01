@@ -29,6 +29,7 @@ export const CAST = {
   enrique: { skin: "#c58c60", hair: "#6a5a4a", hairStyle: "hat", hatColor: "#6b4a2a", mustache: "#6a5a4a", shirt: "#4f78a8", sleeve: "long", pants: "#3a3a44", shoes: "#d8b030", build: 1 },
   vecino: { skin: "#d2a077", hair: "#2a1a14", hairStyle: "hat", hatColor: "#e8d08a", shirt: "#d86a2a", sleeve: "short", pants: "#d8d4c4", shoes: "#4a3426" },
   lencho: { skin: "#c58c60", hair: "#8a8a8a", hairStyle: "bald", beard: "#8a8a8a", shirt: "#b83a3a", sleeve: "long", pants: "#44444c", shoes: "#2a2a2a", build: 2 },
+  henry: { skin: "#d2a077", hair: "#2a1a14", hairStyle: "short", shirt: "#e8e2d0", sleeve: "short", pants: "#3b5a8c", shoes: "#3a2a1c", build: 1 },
   tina: { skin: "#d9ae88", hair: "#8a8a8a", hairStyle: "bun", scarf: "#d86a8a", shirt: "#e6a0b8", sleeve: "short", dress: "#e6a0b8", apron: "#f1ede2", shoes: "#4a3a3a" },
   tio: { skin: "#c58c60", hair: "#1e1612", hairStyle: "cap", hatColor: "#3f7a3c", shirt: "#8a6a3a", sleeve: "long", pants: "#3a3a44", shoes: "#3a2a1c" },
   simio: { skin: "#d2a58a", hair: "#4a2c1c", hairStyle: "ape", ape: true, shirt: "#4a2c1c", sleeve: "long", pants: "#3a2216", shoes: "#2a1a12", build: 2 },
