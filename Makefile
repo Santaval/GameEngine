@@ -17,7 +17,7 @@ TILEGEN := games/quebrada/tools/tilegen/gen.mjs
 # Cinematica animada de las leyendas (docs/cutscenes.md): hojas de sprites de games/quebrada/sprites/cut_*.png
 CUTGEN := cut_stage cut_people cut_animals cut_mono_stage cut_mono_people cut_cm_stage cut_cm_people cut_caballos_stage cut_caballos_people chars_cast hallazgos leyendas
 
-.PHONY: build release test deps clean clean-deps lua-info run run-quebrada tiles cutscenes record record-all record-mp4 record-mp4-all
+.PHONY: build release test deps clean clean-deps lua-info run run-quebrada run-itori itori-sounds tiles cutscenes record record-all record-mp4 record-mp4-all
 
 # `make release`: engine-bin compilado con -O2 (ver engine/Makefile)
 build release deps clean clean-deps lua-info:
@@ -48,6 +48,7 @@ ifneq ($(LUA_BIN),)
 	$(LUA_BIN) games/quebrada/tests/cutscene_logic.lua
 	$(LUA_BIN) games/quebrada/tests/cut_camisa_blanca_check.lua
 	$(LUA_BIN) games/quebrada/tests/cut_carrera_caballos_check.lua
+	$(LUA_BIN) games/itori/tests/sandbox_logic.lua
 else
 	@echo "Sin interprete de Lua (lua5.3/lua): se omiten games/aval/tests/map_determinism.lua y games/quebrada/tests/walker_math.lua y games/quebrada/tests/door_logic.lua y games/quebrada/tests/time_of_day_logic.lua y games/quebrada/tests/foco_logic.lua y games/quebrada/tests/save_logic.lua y games/quebrada/tests/tools_logic.lua y games/quebrada/tests/libreta_logic.lua y games/quebrada/tests/tileset_check.lua y games/quebrada/tests/roofs_logic.lua y games/quebrada/tests/buildings_check.lua y games/quebrada/tests/park_check.lua y games/quebrada/tests/school_check.lua y games/quebrada/tests/ebais_check.lua y games/quebrada/tests/monte_check.lua y games/quebrada/tests/rio_check.lua y games/quebrada/tests/vida_check.lua y games/quebrada/tests/triggers_logic.lua y games/quebrada/tests/zona1_check.lua"
 endif
@@ -77,6 +78,14 @@ run:
 
 run-quebrada:
 	./engine/engine-bin --game quebrada
+
+# Sandbox de Itori (games/itori/docs/sandbox.md). `make itori-sounds` regenera los
+# sonidos sinteticos de prueba (necesita python3 con numpy y ffmpeg).
+run-itori:
+	./engine/engine-bin --game itori
+
+itori-sounds:
+	python3 games/itori/tools/gen_sounds.py
 
 # Exportar las cinematicas de las leyendas a video (docs/cutscenes.md, "Exportar a mp4").
 # `make record LEGEND=carrera_caballos` renderiza offline (reloj fijo de 30 fps, sin audio en vivo)
